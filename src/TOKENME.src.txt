@@ -1,5 +1,5 @@
 # TOKENME_VERSION: 2.2
-# STATE_ROOT: 9b1eb79a
+# STATE_ROOT: f8c51b8d
 # ADR_COUNT: 8
 
 # === [PURPOSE] ===
@@ -8,10 +8,9 @@ BOUNDARY: src/schemgrid/*.py modules and bundled src/schemgrid/data/{stencils,th
 RUNTIME: Python >= 3.11 (Standard Library Only) [#sig:906105]
 
 # === [TOPOLOGY] ===
-# [SIG_DRIFT: Structural signature shifted (25c933 -> 954b7e). Verify edge accuracy, then run `--ack` or delete [#sig:old] to re-lock.]
 src/schemgrid/layout.py::resolve_layout -> src/schemgrid/expand.py::expand_templates : Template expansion [#sig:8c4181]
 src/schemgrid/stencils.py::StencilRegistry -> src/schemgrid/parametric.py::build_parametric_stencil : 1..48-pin synthesis [#sig:52bbf1]
-src/schemgrid/stencils.py::StencilRegistry -> src/schemgrid/svg_ingest.py::ingest_custom_svg : Custom .svg ingest [#sig:25c933]
+src/schemgrid/stencils.py::StencilRegistry -> src/schemgrid/svg_ingest.py::ingest_custom_svg : Custom .svg ingest [#sig:954b7e]
 src/schemgrid/stencils.py::load_theme -> src/schemgrid/data/themes/default.json::* : Theme and line presets [#sig:22fa1d]
 src/schemgrid/router.py::route_schematic -> src/schemgrid/layout.py::ResolvedLayout : Pre-indexed wall penalties and Steiner Manhattan A* [#sig:d925f5]
 src/schemgrid/linter.py::place_labels_and_lint -> src/schemgrid/router.py::partition_net_pins : Spatial hash grid, sweep-line zones, and two-axis mating [#sig:bf6f0d]
@@ -34,13 +33,13 @@ src/schemgrid/__main__.py::* -> src/schemgrid/cli.py::main : Package module CLI 
 | `src/schemgrid/errors.py` `[L1-L51]` | `DOMAIN_CODE` (<=88 B) | `e2cd2718:cc05f7` | `classes=Diagnostic(.to_dict/0), SchemgridError(.__init__/4)` | Structured Diagnostic dataclass (exit 1) and SchemgridError (exit 2) |
 | `src/schemgrid/expand.py` `[L1-L272]` | `DOMAIN_CODE` (<=210 B) | `0894d4a8:ab4fcc` | `defs=expand_templates/1:100-272` | Pre-layout template expander with param substitution, overrides, exports |
 | `src/schemgrid/layout.py` `[L1-L904]` | `DOMAIN_CODE` (<=313 B) | `663d2fd9:176071` | `classes=ResolvedZone(.global_bounds/0), ResolvedLayout:49-59 ; defs=resolve_layout/3:226-753, apply_baked_coords/2:756-781, render_cropped_ascii/1:838-904` | 2-stage DAG layout, THREAD_GAP chaining, 524288.0 buckets, clean --bake |
-| `src/schemgrid/linter.py` `[L1-L995]` | `DOMAIN_CODE` (<=323 B) | `15539625:d34ef7` | `classes=PlacedLabel:28-41, LegendEntry:45-52, LintReport(.ok/0,.error_count/0) ; defs=measure_rotated_text_box/5:233-252, check_port_mating/7:255-451, place_labels_and_lint/7:480-995` | 2D spatial hash occlusion linter, sweep-line zone overlap, 2-axis port mating, and [N] badge fallback |
+| `src/schemgrid/linter.py` `[L1-L1008]` | `DOMAIN_CODE` (<=323 B) | `95e2fc14:d34ef7` | `classes=PlacedLabel:28-41, LegendEntry:45-52, LintReport(.ok/0,.error_count/0) ; defs=measure_rotated_text_box/5:233-252, check_port_mating/7:255-464, place_labels_and_lint/7:493-1008` | 2D spatial hash occlusion linter, sweep-line zone overlap, 2-axis port mating (HYD_PORT<->NPT fluid-line), [N] badge |
 | `src/schemgrid/parametric.py` `[L1-L376]` | `DOMAIN_CODE` (<=243 B) | `a183f5c2:c45143` | `defs=is_parametric_stencil/1:44-46, build_parametric_stencil/2:279-376` | 1..48-pin 20px-pitch sub-grid parametric stencil builders across 6 families |
 | `src/schemgrid/router.py` `[L1-L1565]` | `DOMAIN_CODE` (<=358 B) | `d9ef3dd4:63fb5b` | `classes=ReservedBox:55-62, RoutedSegment(.length_px/0,.bbox_px/0), CrossingBridge:95-103, JunctionDot:107-114, RoutedNet:118-135, RoutingResult:139-148 ; defs=resolve_pin_ref/2:218-246, partition_net_pins/5:249-336, resolve_all_geometries/2:339-348, compute_chrome_boxes/4:392-524, r...` | 2-phase corridor-first Steiner Manhattan A* router, portals, rail partitioning, T-dots, and bridges |
-| `src/schemgrid/schema.py` `[L1-L1022]` | `DATA_SCHEMA` (<=274 B) | `1f53edee:900a2f` | `defs=coord_to_subgrid/1:180-188, snap_coord/1:191-197, load_spec/1:200-229, validate_spec/1:496-813, dumps_canonical_spec/1:933-979, write_text_atomic/2:982-1012, save_spec_atomic/2:1015-1022` | [SIG_DRIFT: 20473a->900a2f] Schema validator, 0.25 sub-grid snap (excl bool), LF wb+fsync atomic save |
-| `src/schemgrid/stencils.py` `[L1-L1176]` | `DOMAIN_CODE` (<=333 B) | `bd38eb11:967696` | `classes=PortDef:39-47, UprightGlyph:51-56, ResolvedUprightGlyph:60-67, ResolvedPort:71-81, StencilDef:85-101, ResolvedComponentGeometry:105-119, LineStyleDef:123-134, ThemeDef:138-150, StencilRegistry[5m] ; defs=read_json_no_bom/3:199-207, normalize_mate_size/1:2...` | [SIG_DRIFT: ffff61->967696] StencilRegistry, provenance gate, theme loader, flip/rot/scale stubs, upright glyphs, catalog |
+| `src/schemgrid/schema.py` `[L1-L1022]` | `DATA_SCHEMA` (<=274 B) | `1f53edee:900a2f` | `defs=coord_to_subgrid/1:180-188, snap_coord/1:191-197, load_spec/1:200-229, validate_spec/1:496-813, dumps_canonical_spec/1:933-979, write_text_atomic/2:982-1012, save_spec_atomic/2:1015-1022` | Schema validator, 0.25 sub-grid snap (excl bool), LF wb+fsync atomic save |
+| `src/schemgrid/stencils.py` `[L1-L1176]` | `DOMAIN_CODE` (<=333 B) | `bd38eb11:967696` | `classes=PortDef:39-47, UprightGlyph:51-56, ResolvedUprightGlyph:60-67, ResolvedPort:71-81, StencilDef:85-101, ResolvedComponentGeometry:105-119, LineStyleDef:123-134, ThemeDef:138-150, StencilRegistry[5m] ; defs=read_json_no_bom/3:199-207, normalize_mate_size/1:2...` | StencilRegistry, provenance gate, theme loader, flip/rot/scale stubs, upright glyphs, catalog |
 | `src/schemgrid/svg_emit.py` `[L1-L1182]` | `DOMAIN_CODE` (<=333 B) | `c77e72ff:d7ef66` | `defs=build_routed_path_d/3:189-364, emit_svg/9:647-1182` | Dual-mode SVG emitter with rotate(rot) scale(fx*s,fy*s) isolation, opt-in clamped fillets, legend, title block |
-| `src/schemgrid/svg_ingest.py` `[L1-L991]` | `DOMAIN_CODE` (<=319 B) | `4548e3bb:1ecbf9` | `defs=mat_mul/2:104-115, parse_svg_transform/1:123-158, parse_svg_xml/4:161-209, ingest_custom_svg/2:771-991` | [SIG_DRIFT: 0ba5d8->1ecbf9] Stdlib ElementTree custom .svg normalizer with XXE/script gate, port:* markers, .ports.json |
+| `src/schemgrid/svg_ingest.py` `[L1-L991]` | `DOMAIN_CODE` (<=319 B) | `4548e3bb:1ecbf9` | `defs=mat_mul/2:104-115, parse_svg_transform/1:123-158, parse_svg_xml/4:161-209, ingest_custom_svg/2:771-991` | Stdlib ElementTree custom .svg normalizer with XXE/script gate, port:* markers, .ports.json |
 | `src/schemgrid/sync_svg.py` `[L1-L144]` | `DOMAIN_CODE` (<=162 B) | `51fa2fe3:8aa0c1` | `defs=_sync_svg_impl/4:25-127, sync_svg_to_spec/4:130-144` | Imports nudged comp:* translate/matrix transforms into pinned .schematic.json coordinates |
 | `src/schemgrid/data/stencils/PROVENANCE.json` `[L1-L15]` | `BUILD_CONFIG` (<=53 B) | `436dd1fb:713801` | `json_keys=[allowed_provenance, banned_substrings, external_private_tag]` | Allowed provenance tags and banned-source policy |
 | `src/schemgrid/data/stencils/control.json` `[L1-L72]` | `BUILD_CONFIG` (<=68 B) | `70517e58:4a816e` | `json_keys=[domain, provenance, stencils]` | Bundled CAN bus termination, tee, shield, and sensor pack |

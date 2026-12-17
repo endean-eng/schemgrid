@@ -1,0 +1,46 @@
+{
+  "schema_version": "0.1",
+  "title": "ISO 1219 Auxiliary Cylinder Hydraulic Circuit",
+  "symbol_legend": {
+    "enabled": true,
+    "pos": "top_left"
+  },
+  "title_block": {
+    "style": "iso_frame",
+    "drawing_no": "SG-EX-002",
+    "rev": "A"
+  },
+  "zones": {
+    "POWER_UNIT": {
+      "label": "Hydraulic Power Unit",
+      "origin": [0.0, 11.0],
+      "border": "dashed"
+    },
+    "VALVE_ACTUATOR": {
+      "label": "Directional Control & Cylinder",
+      "origin": [-0.5, 0.25],
+      "border": "solid",
+      "dock": {"dir": "above", "of_zone": "POWER_UNIT", "gap": 2.5, "align_x": {"my": "ORIF1", "with": "PUMP1"}}
+    }
+  },
+  "components": {
+    "TANK1": {"stencil": "hyd_reservoir", "zone": "POWER_UNIT", "pos": [4.0, 5.0], "flip_x": true, "label": "RESERVOIR 40L"},
+    "PUMP1": {"stencil": "hyd_pump_fixed", "zone": "POWER_UNIT", "pos": [3.75, 2.0], "label": "P1 18cc/rev"},
+    "RV1": {"stencil": "relief_valve", "zone": "POWER_UNIT", "pos": [8.5, 2.0], "label": "RV1 180 bar"},
+    "T_RV": {"stencil": "hyd_tank_drop", "zone": "POWER_UNIT", "pos": [10.5, 4.0], "bind_net": "TANK_RETURN", "label": "T"},
+    "PILOT_A": {"stencil": "offpage_in", "zone": "VALVE_ACTUATOR", "pos": [1.0, 6.0], "label": "PILOT_A"},
+    "DCV1": {"stencil": "spool_valve_4_3", "zone": "VALVE_ACTUATOR", "pos": [4.5, 6.0], "label": "4/3 SPOOL DCV"},
+    "ORIF1": {"stencil": "orifice_restrictor", "zone": "VALVE_ACTUATOR", "pos": [4.25, 3.25], "rot": 270, "label": "FLOW_RESTRICT"},
+    "CYL1": {"stencil": "double_acting_cylinder", "zone": "VALVE_ACTUATOR", "pos": [5.0, 1.0], "label": "LIFT_CYL"},
+    "T_DCV": {"stencil": "hyd_tank_drop", "zone": "VALVE_ACTUATOR", "pos": [7.5, 7.5], "bind_net": "TANK_RETURN", "label": "T"}
+  },
+  "nets": [
+    {"id": "SUCTION_LINE", "from": "TANK1.suction", "to": "PUMP1.suction", "style": "HYD_TANK_RET", "label": "SUCTION"},
+    {"id": "MAIN_PRESSURE", "pins": ["PUMP1.pressure", "DCV1.p", "RV1.inlet"], "style": "HYD_PRESSURE", "label": "MAIN 180 bar"},
+    {"id": "CYL_EXTEND", "from": "DCV1.a", "to": "ORIF1.inlet", "style": "HYD_PRESSURE"},
+    {"id": "CYL_EXTEND_MET", "from": "ORIF1.outlet", "to": "CYL1.cap", "style": "HYD_PRESSURE", "label": "EXTEND"},
+    {"id": "CYL_RETRACT", "from": "DCV1.b", "to": "CYL1.rod", "style": "HYD_PRESSURE", "label": "RETRACT"},
+    {"id": "PILOT_CMD_A", "from": "PILOT_A.pin", "to": "DCV1.pilot_a", "style": "LINE_PILOT_SENSE"},
+    {"id": "TANK_RETURN", "pins": ["DCV1.t", "RV1.vent", "TANK1.return"], "style": "HYD_TANK_RET", "label": "TANK RET"}
+  ]
+}

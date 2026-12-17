@@ -1,0 +1,107 @@
+{
+  "schema_version": "0.1",
+  "title": "12 Row Flame Cultivator Plumbing Diagram",
+  "symbol_legend": {
+    "enabled": true,
+    "pos": "top_left"
+  },
+  "title_block": {
+    "style": "minimal",
+    "lines": ["12 Row Flame Cult", "Plumbing Diagram", "Two Section Control"]
+  },
+  "zones": {
+    "CENTER_TRUNK": {
+      "origin": [14.0, 18.0],
+      "border": "none"
+    },
+    "SUPPLY_DROP": {
+      "origin": [14.0, 2.5],
+      "border": "none",
+      "dock": {"dir": "above", "of_zone": "CENTER_TRUNK", "gap": 0.0, "align_x": {"my": "NIP_REG_CRS", "with": "CRS_MAIN"}},
+      "arrange": [
+        {"kind": "vstack", "at": [0.0, 0.0], "gap": 1.0, "connect_style": "THREAD_GAP", "items": ["FILT1", "NIP_SUP1", "SOL_M", "FLR_SUP1"]},
+        {"kind": "vstack", "at": [0.0, 9.5], "gap": 1.0, "connect_style": "THREAD_GAP", "items": ["FLR_REG_IN", "REG1", "NIP_REG_CRS"]}
+      ]
+    },
+    "LEFT_ARM": {
+      "origin": [6.0, 18.0],
+      "border": "none",
+      "dock": {"dir": "left_of", "of_zone": "CENTER_TRUNK", "gap": 0.0, "align_y": {"my": "BUSH_ARM_L", "with": "CRS_MAIN"}},
+      "arrange": [
+        {"kind": "hstack", "at": [0.0, 0.0], "gap": 1.0, "connect_style": "THREAD_GAP", "items": ["FLR_ARM_L", "GLB_L", "NIP_ARM_L", "BUSH_ARM_L"]}
+      ]
+    },
+    "RIGHT_ARM": {
+      "origin": [16.0, 18.0],
+      "border": "none",
+      "dock": {"dir": "right_of", "of_zone": "CENTER_TRUNK", "gap": 0.0, "align_y": {"my": "BUSH_ARM_R", "with": "CRS_MAIN"}},
+      "arrange": [
+        {"kind": "hstack", "at": [0.0, 0.0], "gap": 1.0, "connect_style": "THREAD_GAP", "items": ["BUSH_ARM_R", "NIP_ARM_R", "GLB_R", "FLR_ARM_R"]}
+      ]
+    },
+    "LOWER_BAR": {
+      "origin": [14.0, 20.5],
+      "border": "none",
+      "dock": {"dir": "below", "of_zone": "CENTER_TRUNK", "gap": 0.5, "align_x": {"my": "NIP_TRUNK", "with": "CRS_MAIN"}},
+      "arrange": [
+        {"kind": "vstack", "at": [0.0, 0.0], "gap": 1.5, "connect_style": "THREAD_GAP", "items": ["NIP_TRUNK", "TEE_CTR"]},
+        {"kind": "hstack", "at": [-11.25, 2.5], "gap": 1.25, "connect_style": "THREAD_GAP", "items": ["TEE_L", "NIP_SEC_L1", "SOL_L", "NIP_SEC_L2", "BUSH_SEC_L", "TEE_CTR", "BUSH_SEC_R", "NIP_SEC_R2", "SOL_R", "NIP_SEC_R1", "TEE_R"]}
+      ]
+    }
+  },
+  "components": {
+    "CRS_MAIN": {"stencil": "cross_fitting", "zone": "CENTER_TRUNK", "pos": [0.0, 0.0], "label": "1/2\" Cross", "body_text": "1/2\"", "size": "1/2\"", "label_angle": -35},
+    "TANK_IN": {"stencil": "offpage_in", "zone": "SUPPLY_DROP", "pos": [0.0, -2.5], "place": {"above": "FILT1", "gap": 1.5}, "rot": 90, "label": "LP Supply"},
+    "FILT1": {"stencil": "filter_wye", "zone": "SUPPLY_DROP", "pos": [0.0, 0.0], "rot": 90, "label": "1/2\" Wye Strainer", "size": "1/2\""},
+    "NIP_SUP1": {"stencil": "hex_nipple_npt", "zone": "SUPPLY_DROP", "pos": [0.0, 2.0], "rot": 90, "label": "1/2\" Hex Nipple", "size": "1/2\""},
+    "SOL_M": {"stencil": "solenoid_assy", "zone": "SUPPLY_DROP", "pos": [0.0, 4.0], "rot": 90, "label": "SH4U49", "size": "1/2\""},
+    "FLR_SUP1": {"stencil": "hex_nipple_npt_sae45", "zone": "SUPPLY_DROP", "pos": [0.0, 6.0], "rot": 90, "label": "1/2\" Flare Nipple", "size": "1/2\""},
+    "FLR_REG_IN": {"stencil": "hex_nipple_npt_sae45", "zone": "SUPPLY_DROP", "pos": [0.0, 9.5], "rot": 270, "label": "1/2\" Flare Adapter", "size": "1/2\""},
+    "REG1": {"stencil": "regulator_assy", "zone": "SUPPLY_DROP", "pos": [0.0, 11.5], "rot": 90, "label": "1584VL", "size": "1/2\"", "port_sizes": {"gauge": "1/4\""}},
+    "GAUGE1": {"stencil": "stemmed_gauge", "zone": "SUPPLY_DROP", "pos": [2.0, 11.5], "place": {"right_of": "REG1", "gap": 1.0}, "rot": 90, "label": "1/4\" x 60psi", "size": "1/4\""},
+    "NIP_REG_CRS": {"stencil": "hex_nipple_npt", "zone": "SUPPLY_DROP", "pos": [0.0, 13.5], "rot": 90, "label": "1/2\" Hex Nipple", "size": "1/2\""},
+    "FLR_ARM_L": {"stencil": "hex_nipple_npt_sae45", "zone": "LEFT_ARM", "pos": [0.0, 0.0], "flip_x": true, "label": "3/8\" Flare", "size": "3/8\"", "label_angle": -35},
+    "GLB_L": {"stencil": "globe_valve", "zone": "LEFT_ARM", "pos": [2.0, 0.0], "label": "Globe Valve", "size": "3/8\"", "label_angle": -35},
+    "NIP_ARM_L": {"stencil": "hex_nipple_npt", "zone": "LEFT_ARM", "pos": [4.0, 0.0], "label": "3/8\" Nipple", "size": "3/8\"", "label_angle": -35},
+    "BUSH_ARM_L": {"stencil": "reducing_bushing_npt", "zone": "LEFT_ARM", "pos": [6.0, 0.0], "flip_x": true, "label": "1/2\"x3/8\" Bushing", "size": "1/2\"x3/8\"", "label_angle": -35},
+    "BUSH_ARM_R": {"stencil": "reducing_bushing_npt", "zone": "RIGHT_ARM", "pos": [0.0, 0.0], "label": "1/2\"x3/8\" Bushing", "size": "1/2\"x3/8\"", "label_angle": -35},
+    "NIP_ARM_R": {"stencil": "hex_nipple_npt", "zone": "RIGHT_ARM", "pos": [2.0, 0.0], "label": "3/8\" Nipple", "size": "3/8\"", "label_angle": -35},
+    "GLB_R": {"stencil": "globe_valve", "zone": "RIGHT_ARM", "pos": [4.0, 0.0], "label": "Globe Valve", "size": "3/8\"", "label_angle": -35},
+    "FLR_ARM_R": {"stencil": "hex_nipple_npt_sae45", "zone": "RIGHT_ARM", "pos": [6.0, 0.0], "label": "3/8\" Flare", "size": "3/8\"", "label_angle": -35},
+    "NIP_TRUNK": {"stencil": "hex_nipple_npt", "zone": "LOWER_BAR", "pos": [0.0, 0.0], "rot": 90, "label": "1/2\" Hex Nipple", "size": "1/2\""},
+    "TEE_CTR": {"stencil": "tee_fitting", "zone": "LOWER_BAR", "pos": [0.0, 2.5], "flip_y": true, "label": "1/2\" Tee", "body_text": "1/2\"", "size": "1/2\"", "label_angle": -35},
+    "TEE_L": {"stencil": "tee_fitting", "zone": "LOWER_BAR", "pos": [-11.25, 2.5], "rot": 270, "label": "3/8\" Tee", "body_text": "3/8\"", "size": "3/8\"", "label_angle": -35},
+    "NIP_SEC_L1": {"stencil": "hex_nipple_npt", "zone": "LOWER_BAR", "pos": [-9.0, 2.5], "label": "3/8\" Nipple", "size": "3/8\"", "label_angle": -35},
+    "SOL_L": {"stencil": "solenoid_assy", "zone": "LOWER_BAR", "pos": [-6.75, 2.5], "label": "H3U49", "size": "3/8\"", "label_angle": -35},
+    "NIP_SEC_L2": {"stencil": "hex_nipple_npt", "zone": "LOWER_BAR", "pos": [-4.5, 2.5], "label": "3/8\" Nipple", "size": "3/8\"", "label_angle": -35},
+    "BUSH_SEC_L": {"stencil": "reducing_bushing_npt", "zone": "LOWER_BAR", "pos": [-2.25, 2.5], "flip_x": true, "label": "1/2\"x3/8\" Bushing", "size": "1/2\"x3/8\"", "label_angle": -35},
+    "BUSH_SEC_R": {"stencil": "reducing_bushing_npt", "zone": "LOWER_BAR", "pos": [2.25, 2.5], "label": "1/2\"x3/8\" Bushing", "size": "1/2\"x3/8\"", "label_angle": -35},
+    "NIP_SEC_R2": {"stencil": "hex_nipple_npt", "zone": "LOWER_BAR", "pos": [4.5, 2.5], "label": "3/8\" Nipple", "size": "3/8\"", "label_angle": -35},
+    "SOL_R": {"stencil": "solenoid_assy", "zone": "LOWER_BAR", "pos": [6.75, 2.5], "label": "H3U49", "size": "3/8\"", "label_angle": -35},
+    "NIP_SEC_R1": {"stencil": "hex_nipple_npt", "zone": "LOWER_BAR", "pos": [9.0, 2.5], "label": "3/8\" Nipple", "size": "3/8\"", "label_angle": -35},
+    "TEE_R": {"stencil": "tee_fitting", "zone": "LOWER_BAR", "pos": [11.25, 2.5], "rot": 90, "label": "3/8\" Tee", "body_text": "3/8\"", "size": "3/8\"", "label_angle": -35},
+    "FLR_JMP_L": {"stencil": "hex_nipple_npt_sae45", "zone": "LOWER_BAR", "pos": [-11.25, 0.5], "place": {"above": "TEE_L", "gap": 1.0}, "rot": 270, "label": "3/8\" Flare", "size": "3/8\"", "label_angle": -35},
+    "FLR_JMP_R": {"stencil": "hex_nipple_npt_sae45", "zone": "LOWER_BAR", "pos": [11.25, 0.5], "place": {"above": "TEE_R", "gap": 1.0}, "rot": 270, "label": "3/8\" Flare", "size": "3/8\"", "label_angle": -35},
+    "FLR_OUT_L": {"stencil": "hex_nipple_npt_sae45", "zone": "LOWER_BAR", "pos": [-11.25, 4.5], "place": {"below": "TEE_L", "gap": 1.0}, "rot": 90, "label": "3/8\" Flare", "size": "3/8\"", "label_angle": -35},
+    "FLR_OUT_R": {"stencil": "hex_nipple_npt_sae45", "zone": "LOWER_BAR", "pos": [11.25, 4.5], "place": {"below": "TEE_R", "gap": 1.0}, "rot": 90, "label": "3/8\" Flare", "size": "3/8\"", "label_angle": -35},
+    "OUT_M2": {"stencil": "offpage_out", "zone": "LOWER_BAR", "pos": [-7.25, 7.75], "place": {"below": "FLR_OUT_L", "gap": 2.5, "dx": 4.0}, "label": "To Manifold #2"},
+    "OUT_M3": {"stencil": "offpage_out", "zone": "LOWER_BAR", "pos": [7.25, 7.75], "place": {"below": "FLR_OUT_R", "gap": 2.5, "dx": -4.0}, "flip_x": true, "label": "To Manifold #3"}
+  },
+  "nets": [
+    {"id": "LP_SUPPLY_IN", "from": "TANK_IN.pin", "to": "FILT1.inlet", "style": "PIPE_SUPPLY_PRI"},
+    {"id": "HOSE_SUPPLY_MAIN", "from": "FLR_SUP1.outlet", "to": "FLR_REG_IN.outlet", "style": "HOSE_ASSY_SOLID", "waypoints": [[15.5, 10.25]], "label": "1/2\"x54\"", "size": "1/2\"", "cut_length": "54\"", "corner_radius": 12},
+    {"id": "REG_GAUGE_JOINT", "from": "REG1.gauge", "to": "GAUGE1.stem", "style": "THREAD_GAP"},
+    {"id": "REG_CRS_JOINT", "from": "NIP_REG_CRS.east", "to": "CRS_MAIN.north", "style": "THREAD_GAP"},
+    {"id": "ARM_L_CRS_JOINT", "from": "BUSH_ARM_L.inlet", "to": "CRS_MAIN.west", "style": "THREAD_GAP"},
+    {"id": "ARM_R_CRS_JOINT", "from": "CRS_MAIN.east", "to": "BUSH_ARM_R.inlet", "style": "THREAD_GAP"},
+    {"id": "CRS_TRUNK_JOINT", "from": "CRS_MAIN.south", "to": "NIP_TRUNK.west", "style": "THREAD_GAP"},
+    {"id": "JMP_L_TEE_JOINT", "from": "FLR_JMP_L.inlet", "to": "TEE_L.east", "style": "THREAD_GAP"},
+    {"id": "JMP_R_TEE_JOINT", "from": "FLR_JMP_R.inlet", "to": "TEE_R.west", "style": "THREAD_GAP"},
+    {"id": "OUT_L_TEE_JOINT", "from": "TEE_L.west", "to": "FLR_OUT_L.inlet", "style": "THREAD_GAP"},
+    {"id": "OUT_R_TEE_JOINT", "from": "TEE_R.east", "to": "FLR_OUT_R.inlet", "style": "THREAD_GAP"},
+    {"id": "HOSE_JUMPER_L", "from": "FLR_ARM_L.outlet", "to": "FLR_JMP_L.outlet", "style": "HOSE_FLEX_LP", "label": "1/4\"x18\"", "cut_length": "18\"", "corner_radius": 12},
+    {"id": "HOSE_JUMPER_R", "from": "FLR_ARM_R.outlet", "to": "FLR_JMP_R.outlet", "style": "HOSE_FLEX_LP", "label": "1/4\"x18\"", "cut_length": "18\"", "corner_radius": 12},
+    {"id": "HOSE_MANIFOLD_2", "from": "FLR_OUT_L.outlet", "to": "OUT_M2.pin", "style": "HOSE_ASSY_SOLID", "label": "3/8\" Hose 108\"", "size": "3/8\"", "cut_length": "108\"", "corner_radius": 12},
+    {"id": "HOSE_MANIFOLD_3", "from": "FLR_OUT_R.outlet", "to": "OUT_M3.pin", "style": "HOSE_ASSY_SOLID", "label": "3/8\" Hose 108\"", "size": "3/8\"", "cut_length": "108\"", "corner_radius": 12}
+  ]
+}

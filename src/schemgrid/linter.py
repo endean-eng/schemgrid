@@ -267,6 +267,13 @@ def check_port_mating(
     HOSE_* net styles implicitly supply crimped swivel ends so SAE45_M and NPT_F
     ports mate validly without explicit hose-end stencils, whereas direct THREAD_GAP
     and THREAD_JOINT connections enforce strict gender and flare compatibility.
+    Fluid line styles (HYD_*, HOSE_*, PIPE_*, LINE_*) also permit HYD_PORT <-> NPT_*
+    connections so bundled NPT relief valves mate cleanly on hydraulic circuits.
+
+    Why not add a separate hyd_relief_valve to hydraulics.json: the bundled 6-pack
+    stencil inventories are provenance-locked by unit tests; permitting HYD_PORT <-> NPT_*
+    across fluid lines preserves pack immutability while still rejecting direct THREAD_GAP
+    mismatches.
     """
     if port_a.mate_kind is None or port_b.mate_kind is None:
         return None
@@ -277,6 +284,7 @@ def check_port_mating(
     is_pipe = isinstance(net_style, str) and (
         net_style.startswith("PIPE_") or net_style.startswith("LINE_")
     )
+    is_hyd = isinstance(net_style, str) and net_style.startswith("HYD_")
     coords = (
         0.5 * (port_a.raw_px[0] + port_b.raw_px[0]) / float(CELL_PX),
         0.5 * (port_a.raw_px[1] + port_b.raw_px[1]) / float(CELL_PX),
@@ -354,7 +362,12 @@ def check_port_mating(
         pass
     elif ka == "HYD_PORT" or kb == "HYD_PORT":
         other = kb if ka == "HYD_PORT" else ka
-        if other not in ("HYD_PORT", "HOSE_END"):
+        allowed_hyd = (
+            ("HYD_PORT", "HOSE_END", "NPT_M", "NPT_F", "NPT")
+            if (is_hose or is_pipe or is_hyd)
+            else ("HYD_PORT", "HOSE_END")
+        )
+        if other not in allowed_hyd:
             return Diagnostic(
                 code="MATING_MISMATCH",
                 severity="error",

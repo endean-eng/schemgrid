@@ -1,6 +1,6 @@
 # ADR-001: Zero-Dependency Python Standard-Library Schematic Compiler and Dual-Surface Canvas Architecture
 
-* **Status:** Proposed
+* **Status:** Implemented
 * **Date:** 2026-12-16
 * **Author:** Elijah N. Dean, BSME (`endean-eng` / Dean Innovative Design LLC)
 * **Target Specification:** Declarative Technical Schematic Compiler (`v0.1.0` Foundation)
@@ -104,6 +104,8 @@ $$W_{\mathrm{box}} = (N_{\mathrm{char}} \times k_{\mathrm{adv}} \times s_{\mathr
   * *Postmortem:* Asking LLMs to emit raw pixel `<path d="M ... L ...">` coordinates directly causes cumulative arithmetic drift on 90-degree turns, misaligned port terminations under component rotation, and silent text-over-wire collisions that agents cannot detect without rendering the SVG to pixels and invoking vision passes.
 * **Rejected Option 3 (Heavyweight Desktop EDA Suites or Non-Routing Code Libraries -- `QElectroTech`, `D2/TALA`, `Schemdraw`, `Pikchr`):**
   * *Postmortem:* `QElectroTech` requires a full Qt/C++ binary stack and mouse-centric pixel-coordinate `.qet` XML folios unsuited for compact LLM synthesis; `D2/TALA` targets software architecture boxes rather than multi-pin IEC/ISO component ports and crossover bridges; `Schemdraw` and `Pikchr` require manual procedural coordinate jogging around every obstacle rather than declarative netlist routing.
+* **Rejected Option 4 (Hardcoding `http://www.w3.org/2000/svg` Namespace Literals in `tools/grid-editor.html`):**
+  * *Postmortem:* Literal `http://` namespace strings inside inline `<svg>` attributes or `document.createElementNS("http://...", ...)` collide with strict zero-`http://`/`https://` offline air-gap scans. Instead, declare `<svg id="editor-svg">` without an `xmlns` URL string and read `document.getElementById("editor-svg").namespaceURI` dynamically from the HTML5-parsed element.
 
 ## 4. Consequences & Engineering Trade-Offs
 

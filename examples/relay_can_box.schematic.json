@@ -1,0 +1,51 @@
+{
+  "schema_version": "0.1",
+  "title": "12V Relay & J1939 CAN Bulkhead Box",
+  "title_block": {
+    "style": "iso_frame",
+    "drawing_no": "SG-EX-001",
+    "rev": "A",
+    "units": "grid (40px)"
+  },
+  "zones": {
+    "RELAY_BOX": {
+      "label": "Relay & Power Enclosure",
+      "origin": [0.0, 0.0],
+      "padding": 1.5,
+      "border": "solid"
+    },
+    "FIELD_HARNESS": {
+      "label": "Field CAN & Load Harness",
+      "origin": [15.0, 1.75],
+      "border": "dashed",
+      "dock": {"dir": "right_of", "of_zone": "RELAY_BOX", "gap": 3.0, "align_y": "bottom"}
+    }
+  },
+  "components": {
+    "BAT1": {"stencil": "dc_source", "zone": "RELAY_BOX", "pos": [1.5, 2.0], "label": "12V BAT"},
+    "F1": {"stencil": "fuse", "zone": "RELAY_BOX", "pos": [4.0, 1.0], "label": "F1 15A", "part_no": "ATO-15A"},
+    "SW1": {"stencil": "spst_switch", "zone": "RELAY_BOX", "pos": [6.5, 2.75], "label": "IGN SW"},
+    "K1": {"stencil": "spst_relay", "zone": "RELAY_BOX", "pos": [9.5, 3.0], "label": "K1 MAIN", "part_no": "ISO-280-12V"},
+    "GND_BOX": {"stencil": "gnd_chassis", "zone": "RELAY_BOX", "pos": [1.5, 4.5], "bind_net": "GND_CHASSIS", "label": "GND"},
+    "J1": {"stencil": "plug_connector", "zone": "RELAY_BOX", "pos": [2.0, 8.5], "pins": ["1", "2", "3", "4", "5", "6"], "sides": "single", "label": "J1 DT06-6S", "part_no": "DT06-6S", "nc_ports": ["2", "5", "6"]},
+    "TAP1": {"stencil": "can_tee_tap", "zone": "RELAY_BOX", "pos": [5.5, 8.25], "label": "CAN_TAP_A", "nc_ports": ["drop"]},
+    "TAP2": {"stencil": "can_tee_tap", "zone": "RELAY_BOX", "pos": [5.5, 10.25], "label": "CAN_TAP_B", "nc_ports": ["drop"]},
+    "TERM_A": {"stencil": "term_resistor_120", "zone": "RELAY_BOX", "pos": [10.5, 9.25], "label": "R_TERM 120 Ohm"},
+    "GROM1": {"stencil": "grommet", "zone": "RELAY_BOX", "pos": [12.5, 7.25], "zone_edge": "E", "label": "BLKHD_GROM"},
+    "LAMP1": {"stencil": "indicator_lamp", "zone": "FIELD_HARNESS", "pos": [4.0, 5.0], "label": "WORK_LAMP"},
+    "TERM_B": {"stencil": "term_resistor_120", "zone": "FIELD_HARNESS", "pos": [2.0, 9.0], "label": "R_TERM 120 Ohm"},
+    "ECU1": {"stencil": "ecu_box", "zone": "FIELD_HARNESS", "pos": [7.0, 9.0], "flip_x": true, "pins": ["PWR", "GND", "CAN_H", "CAN_L"], "sides": "dual", "label": "IMPLEMENT ECU"},
+    "GND_FLD": {"stencil": "gnd_chassis", "zone": "FIELD_HARNESS", "pos": [10.5, 9.25], "bind_net": "GND_CHASSIS", "label": "GND"}
+  },
+  "nets": [
+    {"id": "VBAT_RAW", "from": "BAT1.pos", "to": "F1.in", "style": "WIRE_PWR", "label": "12V RAW"},
+    {"id": "VBAT_FUSED", "pins": ["F1.out", "SW1.in", "K1.30"], "style": "WIRE_PWR", "label": "12V FUSED"},
+    {"id": "IGN_COIL", "from": "SW1.out", "to": "K1.85", "style": "WIRE_SIG", "label": "IGN COIL"},
+    {"id": "WORK_FEED", "pins": ["J1.1", "LAMP1.in", "ECU1.PWR", "K1.87"], "style": "WIRE_PWR", "via": ["GROM1"], "label": "WORK 12V"},
+    {"id": "CAN_H_TERM", "from": "J1.3", "to": "TAP1.bus_in", "style": "CAN_TWISTED_PAIR"},
+    {"id": "CAN_L_TERM", "from": "J1.4", "to": "TAP2.bus_in", "style": "CAN_TWISTED_PAIR"},
+    {"id": "CAN_H", "pins": ["TAP1.bus_out", "ECU1.CAN_H", "TERM_A.can_h", "TERM_B.can_h"], "style": "CAN_TWISTED_PAIR", "via": ["GROM1"], "label": "CAN_H"},
+    {"id": "CAN_L", "pins": ["TAP2.bus_out", "ECU1.CAN_L", "TERM_A.can_l", "TERM_B.can_l"], "style": "CAN_TWISTED_PAIR", "via": ["GROM1"], "label": "CAN_L"},
+    {"id": "GND_CHASSIS", "pins": ["BAT1.neg", "K1.86", "ECU1.GND", "LAMP1.out"], "style": "WIRE_GND", "label": "GND"}
+  ]
+}

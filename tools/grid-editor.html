@@ -1,0 +1,2350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>schemgrid Offline Layout Canvas</title>
+<style>
+:root {
+  --bg: #FFFFFF;
+  --paper: #FFFFFF;
+  --ink: #000000;
+  --ink-muted: #475569;
+  --accent: #0F172A;
+  --zone-border: #475569;
+  --grid-minor: #E2E8F0;
+  --grid-major: #CBD5E1;
+  --toolbar-bg: #F8FAFC;
+  --toolbar-border: #CBD5E1;
+  --select-hi: #0284C7;
+}
+body[data-theme="dark"] {
+  --bg: #0F172A;
+  --paper: #0F172A;
+  --ink: #F8FAFC;
+  --ink-muted: #94A3B8;
+  --accent: #38BDF8;
+  --zone-border: #38BDF8;
+  --grid-minor: #1E293B;
+  --grid-major: #334155;
+  --toolbar-bg: #1E293B;
+  --toolbar-border: #334155;
+  --select-hi: #38BDF8;
+}
+* { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12px;
+}
+#app {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+}
+#toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  background: var(--toolbar-bg);
+  border-bottom: 1px solid var(--toolbar-border);
+  z-index: 10;
+}
+#toolbar label {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-weight: 600;
+}
+#toolbar select, #toolbar button {
+  font-family: inherit;
+  font-size: 12px;
+  padding: 4px 8px;
+  border: 1px solid var(--toolbar-border);
+  border-radius: 4px;
+  background: var(--paper);
+  color: var(--ink);
+  cursor: pointer;
+}
+#toolbar button:hover {
+  border-color: var(--select-hi);
+}
+#workspace {
+  display: flex;
+  flex: 1 1 auto;
+  min-height: 0;
+  position: relative;
+}
+#canvas-wrap {
+  flex: 1 1 auto;
+  position: relative;
+  overflow: hidden;
+  background: var(--paper);
+}
+#editor-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  user-select: none;
+  cursor: grab;
+}
+#editor-svg.dragging {
+  cursor: grabbing;
+}
+#sidebar {
+  width: 280px;
+  flex: 0 0 280px;
+  border-left: 1px solid var(--toolbar-border);
+  background: var(--toolbar-bg);
+  padding: 10px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.panel {
+  border: 1px solid var(--toolbar-border);
+  border-radius: 4px;
+  padding: 8px;
+  background: var(--paper);
+}
+.panel h3 {
+  margin: 0 0 6px 0;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.kv {
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+  margin: 3px 0;
+}
+.muted {
+  color: var(--ink-muted);
+}
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 6px;
+}
+.btn-row button {
+  font-family: inherit;
+  font-size: 11px;
+  padding: 3px 6px;
+  border: 1px solid var(--toolbar-border);
+  border-radius: 3px;
+  background: var(--toolbar-bg);
+  color: var(--ink);
+  cursor: pointer;
+}
+.zone-group {
+  cursor: move;
+}
+.zone-borderless-hit {
+  fill: transparent;
+  stroke: transparent;
+  stroke-width: 1.5;
+  stroke-dasharray: 4,4;
+}
+.zone-group:hover .zone-borderless-hit,
+.zone-group.selected .zone-borderless-hit {
+  stroke: var(--select-hi);
+  stroke-opacity: 0.7;
+}
+.zone-group.selected .zone-frame {
+  stroke: var(--select-hi);
+  stroke-width: 2;
+}
+.comp-group {
+  cursor: move;
+}
+.comp-hit {
+  fill: transparent;
+  stroke: transparent;
+  stroke-width: 1.5;
+}
+.comp-group:hover .comp-hit {
+  stroke: var(--select-hi);
+  stroke-dasharray: 3,2;
+}
+.comp-group.selected .comp-hit {
+  stroke: var(--select-hi);
+  stroke-width: 2;
+}
+.net-guide {
+  cursor: pointer;
+}
+.net-guide.selected path {
+  stroke: var(--select-hi);
+  stroke-opacity: 0.95;
+}
+.wp-handle {
+  cursor: move;
+  fill: var(--paper);
+  stroke: var(--select-hi);
+  stroke-width: 2;
+}
+#status-bar {
+  padding: 4px 12px;
+  font-size: 11px;
+  background: var(--toolbar-bg);
+  border-top: 1px solid var(--toolbar-border);
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+</style>
+</head>
+<body data-theme="print">
+<div id="app">
+  <div id="toolbar">
+    <label for="preset-select">Preset Example:
+      <select id="preset-select">
+        <option value="relay_can_box">relay_can_box</option>
+        <option value="hydraulic_circuit">hydraulic_circuit</option>
+        <option value="flame_cult_2sec_plumbing">flame_cult_2sec_plumbing</option>
+      </select>
+    </label>
+    <button id="open-spec-btn" type="button">Open .schematic.json</button>
+    <input id="open-spec-input" type="file" accept=".json,.schematic.json" hidden>
+    <button id="save-spec-btn" type="button">Save .schematic.json (Ctrl+S)</button>
+    <button id="load-stencil-btn" type="button">Load Custom Stencils (.svg/.json)</button>
+    <input id="load-stencil-input" type="file" multiple accept=".svg,.json" hidden>
+    <label for="snap-step-select">Snap Step:
+      <select id="snap-step-select">
+        <option value="0.25" selected>0.25</option>
+        <option value="0.5">0.5</option>
+        <option value="1.0">1.0</option>
+      </select>
+    </label>
+    <label for="theme-select">Theme:
+      <select id="theme-select">
+        <option value="print" selected>Print Monochrome</option>
+        <option value="dark">Blueprint Dark</option>
+      </select>
+    </label>
+    <button id="fit-view-btn" type="button">Fit View</button>
+  </div>
+  <div id="workspace">
+    <div id="canvas-wrap">
+      <svg id="editor-svg" tabindex="0">
+        <defs>
+          <pattern id="grid-minor" width="10" height="10" patternUnits="userSpaceOnUse">
+            <path d="M 10 0 L 0 0 0 10" fill="none" stroke="var(--grid-minor)" stroke-width="0.5"></path>
+          </pattern>
+          <pattern id="grid-major" width="40" height="40" patternUnits="userSpaceOnUse">
+            <rect width="40" height="40" fill="url(#grid-minor)"></rect>
+            <path d="M 40 0 L 0 0 0 40" fill="none" stroke="var(--grid-major)" stroke-width="1"></path>
+          </pattern>
+        </defs>
+        <rect id="canvas-bg" x="-1320" y="-840" width="3600" height="2160" fill="url(#grid-major)"></rect>
+        <g id="layer-zones"></g>
+        <g id="layer-net-guides" stroke-opacity="0.55"></g>
+        <g id="layer-components"></g>
+      </svg>
+    </div>
+    <div id="sidebar">
+      <div class="panel">
+        <h3>Selection</h3>
+        <div id="inspector-body" class="muted">Click a component, zone, or net guide to inspect and edit.</div>
+      </div>
+      <div class="panel">
+        <h3>Hotkeys</h3>
+        <div class="kv"><span>R</span><span class="muted">Rotate +90 deg</span></div>
+        <div class="kv"><span>H</span><span class="muted">Toggle flip_x</span></div>
+        <div class="kv"><span>V</span><span class="muted">Toggle flip_y</span></div>
+        <div class="kv"><span>U</span><span class="muted">Unpin selection</span></div>
+        <div class="kv"><span>Ctrl+S</span><span class="muted">Save canonical JSON</span></div>
+      </div>
+      <div class="panel">
+        <h3>Session Custom Stencils</h3>
+        <div id="custom-stencil-list" class="muted">None loaded (in-memory only).</div>
+      </div>
+    </div>
+  </div>
+  <div id="status-bar">
+    <span id="status-msg">Ready.</span>
+    <span id="cursor-coords">Grid: 0.00, 0.00</span>
+  </div>
+</div>
+
+<script id="schemgrid-presets" type="application/json">
+{
+  "relay_can_box": {
+    "schema_version": "0.1",
+    "title": "12V Relay & J1939 CAN Bulkhead Box",
+    "title_block": {
+      "style": "iso_frame",
+      "drawing_no": "SG-EX-001",
+      "rev": "A",
+      "units": "grid (40px)"
+    },
+    "zones": {
+      "RELAY_BOX": {
+        "label": "Relay & Power Enclosure",
+        "origin": [0.0, 0.0],
+        "padding": 1.5,
+        "border": "solid"
+      },
+      "FIELD_HARNESS": {
+        "label": "Field CAN & Load Harness",
+        "origin": [15.0, 1.75],
+        "border": "dashed",
+        "dock": {"dir": "right_of", "of_zone": "RELAY_BOX", "gap": 3.0, "align_y": "bottom"}
+      }
+    },
+    "components": {
+      "BAT1": {"stencil": "dc_source", "zone": "RELAY_BOX", "pos": [1.5, 2.0], "label": "12V BAT"},
+      "F1": {"stencil": "fuse", "zone": "RELAY_BOX", "pos": [4.0, 1.0], "label": "F1 15A", "part_no": "ATO-15A"},
+      "SW1": {"stencil": "spst_switch", "zone": "RELAY_BOX", "pos": [6.5, 2.75], "label": "IGN SW"},
+      "K1": {"stencil": "spst_relay", "zone": "RELAY_BOX", "pos": [9.5, 3.0], "label": "K1 MAIN", "part_no": "ISO-280-12V"},
+      "GND_BOX": {"stencil": "gnd_chassis", "zone": "RELAY_BOX", "pos": [1.5, 4.5], "bind_net": "GND_CHASSIS", "label": "GND"},
+      "J1": {"stencil": "plug_connector", "zone": "RELAY_BOX", "pos": [2.0, 8.5], "pins": ["1", "2", "3", "4", "5", "6"], "sides": "single", "label": "J1 DT06-6S", "part_no": "DT06-6S", "nc_ports": ["2", "5", "6"]},
+      "TAP1": {"stencil": "can_tee_tap", "zone": "RELAY_BOX", "pos": [5.5, 8.25], "label": "CAN_TAP_A", "nc_ports": ["drop"]},
+      "TAP2": {"stencil": "can_tee_tap", "zone": "RELAY_BOX", "pos": [5.5, 10.25], "label": "CAN_TAP_B", "nc_ports": ["drop"]},
+      "TERM_A": {"stencil": "term_resistor_120", "zone": "RELAY_BOX", "pos": [10.5, 9.25], "label": "R_TERM 120 Ohm"},
+      "GROM1": {"stencil": "grommet", "zone": "RELAY_BOX", "pos": [12.5, 7.25], "zone_edge": "E", "label": "BLKHD_GROM"},
+      "LAMP1": {"stencil": "indicator_lamp", "zone": "FIELD_HARNESS", "pos": [4.0, 5.0], "label": "WORK_LAMP"},
+      "TERM_B": {"stencil": "term_resistor_120", "zone": "FIELD_HARNESS", "pos": [2.0, 9.0], "label": "R_TERM 120 Ohm"},
+      "ECU1": {"stencil": "ecu_box", "zone": "FIELD_HARNESS", "pos": [7.0, 9.0], "flip_x": true, "pins": ["PWR", "GND", "CAN_H", "CAN_L"], "sides": "dual", "label": "IMPLEMENT ECU"},
+      "GND_FLD": {"stencil": "gnd_chassis", "zone": "FIELD_HARNESS", "pos": [10.5, 9.25], "bind_net": "GND_CHASSIS", "label": "GND"}
+    },
+    "nets": [
+      {"id": "VBAT_RAW", "from": "BAT1.pos", "to": "F1.in", "style": "WIRE_PWR", "label": "12V RAW"},
+      {"id": "VBAT_FUSED", "pins": ["F1.out", "SW1.in", "K1.30"], "style": "WIRE_PWR", "label": "12V FUSED"},
+      {"id": "IGN_COIL", "from": "SW1.out", "to": "K1.85", "style": "WIRE_SIG", "label": "IGN COIL"},
+      {"id": "WORK_FEED", "pins": ["J1.1", "LAMP1.in", "ECU1.PWR", "K1.87"], "style": "WIRE_PWR", "via": ["GROM1"], "label": "WORK 12V"},
+      {"id": "CAN_H_TERM", "from": "J1.3", "to": "TAP1.bus_in", "style": "CAN_TWISTED_PAIR"},
+      {"id": "CAN_L_TERM", "from": "J1.4", "to": "TAP2.bus_in", "style": "CAN_TWISTED_PAIR"},
+      {"id": "CAN_H", "pins": ["TAP1.bus_out", "ECU1.CAN_H", "TERM_A.can_h", "TERM_B.can_h"], "style": "CAN_TWISTED_PAIR", "via": ["GROM1"], "label": "CAN_H"},
+      {"id": "CAN_L", "pins": ["TAP2.bus_out", "ECU1.CAN_L", "TERM_A.can_l", "TERM_B.can_l"], "style": "CAN_TWISTED_PAIR", "via": ["GROM1"], "label": "CAN_L"},
+      {"id": "GND_CHASSIS", "pins": ["BAT1.neg", "K1.86", "ECU1.GND", "LAMP1.out"], "style": "WIRE_GND", "label": "GND"}
+    ]
+  },
+  "hydraulic_circuit": {
+    "schema_version": "0.1",
+    "title": "ISO 1219 Auxiliary Cylinder Hydraulic Circuit",
+    "symbol_legend": {
+      "enabled": true,
+      "pos": "top_left"
+    },
+    "title_block": {
+      "style": "iso_frame",
+      "drawing_no": "SG-EX-002",
+      "rev": "A"
+    },
+    "zones": {
+      "POWER_UNIT": {
+        "label": "Hydraulic Power Unit",
+        "origin": [0.0, 11.0],
+        "border": "dashed"
+      },
+      "VALVE_ACTUATOR": {
+        "label": "Directional Control & Cylinder",
+        "origin": [-0.5, 0.25],
+        "border": "solid",
+        "dock": {"dir": "above", "of_zone": "POWER_UNIT", "gap": 2.5, "align_x": {"my": "ORIF1", "with": "PUMP1"}}
+      }
+    },
+    "components": {
+      "TANK1": {"stencil": "hyd_reservoir", "zone": "POWER_UNIT", "pos": [4.0, 5.0], "flip_x": true, "label": "RESERVOIR 40L"},
+      "PUMP1": {"stencil": "hyd_pump_fixed", "zone": "POWER_UNIT", "pos": [3.75, 2.0], "label": "P1 18cc/rev"},
+      "RV1": {"stencil": "relief_valve", "zone": "POWER_UNIT", "pos": [8.5, 2.0], "label": "RV1 180 bar"},
+      "T_RV": {"stencil": "hyd_tank_drop", "zone": "POWER_UNIT", "pos": [10.5, 4.0], "bind_net": "TANK_RETURN", "label": "T"},
+      "PILOT_A": {"stencil": "offpage_in", "zone": "VALVE_ACTUATOR", "pos": [1.0, 6.0], "label": "PILOT_A"},
+      "DCV1": {"stencil": "spool_valve_4_3", "zone": "VALVE_ACTUATOR", "pos": [4.5, 6.0], "label": "4/3 SPOOL DCV"},
+      "ORIF1": {"stencil": "orifice_restrictor", "zone": "VALVE_ACTUATOR", "pos": [4.25, 3.25], "rot": 270, "label": "FLOW_RESTRICT"},
+      "CYL1": {"stencil": "double_acting_cylinder", "zone": "VALVE_ACTUATOR", "pos": [5.0, 1.0], "label": "LIFT_CYL"},
+      "T_DCV": {"stencil": "hyd_tank_drop", "zone": "VALVE_ACTUATOR", "pos": [7.5, 7.5], "bind_net": "TANK_RETURN", "label": "T"}
+    },
+    "nets": [
+      {"id": "SUCTION_LINE", "from": "TANK1.suction", "to": "PUMP1.suction", "style": "HYD_TANK_RET", "label": "SUCTION"},
+      {"id": "MAIN_PRESSURE", "pins": ["PUMP1.pressure", "DCV1.p", "RV1.inlet"], "style": "HYD_PRESSURE", "label": "MAIN 180 bar"},
+      {"id": "CYL_EXTEND", "from": "DCV1.a", "to": "ORIF1.inlet", "style": "HYD_PRESSURE"},
+      {"id": "CYL_EXTEND_MET", "from": "ORIF1.outlet", "to": "CYL1.cap", "style": "HYD_PRESSURE", "label": "EXTEND"},
+      {"id": "CYL_RETRACT", "from": "DCV1.b", "to": "CYL1.rod", "style": "HYD_PRESSURE", "label": "RETRACT"},
+      {"id": "PILOT_CMD_A", "from": "PILOT_A.pin", "to": "DCV1.pilot_a", "style": "LINE_PILOT_SENSE"},
+      {"id": "TANK_RETURN", "pins": ["DCV1.t", "RV1.vent", "TANK1.return"], "style": "HYD_TANK_RET", "label": "TANK RET"}
+    ]
+  },
+  "flame_cult_2sec_plumbing": {
+    "schema_version": "0.1",
+    "title": "12 Row Flame Cultivator Plumbing Diagram",
+    "symbol_legend": {
+      "enabled": true,
+      "pos": "top_left"
+    },
+    "title_block": {
+      "style": "minimal",
+      "lines": ["12 Row Flame Cult", "Plumbing Diagram", "Two Section Control"]
+    },
+    "zones": {
+      "CENTER_TRUNK": {
+        "origin": [14.0, 18.0],
+        "border": "none"
+      },
+      "SUPPLY_DROP": {
+        "origin": [14.0, 2.5],
+        "border": "none",
+        "dock": {"dir": "above", "of_zone": "CENTER_TRUNK", "gap": 0.0, "align_x": {"my": "NIP_REG_CRS", "with": "CRS_MAIN"}},
+        "arrange": [
+          {"kind": "vstack", "at": [0.0, 0.0], "gap": 1.0, "connect_style": "THREAD_GAP", "items": ["FILT1", "NIP_SUP1", "SOL_M", "FLR_SUP1"]},
+          {"kind": "vstack", "at": [0.0, 9.5], "gap": 1.0, "connect_style": "THREAD_GAP", "items": ["FLR_REG_IN", "REG1", "NIP_REG_CRS"]}
+        ]
+      },
+      "LEFT_ARM": {
+        "origin": [6.0, 18.0],
+        "border": "none",
+        "dock": {"dir": "left_of", "of_zone": "CENTER_TRUNK", "gap": 0.0, "align_y": {"my": "BUSH_ARM_L", "with": "CRS_MAIN"}},
+        "arrange": [
+          {"kind": "hstack", "at": [0.0, 0.0], "gap": 1.0, "connect_style": "THREAD_GAP", "items": ["FLR_ARM_L", "GLB_L", "NIP_ARM_L", "BUSH_ARM_L"]}
+        ]
+      },
+      "RIGHT_ARM": {
+        "origin": [16.0, 18.0],
+        "border": "none",
+        "dock": {"dir": "right_of", "of_zone": "CENTER_TRUNK", "gap": 0.0, "align_y": {"my": "BUSH_ARM_R", "with": "CRS_MAIN"}},
+        "arrange": [
+          {"kind": "hstack", "at": [0.0, 0.0], "gap": 1.0, "connect_style": "THREAD_GAP", "items": ["BUSH_ARM_R", "NIP_ARM_R", "GLB_R", "FLR_ARM_R"]}
+        ]
+      },
+      "LOWER_BAR": {
+        "origin": [14.0, 20.5],
+        "border": "none",
+        "dock": {"dir": "below", "of_zone": "CENTER_TRUNK", "gap": 0.5, "align_x": {"my": "NIP_TRUNK", "with": "CRS_MAIN"}},
+        "arrange": [
+          {"kind": "vstack", "at": [0.0, 0.0], "gap": 1.5, "connect_style": "THREAD_GAP", "items": ["NIP_TRUNK", "TEE_CTR"]},
+          {"kind": "hstack", "at": [-11.25, 2.5], "gap": 1.25, "connect_style": "THREAD_GAP", "items": ["TEE_L", "NIP_SEC_L1", "SOL_L", "NIP_SEC_L2", "BUSH_SEC_L", "TEE_CTR", "BUSH_SEC_R", "NIP_SEC_R2", "SOL_R", "NIP_SEC_R1", "TEE_R"]}
+        ]
+      }
+    },
+    "components": {
+      "CRS_MAIN": {"stencil": "cross_fitting", "zone": "CENTER_TRUNK", "pos": [0.0, 0.0], "label": "1/2\" Cross", "body_text": "1/2\"", "size": "1/2\"", "label_angle": -35},
+      "TANK_IN": {"stencil": "offpage_in", "zone": "SUPPLY_DROP", "pos": [0.0, -2.5], "place": {"above": "FILT1", "gap": 1.5}, "rot": 90, "label": "LP Supply"},
+      "FILT1": {"stencil": "filter_wye", "zone": "SUPPLY_DROP", "pos": [0.0, 0.0], "rot": 90, "label": "1/2\" Wye Strainer", "size": "1/2\""},
+      "NIP_SUP1": {"stencil": "hex_nipple_npt", "zone": "SUPPLY_DROP", "pos": [0.0, 2.0], "rot": 90, "label": "1/2\" Hex Nipple", "size": "1/2\""},
+      "SOL_M": {"stencil": "solenoid_assy", "zone": "SUPPLY_DROP", "pos": [0.0, 4.0], "rot": 90, "label": "SH4U49", "size": "1/2\""},
+      "FLR_SUP1": {"stencil": "hex_nipple_npt_sae45", "zone": "SUPPLY_DROP", "pos": [0.0, 6.0], "rot": 90, "label": "1/2\" Flare Nipple", "size": "1/2\""},
+      "FLR_REG_IN": {"stencil": "hex_nipple_npt_sae45", "zone": "SUPPLY_DROP", "pos": [0.0, 9.5], "rot": 270, "label": "1/2\" Flare Adapter", "size": "1/2\""},
+      "REG1": {"stencil": "regulator_assy", "zone": "SUPPLY_DROP", "pos": [0.0, 11.5], "rot": 90, "label": "1584VL", "size": "1/2\"", "port_sizes": {"gauge": "1/4\""}},
+      "GAUGE1": {"stencil": "stemmed_gauge", "zone": "SUPPLY_DROP", "pos": [2.0, 11.5], "place": {"right_of": "REG1", "gap": 1.0}, "rot": 90, "label": "1/4\" x 60psi", "size": "1/4\""},
+      "NIP_REG_CRS": {"stencil": "hex_nipple_npt", "zone": "SUPPLY_DROP", "pos": [0.0, 13.5], "rot": 90, "label": "1/2\" Hex Nipple", "size": "1/2\""},
+      "FLR_ARM_L": {"stencil": "hex_nipple_npt_sae45", "zone": "LEFT_ARM", "pos": [0.0, 0.0], "flip_x": true, "label": "3/8\" Flare", "size": "3/8\"", "label_angle": -35},
+      "GLB_L": {"stencil": "globe_valve", "zone": "LEFT_ARM", "pos": [2.0, 0.0], "label": "Globe Valve", "size": "3/8\"", "label_angle": -35},
+      "NIP_ARM_L": {"stencil": "hex_nipple_npt", "zone": "LEFT_ARM", "pos": [4.0, 0.0], "label": "3/8\" Nipple", "size": "3/8\"", "label_angle": -35},
+      "BUSH_ARM_L": {"stencil": "reducing_bushing_npt", "zone": "LEFT_ARM", "pos": [6.0, 0.0], "flip_x": true, "label": "1/2\"x3/8\" Bushing", "size": "1/2\"x3/8\"", "label_angle": -35},
+      "BUSH_ARM_R": {"stencil": "reducing_bushing_npt", "zone": "RIGHT_ARM", "pos": [0.0, 0.0], "label": "1/2\"x3/8\" Bushing", "size": "1/2\"x3/8\"", "label_angle": -35},
+      "NIP_ARM_R": {"stencil": "hex_nipple_npt", "zone": "RIGHT_ARM", "pos": [2.0, 0.0], "label": "3/8\" Nipple", "size": "3/8\"", "label_angle": -35},
+      "GLB_R": {"stencil": "globe_valve", "zone": "RIGHT_ARM", "pos": [4.0, 0.0], "label": "Globe Valve", "size": "3/8\"", "label_angle": -35},
+      "FLR_ARM_R": {"stencil": "hex_nipple_npt_sae45", "zone": "RIGHT_ARM", "pos": [6.0, 0.0], "label": "3/8\" Flare", "size": "3/8\"", "label_angle": -35},
+      "NIP_TRUNK": {"stencil": "hex_nipple_npt", "zone": "LOWER_BAR", "pos": [0.0, 0.0], "rot": 90, "label": "1/2\" Hex Nipple", "size": "1/2\""},
+      "TEE_CTR": {"stencil": "tee_fitting", "zone": "LOWER_BAR", "pos": [0.0, 2.5], "flip_y": true, "label": "1/2\" Tee", "body_text": "1/2\"", "size": "1/2\"", "label_angle": -35},
+      "TEE_L": {"stencil": "tee_fitting", "zone": "LOWER_BAR", "pos": [-11.25, 2.5], "rot": 270, "label": "3/8\" Tee", "body_text": "3/8\"", "size": "3/8\"", "label_angle": -35},
+      "NIP_SEC_L1": {"stencil": "hex_nipple_npt", "zone": "LOWER_BAR", "pos": [-9.0, 2.5], "label": "3/8\" Nipple", "size": "3/8\"", "label_angle": -35},
+      "SOL_L": {"stencil": "solenoid_assy", "zone": "LOWER_BAR", "pos": [-6.75, 2.5], "label": "H3U49", "size": "3/8\"", "label_angle": -35},
+      "NIP_SEC_L2": {"stencil": "hex_nipple_npt", "zone": "LOWER_BAR", "pos": [-4.5, 2.5], "label": "3/8\" Nipple", "size": "3/8\"", "label_angle": -35},
+      "BUSH_SEC_L": {"stencil": "reducing_bushing_npt", "zone": "LOWER_BAR", "pos": [-2.25, 2.5], "flip_x": true, "label": "1/2\"x3/8\" Bushing", "size": "1/2\"x3/8\"", "label_angle": -35},
+      "BUSH_SEC_R": {"stencil": "reducing_bushing_npt", "zone": "LOWER_BAR", "pos": [2.25, 2.5], "label": "1/2\"x3/8\" Bushing", "size": "1/2\"x3/8\"", "label_angle": -35},
+      "NIP_SEC_R2": {"stencil": "hex_nipple_npt", "zone": "LOWER_BAR", "pos": [4.5, 2.5], "label": "3/8\" Nipple", "size": "3/8\"", "label_angle": -35},
+      "SOL_R": {"stencil": "solenoid_assy", "zone": "LOWER_BAR", "pos": [6.75, 2.5], "label": "H3U49", "size": "3/8\"", "label_angle": -35},
+      "NIP_SEC_R1": {"stencil": "hex_nipple_npt", "zone": "LOWER_BAR", "pos": [9.0, 2.5], "label": "3/8\" Nipple", "size": "3/8\"", "label_angle": -35},
+      "TEE_R": {"stencil": "tee_fitting", "zone": "LOWER_BAR", "pos": [11.25, 2.5], "rot": 90, "label": "3/8\" Tee", "body_text": "3/8\"", "size": "3/8\"", "label_angle": -35},
+      "FLR_JMP_L": {"stencil": "hex_nipple_npt_sae45", "zone": "LOWER_BAR", "pos": [-11.25, 0.5], "place": {"above": "TEE_L", "gap": 1.0}, "rot": 270, "label": "3/8\" Flare", "size": "3/8\"", "label_angle": -35},
+      "FLR_JMP_R": {"stencil": "hex_nipple_npt_sae45", "zone": "LOWER_BAR", "pos": [11.25, 0.5], "place": {"above": "TEE_R", "gap": 1.0}, "rot": 270, "label": "3/8\" Flare", "size": "3/8\"", "label_angle": -35},
+      "FLR_OUT_L": {"stencil": "hex_nipple_npt_sae45", "zone": "LOWER_BAR", "pos": [-11.25, 4.5], "place": {"below": "TEE_L", "gap": 1.0}, "rot": 90, "label": "3/8\" Flare", "size": "3/8\"", "label_angle": -35},
+      "FLR_OUT_R": {"stencil": "hex_nipple_npt_sae45", "zone": "LOWER_BAR", "pos": [11.25, 4.5], "place": {"below": "TEE_R", "gap": 1.0}, "rot": 90, "label": "3/8\" Flare", "size": "3/8\"", "label_angle": -35},
+      "OUT_M2": {"stencil": "offpage_out", "zone": "LOWER_BAR", "pos": [-7.25, 7.75], "place": {"below": "FLR_OUT_L", "gap": 2.5, "dx": 4.0}, "label": "To Manifold #2"},
+      "OUT_M3": {"stencil": "offpage_out", "zone": "LOWER_BAR", "pos": [7.25, 7.75], "place": {"below": "FLR_OUT_R", "gap": 2.5, "dx": -4.0}, "flip_x": true, "label": "To Manifold #3"}
+    },
+    "nets": [
+      {"id": "LP_SUPPLY_IN", "from": "TANK_IN.pin", "to": "FILT1.inlet", "style": "PIPE_SUPPLY_PRI"},
+      {"id": "HOSE_SUPPLY_MAIN", "from": "FLR_SUP1.outlet", "to": "FLR_REG_IN.outlet", "style": "HOSE_ASSY_SOLID", "waypoints": [[15.5, 10.25]], "label": "1/2\"x54\"", "size": "1/2\"", "cut_length": "54\"", "corner_radius": 12},
+      {"id": "REG_GAUGE_JOINT", "from": "REG1.gauge", "to": "GAUGE1.stem", "style": "THREAD_GAP"},
+      {"id": "REG_CRS_JOINT", "from": "NIP_REG_CRS.east", "to": "CRS_MAIN.north", "style": "THREAD_GAP"},
+      {"id": "ARM_L_CRS_JOINT", "from": "BUSH_ARM_L.inlet", "to": "CRS_MAIN.west", "style": "THREAD_GAP"},
+      {"id": "ARM_R_CRS_JOINT", "from": "CRS_MAIN.east", "to": "BUSH_ARM_R.inlet", "style": "THREAD_GAP"},
+      {"id": "CRS_TRUNK_JOINT", "from": "CRS_MAIN.south", "to": "NIP_TRUNK.west", "style": "THREAD_GAP"},
+      {"id": "JMP_L_TEE_JOINT", "from": "FLR_JMP_L.inlet", "to": "TEE_L.east", "style": "THREAD_GAP"},
+      {"id": "JMP_R_TEE_JOINT", "from": "FLR_JMP_R.inlet", "to": "TEE_R.west", "style": "THREAD_GAP"},
+      {"id": "OUT_L_TEE_JOINT", "from": "TEE_L.west", "to": "FLR_OUT_L.inlet", "style": "THREAD_GAP"},
+      {"id": "OUT_R_TEE_JOINT", "from": "TEE_R.east", "to": "FLR_OUT_R.inlet", "style": "THREAD_GAP"},
+      {"id": "HOSE_JUMPER_L", "from": "FLR_ARM_L.outlet", "to": "FLR_JMP_L.outlet", "style": "HOSE_FLEX_LP", "label": "1/4\"x18\"", "cut_length": "18\"", "corner_radius": 12},
+      {"id": "HOSE_JUMPER_R", "from": "FLR_ARM_R.outlet", "to": "FLR_JMP_R.outlet", "style": "HOSE_FLEX_LP", "label": "1/4\"x18\"", "cut_length": "18\"", "corner_radius": 12},
+      {"id": "HOSE_MANIFOLD_2", "from": "FLR_OUT_L.outlet", "to": "OUT_M2.pin", "style": "HOSE_ASSY_SOLID", "label": "3/8\" Hose 108\"", "size": "3/8\"", "cut_length": "108\"", "corner_radius": 12},
+      {"id": "HOSE_MANIFOLD_3", "from": "FLR_OUT_R.outlet", "to": "OUT_M3.pin", "style": "HOSE_ASSY_SOLID", "label": "3/8\" Hose 108\"", "size": "3/8\"", "cut_length": "108\"", "corner_radius": 12}
+    ]
+  }
+}
+</script>
+
+<script id="schemgrid-stencils" type="application/json">
+{
+  "term_resistor_120": {"size_cells": [1, 1], "ports": {"can_h": {"pos": [0, -20], "dir": "N"}, "can_l": {"pos": [0, 20], "dir": "S"}}, "primitives": [{"kind": "line", "x1": 0, "y1": -20, "x2": 0, "y2": -12, "stroke": "ink", "fill": "none", "stroke_width": 1.75}, {"kind": "polyline", "points": [[0, -12], [6, -9], [-6, -4.5], [6, 0], [-6, 4.5], [6, 9], [0, 12]], "stroke": "ink", "fill": "none", "stroke_width": 1.75}, {"kind": "line", "x1": 0, "y1": 12, "x2": 0, "y2": 20, "stroke": "ink", "fill": "none", "stroke_width": 1.75}]},
+  "can_tee_tap": {"size_cells": [1, 1], "ports": {"bus_in": {"pos": [-20, 0], "dir": "W"}, "bus_out": {"pos": [20, 0], "dir": "E"}, "drop": {"pos": [0, 20], "dir": "S"}}, "primitives": [{"kind": "rect", "x": -14, "y": -8, "width": 28, "height": 16, "stroke": "ink", "fill": "paper", "stroke_width": 1.75}, {"kind": "line", "x1": -20, "y1": 0, "x2": 20, "y2": 0, "stroke": "ink", "fill": "none", "stroke_width": 1.75}, {"kind": "line", "x1": 0, "y1": 0, "x2": 0, "y2": 20, "stroke": "ink", "fill": "none", "stroke_width": 1.75}, {"kind": "circle", "cx": 0, "cy": 0, "r": 3, "stroke": "ink", "fill": "ink", "stroke_width": 1.5}]},
+  "shield_ground_clamp": {"size_cells": [1, 1], "ports": {"thru_w": {"pos": [-20, 0], "dir": "W", "optional": true}, "thru_e": {"pos": [20, 0], "dir": "E", "optional": true}, "drain": {"pos": [0, 20], "dir": "S"}}, "primitives": [{"kind": "ellipse", "cx": 0, "cy": 0, "rx": 6, "ry": 12, "stroke": "ink", "fill": "none", "stroke_width": 1.75, "dasharray": "3,2"}, {"kind": "line", "x1": -20, "y1": 0, "x2": 20, "y2": 0, "stroke": "ink", "fill": "none", "stroke_width": 1.5}, {"kind": "line", "x1": 0, "y1": 12, "x2": 0, "y2": 20, "stroke": "ink", "fill": "none", "stroke_width": 1.75}]},
+  "sensor_3wire": {"size_cells": [1.5, 1.5], "ports": {"v_plus": {"pos": [30, -20], "dir": "E"}, "sig": {"pos": [30, 0], "dir": "E"}, "gnd": {"pos": [30, 20], "dir": "E"}}, "primitives": [{"kind": "rect", "x": -22, "y": -26, "width": 40, "height": 52, "stroke": "ink", "fill": "paper", "stroke_width": 1.75}, {"kind": "polygon", "points": [[-14, 0], [-2, -12], [10, 0], [-2, 12]], "stroke": "ink", "fill": "none", "stroke_width": 1.5}, {"kind": "line", "x1": 18, "y1": -20, "x2": 30, "y2": -20, "stroke": "ink", "fill": "none", "stroke_width": 1.75}, {"kind": "line", "x1": 18, "y1": 0, "x2": 30, "y2": 0, "stroke": "ink", "fill": "none", "stroke_width": 1.75}, {"kind": "line", "x1": 18, "y1": 20, "x2": 30, "y2": 20, "stroke": "ink", "fill": "none", "stroke_width": 1.75}]},
+  "dc_source": {"size_cells": [1, 1], "ports": {"pos": {"pos": [0, -20], "dir": "N"}, "neg": {"pos": [0, 20], "dir": "S"}}, "primitives": [{"kind": "line", "x1": 0, "y1": -20, "x2": 0, "y2": -6, "stroke": "ink", "fill": "none", "stroke_width": 1.75}, {"kind": "line", "x1": -14, "y1": -6, "x2": 14, "y2": -6, "stroke": "ink", "fill": "none", "stroke_width": 2}, {"kind": "line", "x1": -8, "y1": 0, "x2": 8, "y2": 0, "stroke": "ink", "fill": "none", "stroke_width": 2.5}, {"kind": "line", "x1": -14, "y1": 6, "x2": 14, "y2": 6, "stroke": "ink", "fill": "none", "stroke_width": 2}, {"kind": "line", "x1": -8, "y1": 12, "x2": 8, "y2": 12, "stroke": "ink", "fill": "none", "stroke_width": 2.5}, {"kind": "line", "x1": 0, "y1": 12, "x2": 0, "y2": 20, "stroke": "ink", "fill": "none", "stroke_width": 1.75}, {"kind": "line", "x1": 9, "y1": -14, "x2": 15, "y2": -14, "stroke": "ink", "fill": "none", "stroke_width": 1.5}, {"kind": "line", "x1": 12, "y1": -17, "x2": 12, "y2": -11, "stroke": "ink", "fill": "none", "stroke_width": 1.5}]},
+  "spst_switch": {"size_cells": [1, 1], "ports": {"in": {"pos": [-20, 0], "dir": "W"}, "out": {"pos": [20, 0], "dir": "E"}}, "primitives": [{"kind": "line", "x1": -20, "y1": 0, "x2": -10, "y2": 0, "stroke": "ink", "fill": "none", "stroke_width": 1.75}, {"kind": "circle", "cx": -10, "cy": 0, "r": 2.5, "stroke": "ink", "fill": "paper", "stroke_width": 1.5}, {"kind": "line", "x1": -8, "y1": -1, "x2": 10, "y2": -10, "stroke": "ink", "fill": "none", "stroke_width": 2}, {"kind": "circle", "cx": 10, "cy": 0, "r": 2.5, "stroke": "ink", "fill": "paper", "stroke_width": 1.5}, {"kind": "line", "x1": 12.5, "y1": 0, "x2": 20, "y2": 0, "stroke": "ink", "fill": "none", "stroke_width": 1.75}]},
+  "spdt_switch": {"size_cells": [1, 1], "ports": {"com": {"pos": [-20, 0], "dir": "W"}, "no": {"pos": [20, -10], "dir": "E"}, "nc": {"pos": [20, 10], "dir": "E"}}, "primitives": [{"kind": "line", "x1": -20, "y1": 0, "x2": -10, "y2": 0, "stroke": "ink", "fill": "none", "stroke_width": 1.75}, {"kind": "circle", "cx": -10, "cy": 0, "r": 2.5, "stroke": "ink", "fill": "paper", "stroke_width": 1.5}, {"kind": "line", "x1": -7.5, "y1": 0.5, "x2": 9, "y2": 8, "stroke": "ink", "fill": "none", "stroke_width": 2}, {"kind": "circle", "cx": 10, "cy": -10, "r": 2.5, "stroke": "ink", "fill": "paper", "stroke_width": 1.5}, {"kind": "line", "x1": 12.5, "y1": -10, "x2": 20, "y2": -10, "stroke": "ink", "fill": "none", "stroke_width": 1.75}, {"kind": "circle", "cx": 10, "cy": 10, "r": 2.5, "stroke": "ink", "fill": "paper", "stroke_width": 1.5}, {"kind": "line", "x1": 12.5, "y1": 10, "x2": 20, "y2": 10, "stroke": "ink", "fill": "none", "stroke_width": 1.75}]},
+  "dpdt_switch": {"size_cells": [1.5, 2], "ports": {"com1": {"pos": [-30, -20], "dir": "W"}, "no1": {"pos": [30, -30], "dir": "E"}, "nc1": {"pos": [30, -10], "dir": "E"}, "com2": {"pos": [-30, 20], "dir": "W"}, "no2": {"pos": [30, 10], "dir": "E"}, "nc2": {"pos": [30, 30], "dir": "E"}}, "primitives": [{"kind": "rect", "x": -22, "y": -36, "width": 44, "height": 72, "stroke": "ink", "fill": "paper", "stroke_width": 1.5}, {"kind": "line", "x1": -30, "y1": -20, "x2": -12, "y2": -20, "stroke": "ink", "fill": "none", "stroke_width": 1.75}, {"kind": "line", "x1": 12, "y1": -30, "x2": 30, "y2": -30, "stroke": "ink", "fill": "none", "stroke_width": 1.75}, {"kind": "line", "x1": 12, "y1": -10, "x2": 30, "y2": -10, "stroke": "ink", "fill": "none", "stroke_width": 1.75}, {"kind": "line", "x1": -30, "y1": 20, "x2": -12, "y2": 20, "stroke": "ink", "fill": "none", "stroke_width": 1.75}, {"kind": "line", "x1": 12, "y1": 10, "x2": 30, "y2": 10, "stroke": "ink", "fill": "none", "stroke_width": 1.75}, {"kind": "line", "x1": 12, "y1": 30, "x2": 30, "y2": 30, "stroke": "ink", "fill": "none", "stroke_width": 1.75}, {"kind": "line", "x1": 0, "y1": -15.5, "x2": 0, "y2": 24.5, "stroke": "ink", "fill": "none", "stroke_width": 1.25, "dasharray": "3,3"}]},
+  "fuse": {"size_cells": [1, 1], "ports": {"in": {"pos": [-20, 0], "dir": "W"}, "out": {"pos": [20, 0], "dir": "E"}}, "primitives": [{"kind": "line", "x1": -20, "y1": 0, "x2": -12, "y2": 0, "stroke": "ink", "fill": "none", "stroke_width": 1.75}, {"kind": "rect", "x": -12, "y": -6, "width": 24, "height": 12, "stroke": "ink", "fill": "paper", "stroke_width": 1.75}, {"kind": "path", "d": "M -12 0 Q -6 -7 0 0 Q 6 7 12 0", "stroke": "ink", "fill": "none", "stroke_width": 1.75}, {"kind": "line", "x1": 12, "y1": 0, "x2": 20, "y2": 0, "stroke": "ink", "fill": "none", "stroke_width": 1.75}]},
+  "breaker": {"size_cells": [1, 1], "ports": {"line": {"pos": [-20, 0], "dir": "W"}, "load": {"pos": [20, 0], "dir": "E"}}, "primitives": [{"kind": "line", "x1": -20, "y1": 0, "x2": -10, "y2": 0, "stroke": "ink", "fill": "none", "stroke_width": 1.75}, {"kind": "path", "d": "M -10 -2.5 A 11 11 0 0 1 10 -2.5", "stroke": "ink", "fill": "none", "stroke_width": 2}, {"kind": "line", "x1": 10, "y1": 0, "x2": 20, "y2": 0, "stroke": "ink", "fill": "none", "stroke_width": 1.75}]},
+  "spst_relay": {"size_cells": [1.5, 1.5], "ports": {"85": {"pos": [-30, -10], "dir": "W"}, "86": {"pos": [-30, 10], "dir": "W"}, "30": {"pos": [30, -10], "dir": "E"}, "87": {"pos": [30, 10], "dir": "E"}}, "primitives": [{"kind": "rect", "x": -24, "y": -24, "width": 48, "height": 48, "stroke": "ink", "fill": "paper", "stroke_width": 1.75}, {"kind": "rect", "x": -18, "y": -10, "width": 12, "height": 20, "stroke": "ink", "fill": "none", "stroke_width": 1.5}, {"kind": "line", "x1": -18, "y1": -10, "x2": -6, "y2": 10, "stroke": "ink", "fill": "none", "stroke_width": 1.25}, {"kind": "line", "x1": -30, "y1": -10, "x2": -18, "y2": -10, "stroke": "ink", "fill": "none", "stroke_width": 1.5}, {"kind": "line", "x1": -30, "y1": 10, "x2": -18, "y2": 10, "stroke": "ink", "fill": "none", "stroke_width": 1.5}, {"kind": "line", "x1": -6, "y1": 0, "x2": 8, "y2": 0, "stroke": "ink", "fill": "none", "stroke_width": 1.25, "dasharray": "3,2"}, {"kind": "line", "x1": 12, "y1": -7.75, "x2": 6, "y2": 8, "stroke": "ink", "fill": "none", "stroke_width": 2}, {"kind": "line", "x1": 14.25, "y1": -10, "x2": 30, "y2": -10, "stroke": "ink", "fill": "none", "stroke_width": 1.5}, {"kind": "line", "x1": 14.25, "y1": 10, "x2": 30, "y2": 10, "stroke": "ink", "fill": "none", "stroke_width": 1.5}]},
+  "spdt_relay": {"size_cells": [1.5, 1.5], "ports": {"85": {"pos": [-30, -10], "dir": "W"}, "86": {"pos": [-30, 10], "dir": "W"}, "30": {"pos": [30, 0], "dir": "E"}, "87": {"pos": [30, -20], "dir": "E"}, "87a": {"pos": [30, 20], "dir": "E"}}, "primitives": [{"kind": "rect", "x": -24, "y": -26, "width": 48, "height": 52, "stroke": "ink", "fill": "paper", "stroke_width": 1.75}, {"kind": "rect", "x": -18, "y": -10, "width": 12, "height": 20, "stroke": "ink", "fill": "none", "stroke_width": 1.5}, {"kind": "line", "x1": -30, "y1": -10, "x2": -18, "y2": -10, "stroke": "ink", "fill": "none", "stroke_width": 1.5}, {"kind": "line", "x1": -30, "y1": 10, "x2": -18, "y2": 10, "stroke": "ink", "fill": "none", "stroke_width": 1.5}, {"kind": "line", "x1": 16, "y1": 0, "x2": 30, "y2": 0, "stroke": "ink", "fill": "none", "stroke_width": 1.5}, {"kind": "line", "x1": 16, "y1": -20, "x2": 30, "y2": -20, "stroke": "ink", "fill": "none", "stroke_width": 1.5}, {"kind": "line", "x1": 16, "y1": 20, "x2": 30, "y2": 20, "stroke": "ink", "fill": "none", "stroke_width": 1.5}]},
+  "solenoid_coil": {"size_cells": [1, 1], "ports": {"a": {"pos": [-20, 0], "dir": "W"}, "b": {"pos": [20, 0], "dir": "E"}}, "primitives": [{"kind": "line", "x1": -20, "y1": 0, "x2": -12, "y2": 0, "stroke": "ink", "fill": "none", "stroke_width": 1.75}, {"kind": "rect", "x": -12, "y": -9, "width": 24, "height": 18, "stroke": "ink", "fill": "paper", "stroke_width": 1.75}, {"kind": "line", "x1": -12, "y1": 9, "x2": 12, "y2": -9, "stroke": "ink", "fill": "none", "stroke_width": 1.5}, {"kind": "line", "x1": 12, "y1": 0, "x2": 20, "y2": 0, "stroke": "ink", "fill": "none", "stroke_width": 1.75}]},
+  "indicator_lamp": {"size_cells": [1, 1], "ports": {"in": {"pos": [-20, 0], "dir": "W"}, "out": {"pos": [20, 0], "dir": "E"}}, "primitives": [{"kind": "line", "x1": -20, "y1": 0, "x2": -12, "y2": 0, "stroke": "ink", "fill": "none", "stroke_width": 1.75}, {"kind": "circle", "cx": 0, "cy": 0, "r": 12, "stroke": "ink", "fill": "paper", "stroke_width": 1.75}, {"kind": "line", "x1": -8.5, "y1": -8.5, "x2": 8.5, "y2": 8.5, "stroke": "ink", "fill": "none", "stroke_width": 1.5}, {"kind": "line", "x1": 8.5, "y1": -8.5, "x2": -8.5, "y2": 8.5, "stroke": "ink", "fill": "none", "stroke_width": 1.5}, {"kind": "line", "x1": 12, "y1": 0, "x2": 20, "y2": 0, "stroke": "ink", "fill": "none", "stroke_width": 1.75}]},
+  "dc_motor": {"size_cells": [1, 1], "upright_glyphs": [{"text": "M", "at": [0, 0], "font_size_px": 11}], "ports": {"pos": {"pos": [-20, 0], "dir": "W"}, "neg": {"pos": [20, 0], "dir": "E"}}, "primitives": [{"kind": "line", "x1": -20, "y1": 0, "x2": -13, "y2": 0, "stroke": "ink", "fill": "none", "stroke_width": 1.75}, {"kind": "circle", "cx": 0, "cy": 0, "r": 13, "stroke": "ink", "fill": "paper", "stroke_width": 1.75}, {"kind": "line", "x1": 13, "y1": 0, "x2": 20, "y2": 0, "stroke": "ink", "fill": "none", "stroke_width": 1.75}]},
+  "hyd_pump_fixed": {"size_cells": [1, 1], "ports": {"suction": {"pos": [0, 20], "dir": "S"}, "pressure": {"pos": [0, -20], "dir": "N"}, "shaft": {"pos": [-20, 0], "dir": "W", "optional": true}}, "primitives": [{"kind": "circle", "cx": 0, "cy": 0, "r": 14, "stroke": "ink", "fill": "paper", "stroke_width": 1.75}, {"kind": "polygon", "points": [[0, -13], [-5, -5], [5, -5]], "stroke": "ink", "fill": "ink", "stroke_width": 1.25}, {"kind": "line", "x1": 0, "y1": -20, "x2": 0, "y2": -14, "stroke": "ink", "fill": "none", "stroke_width": 1.75}, {"kind": "line", "x1": 0, "y1": 14, "x2": 0, "y2": 20, "stroke": "ink", "fill": "none", "stroke_width": 1.75}]},
+  "hyd_pump_var": {"size_cells": [1, 1], "ports": {"suction": {"pos": [0, 20], "dir": "S"}, "pressure": {"pos": [0, -20], "dir": "N"}, "drain": {"pos": [20, 0], "dir": "E", "optional": true}}, "primitives": [{"kind": "circle", "cx": 0, "cy": 0, "r": 14, "stroke": "ink", "fill": "paper", "stroke_width": 1.75}, {"kind": "polygon", "points": [[0, -13], [-5, -5], [5, -5]], "stroke": "ink", "fill": "ink", "stroke_width": 1.25}, {"kind": "line", "x1": -14, "y1": 14, "x2": 14, "y2": -14, "stroke": "ink", "fill": "none", "stroke_width": 1.5}, {"kind": "line", "x1": 0, "y1": -20, "x2": 0, "y2": -14, "stroke": "ink", "fill": "none", "stroke_width": 1.75}, {"kind": "line", "x1": 0, "y1": 14, "x2": 0, "y2": 20, "stroke": "ink", "fill": "none", "stroke_width": 1.75}]},
+  "hyd_reservoir": {"size_cells": [1.5, 1], "ports": {"return": {"pos": [-10, -20], "dir": "N"}, "suction": {"pos": [10, -20], "dir": "N"}, "drain": {"pos": [0, 20], "dir": "S", "optional": true}}, "primitives": [{"kind": "polyline", "points": [[-24, -12], [-24, 14], [24, 14], [24, -12]], "stroke": "ink", "fill": "none", "stroke_width": 2}, {"kind": "line", "x1": -22, "y1": -4, "x2": 22, "y2": -4, "stroke": "ink", "fill": "none", "stroke_width": 1.25, "dasharray": "4,3"}, {"kind": "line", "x1": -10, "y1": -20, "x2": -10, "y2": 6, "stroke": "ink", "fill": "none", "stroke_width": 1.75}, {"kind": "line", "x1": 10, "y1": -20, "x2": 10, "y2": 10, "stroke": "ink", "fill": "none", "stroke_width": 1.75}]},
+  "double_acting_cylinder": {"size_cells": [2, 1], "ports": {"cap": {"pos": [-30, 20], "dir": "S"}, "rod": {"pos": [20, 20], "dir": "S"}}, "primitives": [{"kind": "rect", "x": -36, "y": -12, "width": 62, "height": 24, "stroke": "ink", "fill": "paper", "stroke_width": 2}, {"kind": "rect", "x": -10, "y": -11, "width": 8, "height": 22, "stroke": "ink", "fill": "ink", "stroke_width": 1.25}, {"kind": "rect", "x": -2, "y": -3.5, "width": 40, "height": 7, "stroke": "ink", "fill": "paper", "stroke_width": 1.75}, {"kind": "line", "x1": -30, "y1": 12, "x2": -30, "y2": 20, "stroke": "ink", "fill": "none", "stroke_width": 1.75}, {"kind": "line", "x1": 20, "y1": 12, "x2": 20, "y2": 20, "stroke": "ink", "fill": "none", "stroke_width": 1.75}]},
+  "hyd_motor_bidir": {"size_cells": [1, 1], "ports": {"a": {"pos": [0, -20], "dir": "N"}, "b": {"pos": [0, 20], "dir": "S"}, "drain": {"pos": [20, 0], "dir": "E", "optional": true}}, "primitives": [{"kind": "circle", "cx": 0, "cy": 0, "r": 14, "stroke": "ink", "fill": "paper", "stroke_width": 1.75}, {"kind": "polygon", "points": [[0, -5], [-5, -13], [5, -13]], "stroke": "ink", "fill": "ink", "stroke_width": 1.25}, {"kind": "polygon", "points": [[0, 5], [-5, 13], [5, 13]], "stroke": "ink", "fill": "ink", "stroke_width": 1.25}, {"kind": "line", "x1": 0, "y1": -20, "x2": 0, "y2": -14, "stroke": "ink", "fill": "none", "stroke_width": 1.75}, {"kind": "line", "x1": 0, "y1": 14, "x2": 0, "y2": 20, "stroke": "ink", "fill": "none", "stroke_width": 1.75}]},
+  "spool_valve_4_3": {"size_cells": [3, 1.5], "ports": {"p": {"pos": [-10, 30], "dir": "S"}, "t": {"pos": [10, 30], "dir": "S"}, "a": {"pos": [-10, -30], "dir": "N"}, "b": {"pos": [10, -30], "dir": "N"}, "pilot_a": {"pos": [-60, 0], "dir": "W", "optional": true}, "pilot_b": {"pos": [60, 0], "dir": "E", "optional": true}}, "primitives": [{"kind": "rect", "x": -54, "y": -20, "width": 36, "height": 40, "stroke": "ink", "fill": "paper", "stroke_width": 1.75}, {"kind": "rect", "x": -18, "y": -20, "width": 36, "height": 40, "stroke": "ink", "fill": "paper", "stroke_width": 1.75}, {"kind": "rect", "x": 18, "y": -20, "width": 36, "height": 40, "stroke": "ink", "fill": "paper", "stroke_width": 1.75}, {"kind": "line", "x1": -44, "y1": 16, "x2": -44, "y2": -16, "stroke": "ink", "fill": "none", "stroke_width": 1.5}, {"kind": "line", "x1": -28, "y1": -16, "x2": -28, "y2": 16, "stroke": "ink", "fill": "none", "stroke_width": 1.5}, {"kind": "line", "x1": 28, "y1": 16, "x2": 44, "y2": -16, "stroke": "ink", "fill": "none", "stroke_width": 1.5}, {"kind": "line", "x1": 28, "y1": -16, "x2": 44, "y2": 16, "stroke": "ink", "fill": "none", "stroke_width": 1.5}, {"kind": "line", "x1": -10, "y1": 20, "x2": -10, "y2": 30, "stroke": "ink", "fill": "none", "stroke_width": 1.75}, {"kind": "line", "x1": 10, "y1": 20, "x2": 10, "y2": 30, "stroke": "ink", "fill": "none", "stroke_width": 1.75}, {"kind": "line", "x1": -10, "y1": -30, "x2": -10, "y2": -20, "stroke": "ink", "fill": "none", "stroke_width": 1.75}, {"kind": "line", "x1": 10, "y1": -30, "x2": 10, "y2": -20, "stroke": "ink", "fill": "none", "stroke_width": 1.75}, {"kind": "line", "x1": -60, "y1": 0, "x2": -54, "y2": 0, "stroke": "ink", "fill": "none", "stroke_width": 1.5, "dasharray": "3,2"}, {"kind": "line", "x1": 54, "y1": 0, "x2": 60, "y2": 0, "stroke": "ink", "fill": "none", "stroke_width": 1.5, "dasharray": "3,2"}]},
+  "spool_valve_4_2": {"size_cells": [2, 1.5], "ports": {"p": {"pos": [-10, 30], "dir": "S"}, "t": {"pos": [10, 30], "dir": "S"}, "a": {"pos": [-10, -30], "dir": "N"}, "b": {"pos": [10, -30], "dir": "N"}, "pilot": {"pos": [-40, 0], "dir": "W", "optional": true}}, "primitives": [{"kind": "rect", "x": -34, "y": -20, "width": 34, "height": 40, "stroke": "ink", "fill": "paper", "stroke_width": 1.75}, {"kind": "rect", "x": 0, "y": -20, "width": 34, "height": 40, "stroke": "ink", "fill": "paper", "stroke_width": 1.75}, {"kind": "line", "x1": -10, "y1": 20, "x2": -10, "y2": 30, "stroke": "ink", "fill": "none", "stroke_width": 1.75}, {"kind": "line", "x1": 10, "y1": 20, "x2": 10, "y2": 30, "stroke": "ink", "fill": "none", "stroke_width": 1.75}, {"kind": "line", "x1": -10, "y1": -30, "x2": -10, "y2": -20, "stroke": "ink", "fill": "none", "stroke_width": 1.75}, {"kind": "line", "x1": 10, "y1": -30, "x2": 10, "y2": -20, "stroke": "ink", "fill": "none", "stroke_width": 1.75}]},
+  "orifice_restrictor": {"size_cells": [1, 1], "ports": {"inlet": {"pos": [-20, 0], "dir": "W"}, "outlet": {"pos": [20, 0], "dir": "E"}}, "primitives": [{"kind": "line", "x1": -20, "y1": 0, "x2": 20, "y2": 0, "stroke": "ink", "fill": "none", "stroke_width": 1.75}, {"kind": "path", "d": "M -10 -12 Q 0 -3 10 -12", "stroke": "ink", "fill": "none", "stroke_width": 2}, {"kind": "path", "d": "M -10 12 Q 0 3 10 12", "stroke": "ink", "fill": "none", "stroke_width": 2}]},
+  "hyd_accumulator": {"size_cells": [1, 1.5], "ports": {"port": {"pos": [0, 30], "dir": "S"}}, "primitives": [{"kind": "path", "d": "M -12 -14 A 12 12 0 0 1 12 -14 L 12 12 A 12 12 0 0 1 -12 12 Z", "stroke": "ink", "fill": "paper", "stroke_width": 1.75}, {"kind": "line", "x1": -12, "y1": 0, "x2": 12, "y2": 0, "stroke": "ink", "fill": "none", "stroke_width": 1.5}, {"kind": "line", "x1": 0, "y1": 24, "x2": 0, "y2": 30, "stroke": "ink", "fill": "none", "stroke_width": 1.75}]},
+  "qd_coupler": {"size_cells": [1, 1], "ports": {"inlet": {"pos": [-20, 0], "dir": "W"}, "outlet": {"pos": [20, 0], "dir": "E"}}, "primitives": [{"kind": "line", "x1": -20, "y1": 0, "x2": -9, "y2": 0, "stroke": "ink", "fill": "none", "stroke_width": 1.75}, {"kind": "polyline", "points": [[-11, -9], [-4, 0], [-11, 9]], "stroke": "ink", "fill": "none", "stroke_width": 1.75}, {"kind": "polyline", "points": [[11, -9], [4, 0], [11, 9]], "stroke": "ink", "fill": "none", "stroke_width": 1.75}, {"kind": "line", "x1": 9, "y1": 0, "x2": 20, "y2": 0, "stroke": "ink", "fill": "none", "stroke_width": 1.75}]},
+  "tank_vessel": {"size_cells": [1.5, 2], "ports": {"outlet": {"pos": [0, -40], "dir": "N"}, "fill": {"pos": [-30, -20], "dir": "W", "optional": true}, "drain": {"pos": [0, 40], "dir": "S", "optional": true}}, "primitives": [{"kind": "path", "d": "M -22 -24 A 22 12 0 0 1 22 -24 L 22 24 A 22 12 0 0 1 -22 24 Z", "stroke": "ink", "fill": "paper", "stroke_width": 2}, {"kind": "line", "x1": 0, "y1": -40, "x2": 0, "y2": -36, "stroke": "ink", "fill": "none", "stroke_width": 2}]},
+  "ball_valve": {"size_cells": [1, 1], "ports": {"inlet": {"pos": [-20, 0], "dir": "W"}, "outlet": {"pos": [20, 0], "dir": "E"}}, "primitives": [{"kind": "polygon", "points": [[-16, -10], [-16, 10], [0, 0]], "stroke": "ink", "fill": "paper", "stroke_width": 1.75}, {"kind": "polygon", "points": [[16, -10], [16, 10], [0, 0]], "stroke": "ink", "fill": "paper", "stroke_width": 1.75}, {"kind": "circle", "cx": 0, "cy": 0, "r": 5, "stroke": "ink", "fill": "paper", "stroke_width": 1.75}, {"kind": "line", "x1": -20, "y1": 0, "x2": -16, "y2": 0, "stroke": "ink", "fill": "none", "stroke_width": 1.75}, {"kind": "line", "x1": 16, "y1": 0, "x2": 20, "y2": 0, "stroke": "ink", "fill": "none", "stroke_width": 1.75}]},
+  "needle_valve": {"size_cells": [1, 1], "ports": {"inlet": {"pos": [-20, 0], "dir": "W"}, "outlet": {"pos": [20, 0], "dir": "E"}}, "primitives": [{"kind": "polygon", "points": [[-16, -9], [-16, 9], [0, 0]], "stroke": "ink", "fill": "paper", "stroke_width": 1.75}, {"kind": "polygon", "points": [[16, -9], [16, 9], [0, 0]], "stroke": "ink", "fill": "paper", "stroke_width": 1.75}, {"kind": "line", "x1": 0, "y1": -17, "x2": 0, "y2": -1, "stroke": "ink", "fill": "none", "stroke_width": 1.75}, {"kind": "line", "x1": -20, "y1": 0, "x2": -16, "y2": 0, "stroke": "ink", "fill": "none", "stroke_width": 1.75}, {"kind": "line", "x1": 16, "y1": 0, "x2": 20, "y2": 0, "stroke": "ink", "fill": "none", "stroke_width": 1.75}]},
+  "globe_valve": {"size_cells": [1, 1], "ports": {"inlet": {"pos": [-20, 0], "dir": "W"}, "outlet": {"pos": [20, 0], "dir": "E"}}, "primitives": [{"kind": "polygon", "points": [[-16, -10], [-16, 10], [0, 0]], "stroke": "ink", "fill": "paper", "stroke_width": 1.75}, {"kind": "polygon", "points": [[16, -10], [16, 10], [0, 0]], "stroke": "ink", "fill": "paper", "stroke_width": 1.75}, {"kind": "circle", "cx": 0, "cy": 0, "r": 4, "stroke": "ink", "fill": "ink", "stroke_width": 1.5}, {"kind": "line", "x1": 0, "y1": -4, "x2": 0, "y2": -15, "stroke": "ink", "fill": "none", "stroke_width": 1.75}, {"kind": "line", "x1": -9, "y1": -15, "x2": 9, "y2": -15, "stroke": "ink", "fill": "none", "stroke_width": 2}, {"kind": "line", "x1": -20, "y1": 0, "x2": -16, "y2": 0, "stroke": "ink", "fill": "none", "stroke_width": 1.75}, {"kind": "line", "x1": 16, "y1": 0, "x2": 20, "y2": 0, "stroke": "ink", "fill": "none", "stroke_width": 1.75}]},
+  "check_valve": {"size_cells": [1, 1], "ports": {"inlet": {"pos": [-20, 0], "dir": "W"}, "outlet": {"pos": [20, 0], "dir": "E"}}, "primitives": [{"kind": "line", "x1": -20, "y1": 0, "x2": -9, "y2": 0, "stroke": "ink", "fill": "none", "stroke_width": 1.75}, {"kind": "polyline", "points": [[4, -11], [-9, 0], [4, 11]], "stroke": "ink", "fill": "none", "stroke_width": 2}, {"kind": "circle", "cx": 4, "cy": 0, "r": 5, "stroke": "ink", "fill": "paper", "stroke_width": 1.75}, {"kind": "line", "x1": 9, "y1": 0, "x2": 20, "y2": 0, "stroke": "ink", "fill": "none", "stroke_width": 1.75}]},
+  "excess_flow_valve": {"size_cells": [1, 1], "ports": {"inlet": {"pos": [-20, 0], "dir": "W"}, "outlet": {"pos": [20, 0], "dir": "E"}}, "primitives": [{"kind": "rect", "x": -15, "y": -10, "width": 30, "height": 20, "stroke": "ink", "fill": "paper", "stroke_width": 1.75}, {"kind": "line", "x1": -20, "y1": 0, "x2": -15, "y2": 0, "stroke": "ink", "fill": "none", "stroke_width": 1.75}, {"kind": "line", "x1": 15, "y1": 0, "x2": 20, "y2": 0, "stroke": "ink", "fill": "none", "stroke_width": 1.75}]},
+  "relief_valve": {"size_cells": [1, 1], "ports": {"inlet": {"pos": [0, 20], "dir": "S"}, "vent": {"pos": [20, 0], "dir": "E", "optional": true}}, "primitives": [{"kind": "polygon", "points": [[-8, 16], [8, 16], [0, 0]], "stroke": "ink", "fill": "paper", "stroke_width": 1.75}, {"kind": "polygon", "points": [[16, -8], [16, 8], [0, 0]], "stroke": "ink", "fill": "paper", "stroke_width": 1.75}, {"kind": "polyline", "points": [[0, 0], [-4, -4], [4, -8], [-4, -12], [4, -16], [0, -18]], "stroke": "ink", "fill": "none", "stroke_width": 1.5}, {"kind": "line", "x1": 0, "y1": 16, "x2": 0, "y2": 20, "stroke": "ink", "fill": "none", "stroke_width": 1.75}, {"kind": "line", "x1": 16, "y1": 0, "x2": 20, "y2": 0, "stroke": "ink", "fill": "none", "stroke_width": 1.75}]},
+  "pressure_regulator": {"size_cells": [1, 1], "ports": {"inlet": {"pos": [-20, 0], "dir": "W"}, "outlet": {"pos": [20, 0], "dir": "E"}, "sense": {"pos": [0, -20], "dir": "N", "optional": true}}, "primitives": [{"kind": "polygon", "points": [[-16, -8], [-16, 8], [0, 0]], "stroke": "ink", "fill": "paper", "stroke_width": 1.75}, {"kind": "polygon", "points": [[16, -8], [16, 8], [0, 0]], "stroke": "ink", "fill": "paper", "stroke_width": 1.75}, {"kind": "path", "d": "M -10 -10 A 10 10 0 0 1 10 -10 Z", "stroke": "ink", "fill": "paper", "stroke_width": 1.75}, {"kind": "line", "x1": -20, "y1": 0, "x2": -16, "y2": 0, "stroke": "ink", "fill": "none", "stroke_width": 1.75}, {"kind": "line", "x1": 16, "y1": 0, "x2": 20, "y2": 0, "stroke": "ink", "fill": "none", "stroke_width": 1.75}]},
+  "regulator_assy": {"size_cells": [1, 1], "upright_glyphs": [{"text": "R", "at": [0, 0], "font_size_px": 11}], "ports": {"inlet": {"pos": [-20, 0], "dir": "W"}, "outlet": {"pos": [20, 0], "dir": "E"}, "gauge": {"pos": [0, -20], "dir": "N", "optional": true}}, "primitives": [{"kind": "rect", "x": -14, "y": -14, "width": 28, "height": 28, "stroke": "ink", "fill": "paper", "stroke_width": 1.75}, {"kind": "circle", "cx": 0, "cy": 0, "r": 10.5, "stroke": "ink", "fill": "none", "stroke_width": 1.5}, {"kind": "line", "x1": -20, "y1": 0, "x2": -14, "y2": 0, "stroke": "ink", "fill": "none", "stroke_width": 2}, {"kind": "line", "x1": 14, "y1": 0, "x2": 20, "y2": 0, "stroke": "ink", "fill": "none", "stroke_width": 2}, {"kind": "line", "x1": 0, "y1": -20, "x2": 0, "y2": -14, "stroke": "ink", "fill": "none", "stroke_width": 1.75}]},
+  "solenoid_valve_nc": {"size_cells": [1, 1], "ports": {"inlet": {"pos": [-20, 0], "dir": "W"}, "outlet": {"pos": [20, 0], "dir": "E"}, "coil": {"pos": [0, -20], "dir": "N", "optional": true}}, "primitives": [{"kind": "polygon", "points": [[-16, -8], [-16, 8], [0, 0]], "stroke": "ink", "fill": "ink", "stroke_width": 1.5}, {"kind": "polygon", "points": [[16, -8], [16, 8], [0, 0]], "stroke": "ink", "fill": "paper", "stroke_width": 1.75}, {"kind": "rect", "x": -9, "y": -18, "width": 18, "height": 10, "stroke": "ink", "fill": "paper", "stroke_width": 1.5}]},
+  "solenoid_valve_no": {"size_cells": [1, 1], "ports": {"inlet": {"pos": [-20, 0], "dir": "W"}, "outlet": {"pos": [20, 0], "dir": "E"}, "coil": {"pos": [0, -20], "dir": "N", "optional": true}}, "primitives": [{"kind": "polygon", "points": [[-16, -8], [-16, 8], [0, 0]], "stroke": "ink", "fill": "paper", "stroke_width": 1.75}, {"kind": "polygon", "points": [[16, -8], [16, 8], [0, 0]], "stroke": "ink", "fill": "paper", "stroke_width": 1.75}, {"kind": "rect", "x": -9, "y": -18, "width": 18, "height": 10, "stroke": "ink", "fill": "paper", "stroke_width": 1.5}]},
+  "solenoid_assy": {"size_cells": [1, 1], "upright_glyphs": [{"text": "S", "at": [0, 2], "font_size_px": 11}], "ports": {"inlet": {"pos": [-20, 0], "dir": "W"}, "outlet": {"pos": [20, 0], "dir": "E"}, "coil": {"pos": [0, -20], "dir": "N", "optional": true}}, "primitives": [{"kind": "rect", "x": -14, "y": -8, "width": 28, "height": 20, "stroke": "ink", "fill": "paper", "stroke_width": 1.75}, {"kind": "rect", "x": -10, "y": -18, "width": 20, "height": 10, "stroke": "ink", "fill": "paper", "stroke_width": 1.75}, {"kind": "line", "x1": -20, "y1": 0, "x2": -14, "y2": 0, "stroke": "ink", "fill": "none", "stroke_width": 2}, {"kind": "line", "x1": 14, "y1": 0, "x2": 20, "y2": 0, "stroke": "ink", "fill": "none", "stroke_width": 2}, {"kind": "line", "x1": 0, "y1": -20, "x2": 0, "y2": -18, "stroke": "ink", "fill": "none", "stroke_width": 1.5}]},
+  "hex_nipple_npt": {"size_cells": [1, 1], "ports": {"west": {"pos": [-20, 0], "dir": "W"}, "east": {"pos": [20, 0], "dir": "E"}}, "primitives": [{"kind": "rect", "x": -18, "y": -6, "width": 12, "height": 12, "stroke": "ink", "fill": "paper", "stroke_width": 1.5}, {"kind": "rect", "x": 6, "y": -6, "width": 12, "height": 12, "stroke": "ink", "fill": "paper", "stroke_width": 1.5}, {"kind": "rect", "x": -6, "y": -11, "width": 12, "height": 22, "stroke": "ink", "fill": "paper", "stroke_width": 1.75}, {"kind": "line", "x1": -6, "y1": -5, "x2": 6, "y2": -5, "stroke": "ink", "fill": "none", "stroke_width": 1.25}, {"kind": "line", "x1": -6, "y1": 5, "x2": 6, "y2": 5, "stroke": "ink", "fill": "none", "stroke_width": 1.25}, {"kind": "line", "x1": -20, "y1": 0, "x2": -18, "y2": 0, "stroke": "ink", "fill": "none", "stroke_width": 1.75}, {"kind": "line", "x1": 18, "y1": 0, "x2": 20, "y2": 0, "stroke": "ink", "fill": "none", "stroke_width": 1.75}]},
+  "hex_nipple_npt_sae45": {"size_cells": [1, 1], "ports": {"inlet": {"pos": [-20, 0], "dir": "W"}, "outlet": {"pos": [20, 0], "dir": "E"}}, "primitives": [{"kind": "rect", "x": -18, "y": -6, "width": 12, "height": 12, "stroke": "ink", "fill": "paper", "stroke_width": 1.5}, {"kind": "rect", "x": -6, "y": -11, "width": 11, "height": 22, "stroke": "ink", "fill": "paper", "stroke_width": 1.75}, {"kind": "path", "d": "M 5 -8 L 14 -6 L 20 0 L 14 6 L 5 8 Z", "stroke": "ink", "fill": "paper", "stroke_width": 1.75}, {"kind": "path", "d": "M 8 -5 L 15 0 L 8 5", "stroke": "ink", "fill": "none", "stroke_width": 1.5}, {"kind": "path", "d": "M 12 -4 L 18 0 L 12 4", "stroke": "ink", "fill": "none", "stroke_width": 1.5}, {"kind": "line", "x1": -20, "y1": 0, "x2": -18, "y2": 0, "stroke": "ink", "fill": "none", "stroke_width": 1.75}]},
+  "reducing_hex_nipple_npt": {"size_cells": [1, 1], "ports": {"inlet": {"pos": [-20, 0], "dir": "W"}, "outlet": {"pos": [20, 0], "dir": "E"}}, "primitives": [{"kind": "rect", "x": -18, "y": -8, "width": 12, "height": 16, "stroke": "ink", "fill": "paper", "stroke_width": 1.5}, {"kind": "rect", "x": -6, "y": -12, "width": 12, "height": 24, "stroke": "ink", "fill": "paper", "stroke_width": 1.75}, {"kind": "rect", "x": 6, "y": -4.5, "width": 12, "height": 9, "stroke": "ink", "fill": "paper", "stroke_width": 1.5}, {"kind": "line", "x1": -20, "y1": 0, "x2": -18, "y2": 0, "stroke": "ink", "fill": "none", "stroke_width": 1.75}, {"kind": "line", "x1": 18, "y1": 0, "x2": 20, "y2": 0, "stroke": "ink", "fill": "none", "stroke_width": 1.75}]},
+  "reducing_bushing_npt": {"size_cells": [1, 1], "ports": {"inlet": {"pos": [-20, 0], "dir": "W"}, "outlet": {"pos": [20, 0], "dir": "E"}}, "primitives": [{"kind": "path", "d": "M -18 -10 L 6 -10 L 6 -13 L 16 -13 L 16 -5 L 4 -5 L 4 5 L 16 5 L 16 13 L 6 13 L 6 10 L -18 10 Z", "stroke": "ink", "fill": "paper", "stroke_width": 1.75}, {"kind": "line", "x1": 6, "y1": -10, "x2": 6, "y2": 10, "stroke": "ink", "fill": "none", "stroke_width": 1.25}, {"kind": "line", "x1": -20, "y1": 0, "x2": -18, "y2": 0, "stroke": "ink", "fill": "none", "stroke_width": 1.75}, {"kind": "line", "x1": 16, "y1": 0, "x2": 20, "y2": 0, "stroke": "ink", "fill": "none", "stroke_width": 1.75}]},
+  "filter_wye": {"size_cells": [1, 1], "ports": {"inlet": {"pos": [-20, 0], "dir": "W"}, "outlet": {"pos": [20, 0], "dir": "E"}, "blowdown": {"pos": [10, 20], "dir": "S", "optional": true}}, "primitives": [{"kind": "rect", "x": -16, "y": -6, "width": 32, "height": 12, "stroke": "ink", "fill": "paper", "stroke_width": 1.75}, {"kind": "polygon", "points": [[-4, 6], [6, 6], [14, 18], [4, 18]], "stroke": "ink", "fill": "paper", "stroke_width": 1.75}, {"kind": "line", "x1": -20, "y1": 0, "x2": -16, "y2": 0, "stroke": "ink", "fill": "none", "stroke_width": 1.75}, {"kind": "line", "x1": 16, "y1": 0, "x2": 20, "y2": 0, "stroke": "ink", "fill": "none", "stroke_width": 1.75}]},
+  "tee_fitting": {"size_cells": [1, 1], "has_body_text": true, "ports": {"west": {"pos": [-20, 0], "dir": "W"}, "east": {"pos": [20, 0], "dir": "E"}, "branch": {"pos": [0, 20], "dir": "S"}}, "primitives": [{"kind": "path", "d": "M -18 -8 L 18 -8 L 18 8 L 8 8 L 8 18 L -8 18 L -8 8 L -18 8 Z", "stroke": "ink", "fill": "paper", "stroke_width": 1.75}, {"kind": "line", "x1": -20, "y1": 0, "x2": -18, "y2": 0, "stroke": "ink", "fill": "none", "stroke_width": 1.75}, {"kind": "line", "x1": 18, "y1": 0, "x2": 20, "y2": 0, "stroke": "ink", "fill": "none", "stroke_width": 1.75}, {"kind": "line", "x1": 0, "y1": 18, "x2": 0, "y2": 20, "stroke": "ink", "fill": "none", "stroke_width": 1.75}]},
+  "elbow_fitting": {"size_cells": [1, 1], "ports": {"inlet": {"pos": [-20, 0], "dir": "W"}, "outlet": {"pos": [0, 20], "dir": "S"}}, "primitives": [{"kind": "path", "d": "M -18 -8 L 0 -8 A 8 8 0 0 1 8 0 L 8 18 L -8 18 L -8 8 L -18 8 Z", "stroke": "ink", "fill": "paper", "stroke_width": 1.75}, {"kind": "line", "x1": -20, "y1": 0, "x2": -18, "y2": 0, "stroke": "ink", "fill": "none", "stroke_width": 1.75}, {"kind": "line", "x1": 0, "y1": 18, "x2": 0, "y2": 20, "stroke": "ink", "fill": "none", "stroke_width": 1.75}]},
+  "cross_fitting": {"size_cells": [1, 1], "has_body_text": true, "ports": {"north": {"pos": [0, -20], "dir": "N"}, "south": {"pos": [0, 20], "dir": "S"}, "west": {"pos": [-20, 0], "dir": "W"}, "east": {"pos": [20, 0], "dir": "E"}}, "primitives": [{"kind": "path", "d": "M -8 -18 L 8 -18 L 8 -8 L 18 -8 L 18 8 L 8 8 L 8 18 L -8 18 L -8 8 L -18 8 L -18 -8 L -8 -8 Z", "stroke": "ink", "fill": "paper", "stroke_width": 1.75}, {"kind": "line", "x1": 0, "y1": -20, "x2": 0, "y2": -18, "stroke": "ink", "fill": "none", "stroke_width": 1.75}, {"kind": "line", "x1": 0, "y1": 18, "x2": 0, "y2": 20, "stroke": "ink", "fill": "none", "stroke_width": 1.75}, {"kind": "line", "x1": -20, "y1": 0, "x2": -18, "y2": 0, "stroke": "ink", "fill": "none", "stroke_width": 1.75}, {"kind": "line", "x1": 18, "y1": 0, "x2": 20, "y2": 0, "stroke": "ink", "fill": "none", "stroke_width": 1.75}]},
+  "npt_union": {"size_cells": [1, 1], "ports": {"inlet": {"pos": [-20, 0], "dir": "W"}, "outlet": {"pos": [20, 0], "dir": "E"}}, "primitives": [{"kind": "rect", "x": -16, "y": -6, "width": 32, "height": 12, "stroke": "ink", "fill": "paper", "stroke_width": 1.5}, {"kind": "line", "x1": -6, "y1": -13, "x2": -6, "y2": 13, "stroke": "ink", "fill": "none", "stroke_width": 2}, {"kind": "line", "x1": 0, "y1": -15, "x2": 0, "y2": 15, "stroke": "ink", "fill": "none", "stroke_width": 2.5}, {"kind": "line", "x1": 6, "y1": -13, "x2": 6, "y2": 13, "stroke": "ink", "fill": "none", "stroke_width": 2}]},
+  "dial_gauge": {"size_cells": [1, 1], "ports": {"inlet": {"pos": [0, 20], "dir": "S"}}, "primitives": [{"kind": "circle", "cx": 0, "cy": -4, "r": 13, "stroke": "ink", "fill": "paper", "stroke_width": 1.75}, {"kind": "line", "x1": -5, "y1": 1, "x2": 6, "y2": -10, "stroke": "ink", "fill": "none", "stroke_width": 1.75}, {"kind": "line", "x1": 0, "y1": 9, "x2": 0, "y2": 20, "stroke": "ink", "fill": "none", "stroke_width": 2}]},
+  "stemmed_gauge": {"size_cells": [1, 1], "upright_glyphs": [{"text": "G", "at": [0, -3], "font_size_px": 11}], "ports": {"stem": {"pos": [0, 20], "dir": "S"}}, "primitives": [{"kind": "circle", "cx": 0, "cy": -3, "r": 13, "stroke": "ink", "fill": "paper", "stroke_width": 1.75}, {"kind": "circle", "cx": 0, "cy": -3, "r": 10, "stroke": "ink", "fill": "none", "stroke_width": 1.25}, {"kind": "rect", "x": -4, "y": 10, "width": 8, "height": 5, "stroke": "ink", "fill": "paper", "stroke_width": 1.5}, {"kind": "line", "x1": 0, "y1": 15, "x2": 0, "y2": 20, "stroke": "ink", "fill": "none", "stroke_width": 2}]},
+  "strainer_filter": {"size_cells": [1, 1], "ports": {"inlet": {"pos": [-20, 0], "dir": "W"}, "outlet": {"pos": [20, 0], "dir": "E"}}, "primitives": [{"kind": "polygon", "points": [[-16, 0], [0, -13], [16, 0], [0, 13]], "stroke": "ink", "fill": "paper", "stroke_width": 1.75}, {"kind": "line", "x1": 0, "y1": -13, "x2": 0, "y2": 13, "stroke": "ink", "fill": "none", "stroke_width": 1.5, "dasharray": "3,2"}]},
+  "spray_burner_nozzle": {"size_cells": [1, 1], "ports": {"inlet": {"pos": [-20, 0], "dir": "W"}, "spray": {"pos": [20, 0], "dir": "E", "optional": true}}, "primitives": [{"kind": "polygon", "points": [[-16, -8], [4, -3], [4, 3], [-16, 8]], "stroke": "ink", "fill": "paper", "stroke_width": 1.75}, {"kind": "line", "x1": 7, "y1": -3, "x2": 18, "y2": -10, "stroke": "ink", "fill": "none", "stroke_width": 1.5, "dasharray": "3,2"}, {"kind": "line", "x1": 7, "y1": 0, "x2": 20, "y2": 0, "stroke": "ink", "fill": "none", "stroke_width": 1.5, "dasharray": "3,2"}, {"kind": "line", "x1": 7, "y1": 3, "x2": 18, "y2": 10, "stroke": "ink", "fill": "none", "stroke_width": 1.5, "dasharray": "3,2"}]},
+  "grommet": {"size_cells": [0.5, 1], "is_portal": true, "ports": {"west": {"pos": [-10, 0], "dir": "W"}, "east": {"pos": [10, 0], "dir": "E"}, "north": {"pos": [0, -20], "dir": "N", "optional": true}, "south": {"pos": [0, 20], "dir": "S", "optional": true}}, "primitives": [{"kind": "ellipse", "cx": 0, "cy": 0, "rx": 8, "ry": 14, "stroke": "ink", "fill": "paper", "stroke_width": 2}, {"kind": "ellipse", "cx": 0, "cy": 0, "rx": 4, "ry": 8, "stroke": "ink", "fill": "none", "stroke_width": 1.5}]},
+  "bulkhead_pass": {"size_cells": [0.5, 1], "is_portal": true, "ports": {"west": {"pos": [-10, 0], "dir": "W"}, "east": {"pos": [10, 0], "dir": "E"}, "north": {"pos": [0, -20], "dir": "N", "optional": true}, "south": {"pos": [0, 20], "dir": "S", "optional": true}}, "primitives": [{"kind": "rect", "x": -8, "y": -16, "width": 16, "height": 32, "stroke": "ink", "fill": "paper", "stroke_width": 1.75}, {"kind": "line", "x1": -3, "y1": -18, "x2": -3, "y2": 18, "stroke": "ink", "fill": "none", "stroke_width": 2}, {"kind": "line", "x1": 3, "y1": -18, "x2": 3, "y2": 18, "stroke": "ink", "fill": "none", "stroke_width": 2}]},
+  "conduit_collar": {"size_cells": [0.5, 1], "is_portal": true, "ports": {"west": {"pos": [-10, 0], "dir": "W"}, "east": {"pos": [10, 0], "dir": "E"}, "north": {"pos": [0, -20], "dir": "N", "optional": true}, "south": {"pos": [0, 20], "dir": "S", "optional": true}}, "primitives": [{"kind": "rect", "x": -9, "y": -12, "width": 18, "height": 24, "stroke": "ink", "fill": "paper", "stroke_width": 1.75}, {"kind": "line", "x1": -9, "y1": -6, "x2": 9, "y2": -6, "stroke": "ink", "fill": "none", "stroke_width": 1.25}, {"kind": "line", "x1": -9, "y1": 6, "x2": 9, "y2": 6, "stroke": "ink", "fill": "none", "stroke_width": 1.25}]},
+  "manifold_port": {"size_cells": [0.5, 1], "is_portal": true, "ports": {"west": {"pos": [-10, 0], "dir": "W"}, "east": {"pos": [10, 0], "dir": "E"}, "north": {"pos": [0, -20], "dir": "N", "optional": true}, "south": {"pos": [0, 20], "dir": "S", "optional": true}}, "primitives": [{"kind": "polygon", "points": [[-8, -14], [8, -14], [10, 0], [8, 14], [-8, 14], [-10, 0]], "stroke": "ink", "fill": "paper", "stroke_width": 1.75}, {"kind": "circle", "cx": 0, "cy": 0, "r": 5, "stroke": "ink", "fill": "none", "stroke_width": 1.5}]},
+  "gnd_chassis": {"size_cells": [0.5, 0.5], "is_rail_flag": true, "ports": {"pin": {"pos": [0, -10], "dir": "N"}}, "primitives": [{"kind": "line", "x1": 0, "y1": -10, "x2": 0, "y2": 2, "stroke": "ink", "fill": "none", "stroke_width": 1.75}, {"kind": "line", "x1": -8, "y1": 2, "x2": 8, "y2": 2, "stroke": "ink", "fill": "none", "stroke_width": 2}, {"kind": "line", "x1": -7, "y1": 2, "x2": -10, "y2": 9, "stroke": "ink", "fill": "none", "stroke_width": 1.5}, {"kind": "line", "x1": 0, "y1": 2, "x2": -3, "y2": 9, "stroke": "ink", "fill": "none", "stroke_width": 1.5}, {"kind": "line", "x1": 7, "y1": 2, "x2": 4, "y2": 9, "stroke": "ink", "fill": "none", "stroke_width": 1.5}]},
+  "gnd_earth": {"size_cells": [0.5, 0.5], "is_rail_flag": true, "ports": {"pin": {"pos": [0, -10], "dir": "N"}}, "primitives": [{"kind": "line", "x1": 0, "y1": -10, "x2": 0, "y2": 0, "stroke": "ink", "fill": "none", "stroke_width": 1.75}, {"kind": "line", "x1": -9, "y1": 0, "x2": 9, "y2": 0, "stroke": "ink", "fill": "none", "stroke_width": 2}, {"kind": "line", "x1": -6, "y1": 4.5, "x2": 6, "y2": 4.5, "stroke": "ink", "fill": "none", "stroke_width": 1.75}, {"kind": "line", "x1": -3, "y1": 9, "x2": 3, "y2": 9, "stroke": "ink", "fill": "none", "stroke_width": 1.5}]},
+  "pwr_rail_flag": {"size_cells": [0.5, 0.5], "is_rail_flag": true, "ports": {"pin": {"pos": [0, 10], "dir": "S"}}, "primitives": [{"kind": "line", "x1": 0, "y1": 10, "x2": 0, "y2": -2, "stroke": "ink", "fill": "none", "stroke_width": 1.75}, {"kind": "polygon", "points": [[0, -9], [-7, -1], [7, -1]], "stroke": "ink", "fill": "paper", "stroke_width": 1.75}]},
+  "hyd_tank_drop": {"size_cells": [0.5, 0.5], "is_rail_flag": true, "ports": {"pin": {"pos": [0, -10], "dir": "N"}}, "primitives": [{"kind": "line", "x1": 0, "y1": -10, "x2": 0, "y2": 4, "stroke": "ink", "fill": "none", "stroke_width": 1.75}, {"kind": "polyline", "points": [[-8, 0], [-8, 8], [8, 8], [8, 0]], "stroke": "ink", "fill": "none", "stroke_width": 1.75}]},
+  "offpage_in": {"size_cells": [1, 0.5], "is_rail_flag": true, "ports": {"pin": {"pos": [20, 0], "dir": "E"}}, "primitives": [{"kind": "polygon", "points": [[-18, -8], [8, -8], [20, 0], [8, 8], [-18, 8]], "stroke": "ink", "fill": "paper", "stroke_width": 1.75}]},
+  "offpage_out": {"size_cells": [1, 0.5], "is_rail_flag": true, "ports": {"pin": {"pos": [-20, 0], "dir": "W"}}, "primitives": [{"kind": "polygon", "points": [[18, -8], [-8, -8], [-20, 0], [-8, 8], [18, 8]], "stroke": "ink", "fill": "paper", "stroke_width": 1.75}]}
+}
+</script>
+
+<script>
+(function () {
+  "use strict";
+
+  const CELL_PX = 40;
+  const TRACK_PX = 10;
+  const PIN_PITCH_PX = 20;
+  const END_MARGIN_PX = 10;
+  const CW_DIRS = ["N", "E", "S", "W"];
+  const PARAMETRIC_KINDS = new Set([
+    "terminal_strip",
+    "fuse_block",
+    "plug_connector",
+    "receptacle_connector",
+    "ecu_box",
+    "manifold_bank"
+  ]);
+  const ROOT_KEY_ORDER = [
+    "schema_version", "title", "note", "stencil_dirs", "symbol_legend",
+    "title_block", "templates", "zones", "components", "nets"
+  ];
+  const TEMPLATE_KEY_ORDER = ["params", "exports", "components", "nets", "note"];
+  const ZONE_KEY_ORDER = [
+    "label", "origin", "bounds", "padding", "border", "pinned",
+    "dock", "arrange", "instances", "overrides", "note"
+  ];
+  const ARRANGE_KEY_ORDER = [
+    "kind", "type", "flow", "at", "cols", "gap",
+    "col_gap", "row_gap", "connect_style", "items", "note"
+  ];
+  const INSTANCE_KEY_ORDER = ["template", "at", "params", "note"];
+  const DOCK_KEY_ORDER = ["dir", "of_zone", "gap", "align_x", "align_y"];
+  const COMPONENT_KEY_ORDER = [
+    "stencil", "zone", "pos", "place", "rot", "flip_x", "flip_y", "scale",
+    "pins", "sides", "bind_net", "zone_edge", "label", "sublabel", "body_text",
+    "size", "port_sizes", "part_no", "label_angle", "preserve_svg_styles",
+    "pinned", "nc_ports", "note"
+  ];
+  const NET_KEY_ORDER = [
+    "id", "from", "to", "pins", "style", "via", "waypoints",
+    "label", "size", "cut_length", "corner_radius", "note"
+  ];
+
+  const PRESETS = JSON.parse(document.getElementById("schemgrid-presets").textContent);
+  const BUNDLED_STENCILS = JSON.parse(document.getElementById("schemgrid-stencils").textContent);
+  const sessionCustomStencils = Object.create(null);
+
+  const svgEl = document.getElementById("editor-svg");
+  const SVG_NS = svgEl.namespaceURI;
+  const canvasBgEl = document.getElementById("canvas-bg");
+  const layerZonesEl = document.getElementById("layer-zones");
+  const layerNetsEl = document.getElementById("layer-net-guides");
+  const layerCompsEl = document.getElementById("layer-components");
+  const presetSelect = document.getElementById("preset-select");
+  const openSpecBtn = document.getElementById("open-spec-btn");
+  const openSpecInput = document.getElementById("open-spec-input");
+  const saveSpecBtn = document.getElementById("save-spec-btn");
+  const loadStencilBtn = document.getElementById("load-stencil-btn");
+  const loadStencilInput = document.getElementById("load-stencil-input");
+  const snapStepSelect = document.getElementById("snap-step-select");
+  const themeSelect = document.getElementById("theme-select");
+  const fitViewBtn = document.getElementById("fit-view-btn");
+  const inspectorBody = document.getElementById("inspector-body");
+  const customStencilList = document.getElementById("custom-stencil-list");
+  const statusMsg = document.getElementById("status-msg");
+  const cursorCoords = document.getElementById("cursor-coords");
+
+  let rawSpec = deepClone(PRESETS.relay_can_box);
+  let activeFileName = "relay_can_box.schematic.json";
+  let snapStep = 0.25;
+  let selection = null;
+  let viewBox = { x: -120, y: -120, w: 1200, h: 720 };
+  let dragState = null;
+  let lastResolved = null;
+
+  function deepClone(obj) {
+    return JSON.parse(JSON.stringify(obj));
+  }
+
+  function cleanZero(n) {
+    const v = Math.abs(n) < 1e-9 ? 0 : n;
+    return v;
+  }
+
+  function snapCoord(val, step) {
+    const s = step || 0.25;
+    const u = Math.round(Number(val) / s) * s;
+    return cleanZero(Math.round(u * 10000) / 10000);
+  }
+
+  function setStatus(msg) {
+    statusMsg.textContent = msg;
+  }
+
+  function svgElCreate(tag, attrs) {
+    const el = document.createElementNS(SVG_NS, tag);
+    if (attrs) {
+      for (const [k, v] of Object.entries(attrs)) {
+        if (v !== null && v !== undefined) {
+          el.setAttribute(k, String(v));
+        }
+      }
+    }
+    return el;
+  }
+
+  function buildParametricStencil(stencilId, comp) {
+    let labels = [];
+    const rawPins = comp && comp.pins !== undefined ? comp.pins : 4;
+    if (typeof rawPins === "number" && Number.isInteger(rawPins) && rawPins >= 1) {
+      const count = Math.min(48, rawPins);
+      for (let i = 1; i <= count; i++) {
+        labels.push(String(i));
+      }
+    } else if (Array.isArray(rawPins) && rawPins.length > 0) {
+      labels = rawPins.slice(0, 48).map((p) => String(p));
+    } else {
+      labels = ["1", "2", "3", "4"];
+    }
+    const sides = comp && comp.sides === "dual" ? "dual" : "single";
+    const wPx = stencilId === "ecu_box" ? 80 : 40;
+    const halfW = 0.5 * wPx;
+    const ports = {};
+    let nRows = labels.length;
+    let hPx = 2 * END_MARGIN_PX + (nRows - 1) * PIN_PITCH_PX;
+
+    if (sides === "single") {
+      const pdir = stencilId === "receptacle_connector" ? "W" : "E";
+      const px = pdir === "W" ? -halfW : halfW;
+      for (let k = 0; k < labels.length; k++) {
+        const yk = TRACK_PX * (2 * k + 1 - nRows);
+        ports[labels[k]] = { pos: [px, cleanZero(yk)], dir: pdir };
+      }
+    } else {
+      const nLeft = Math.floor((labels.length + 1) / 2);
+      nRows = Math.max(1, nLeft);
+      hPx = 2 * END_MARGIN_PX + (nRows - 1) * PIN_PITCH_PX;
+      for (let k = 0; k < nLeft; k++) {
+        const yk = TRACK_PX * (2 * k + 1 - nRows);
+        ports[labels[k]] = { pos: [-halfW, cleanZero(yk)], dir: "W" };
+      }
+      for (let k = 0; k < labels.length - nLeft; k++) {
+        const yk = TRACK_PX * (2 * k + 1 - nRows);
+        ports[labels[nLeft + k]] = { pos: [halfW, cleanZero(yk)], dir: "E" };
+      }
+    }
+
+    if (stencilId === "manifold_bank" && !ports.supply) {
+      ports.supply = { pos: [0, -0.5 * hPx], dir: "N", optional: true };
+    }
+
+    const halfH = 0.5 * hPx;
+    const primitives = [
+      { kind: "rect", x: -halfW + 4, y: -halfH, width: wPx - 8, height: hPx, stroke: "ink", fill: "paper", stroke_width: 1.75 }
+    ];
+    if (stencilId === "ecu_box") {
+      primitives.push({ kind: "rect", x: -halfW + 8, y: -halfH + 4, width: wPx - 16, height: Math.max(2, hPx - 8), stroke: "ink", fill: "none", stroke_width: 1.2 });
+    }
+    for (const p of Object.values(ports)) {
+      const [px, py] = p.pos;
+      if (p.dir === "E") {
+        primitives.push({ kind: "line", x1: halfW - 4, y1: py, x2: px, y2: py, stroke: "ink", fill: "none", stroke_width: 1.75 });
+      } else if (p.dir === "W") {
+        primitives.push({ kind: "line", x1: px, y1: py, x2: -halfW + 4, y2: py, stroke: "ink", fill: "none", stroke_width: 1.75 });
+      }
+    }
+    return {
+      size_cells: [wPx / CELL_PX, hPx / CELL_PX],
+      ports,
+      primitives,
+      upright_glyphs: [],
+      is_portal: false,
+      is_rail_flag: false,
+      has_body_text: false
+    };
+  }
+
+  function resolveStencil(stencilId, comp) {
+    if (sessionCustomStencils[stencilId]) {
+      return sessionCustomStencils[stencilId];
+    }
+    if (PARAMETRIC_KINDS.has(stencilId)) {
+      return buildParametricStencil(stencilId, comp);
+    }
+    if (BUNDLED_STENCILS[stencilId]) {
+      return BUNDLED_STENCILS[stencilId];
+    }
+    return {
+      size_cells: [1, 1],
+      ports: {
+        inlet: { pos: [-20, 0], dir: "W" },
+        outlet: { pos: [20, 0], dir: "E" }
+      },
+      primitives: [
+        { kind: "rect", x: -16, y: -16, width: 32, height: 32, stroke: "ink", fill: "paper", stroke_width: 1.75 }
+      ],
+      upright_glyphs: [{ text: "?", at: [0, 0], font_size_px: 11 }]
+    };
+  }
+
+  function transformPoint(px, py, flipX, flipY, rot) {
+    const x1 = flipX ? -px : px;
+    const y1 = flipY ? -py : py;
+    if (rot === 90) { return [cleanZero(-y1), cleanZero(x1)]; }
+    if (rot === 180) { return [cleanZero(-x1), cleanZero(-y1)]; }
+    if (rot === 270) { return [cleanZero(y1), cleanZero(-x1)]; }
+    return [cleanZero(x1), cleanZero(y1)];
+  }
+
+  function transformDir(dir, flipX, flipY, rot) {
+    let d1 = dir;
+    if (flipX) {
+      if (d1 === "E") { d1 = "W"; }
+      else if (d1 === "W") { d1 = "E"; }
+    }
+    if (flipY) {
+      if (d1 === "N") { d1 = "S"; }
+      else if (d1 === "S") { d1 = "N"; }
+    }
+    const idx = CW_DIRS.indexOf(d1);
+    if (idx < 0) { return "E"; }
+    return CW_DIRS[(idx + Math.floor((rot || 0) / 90)) % 4];
+  }
+
+  function substituteParams(val, params) {
+    if (typeof val === "string") {
+      if (val.startsWith("{") && val.endsWith("}")) {
+        const key = val.slice(1, -1);
+        if (Object.prototype.hasOwnProperty.call(params, key)) {
+          return params[key];
+        }
+      }
+      return val.replace(/\{([A-Za-z0-9_]+)\}/g, (m, k) => (
+        Object.prototype.hasOwnProperty.call(params, k) ? String(params[k]) : m
+      ));
+    }
+    if (Array.isArray(val)) {
+      return val.map((item) => substituteParams(item, params));
+    }
+    if (val && typeof val === "object") {
+      const out = {};
+      for (const [k, v] of Object.entries(val)) {
+        out[k] = substituteParams(v, params);
+      }
+      return out;
+    }
+    return val;
+  }
+
+  function expandTemplates(spec) {
+    const srcZones = spec && spec.zones && typeof spec.zones === "object" ? spec.zones : {};
+    const srcComps = spec && spec.components && typeof spec.components === "object" ? spec.components : {};
+    const srcNets = Array.isArray(spec && spec.nets) ? spec.nets : [];
+    let hasInstances = false;
+    for (const zcfg of Object.values(srcZones)) {
+      if (zcfg && typeof zcfg === "object" && zcfg.instances && typeof zcfg.instances === "object" && Object.keys(zcfg.instances).length > 0) {
+        hasInstances = true;
+        break;
+      }
+    }
+    if (!hasInstances) {
+      return {
+        working: {
+          zones: Object.assign({}, srcZones),
+          components: Object.assign({}, srcComps),
+          nets: srcNets.slice()
+        },
+        templateChildSource: {}
+      };
+    }
+    const working = deepClone(spec);
+    if (!working.zones) { working.zones = {}; }
+    if (!working.components) { working.components = {}; }
+    if (!Array.isArray(working.nets)) { working.nets = []; }
+    const templates = working.templates && typeof working.templates === "object" ? working.templates : {};
+    const templateChildSource = {};
+    const exportMap = {};
+
+    for (const [zid, zcfg] of Object.entries(working.zones)) {
+      if (!zcfg || typeof zcfg !== "object" || !zcfg.instances) { continue; }
+      const overrides = zcfg.overrides && typeof zcfg.overrides === "object" ? zcfg.overrides : {};
+      for (const [iid, icfg] of Object.entries(zcfg.instances)) {
+        if (!icfg || typeof icfg !== "object") { continue; }
+        const tpl = templates[icfg.template];
+        if (!tpl || typeof tpl !== "object") { continue; }
+        const mergedParams = Object.assign({}, tpl.params || {}, icfg.params || {});
+        const at = Array.isArray(icfg.at) && icfg.at.length === 2 ? icfg.at : [0, 0];
+        const tComps = tpl.components && typeof tpl.components === "object" ? tpl.components : {};
+        for (const [childId, cdef] of Object.entries(tComps)) {
+          const fullId = iid + "_" + childId;
+          const comp = substituteParams(deepClone(cdef), mergedParams);
+          comp.zone = zid;
+          if (Array.isArray(comp.pos) && comp.pos.length === 2) {
+            comp.pos = [snapCoord(comp.pos[0] + at[0]), snapCoord(comp.pos[1] + at[1])];
+          }
+          if (comp.place && typeof comp.place === "object") {
+            const p = comp.place;
+            for (const dk of ["of", "above", "below", "left_of", "right_of"]) {
+              if (typeof p[dk] === "string" && tComps[p[dk]]) {
+                p[dk] = iid + "_" + p[dk];
+              }
+            }
+          }
+          if (overrides[fullId] && typeof overrides[fullId] === "object") {
+            Object.assign(comp, deepClone(overrides[fullId]));
+          }
+          working.components[fullId] = comp;
+          templateChildSource[fullId] = { zoneId: zid, overrideId: fullId };
+        }
+        if (tpl.exports && typeof tpl.exports === "object") {
+          for (const [alias, target] of Object.entries(tpl.exports)) {
+            if (typeof target === "string" && target.includes(".")) {
+              const idx = target.indexOf(".");
+              const ch = target.slice(0, idx);
+              const prt = target.slice(idx + 1);
+              exportMap[iid + "." + alias] = iid + "_" + ch + "." + prt;
+            }
+          }
+        }
+        if (Array.isArray(tpl.nets)) {
+          for (let nIdx = 0; nIdx < tpl.nets.length; nIdx++) {
+            const tn = substituteParams(deepClone(tpl.nets[nIdx]), mergedParams);
+            const prefixRef = (ref) => {
+              if (typeof ref !== "string") { return ref; }
+              if (ref.includes(".")) {
+                const idx = ref.indexOf(".");
+                const ch = ref.slice(0, idx);
+                return tComps[ch] ? iid + "_" + ch + ref.slice(idx) : ref;
+              }
+              return tComps[ref] ? iid + "_" + ref : ref;
+            };
+            tn.id = iid + "_" + (tn.id || ("net_" + nIdx));
+            if (tn.from) { tn.from = prefixRef(tn.from); }
+            if (tn.to) { tn.to = prefixRef(tn.to); }
+            if (Array.isArray(tn.pins)) { tn.pins = tn.pins.map(prefixRef); }
+            working.nets.push(tn);
+          }
+        }
+      }
+    }
+
+    const rewriteExport = (ref) => (exportMap[ref] ? exportMap[ref] : ref);
+    for (const net of working.nets) {
+      if (net.from) { net.from = rewriteExport(net.from); }
+      if (net.to) { net.to = rewriteExport(net.to); }
+      if (Array.isArray(net.pins)) { net.pins = net.pins.map(rewriteExport); }
+    }
+    return { working, templateChildSource };
+  }
+
+  function getFootprint(comp, resolvedStencil) {
+    const st = resolvedStencil || resolveStencil(comp.stencil, comp);
+    let [w, h] = st.size_cells || [1, 1];
+    const rot = comp.rot || 0;
+    if (rot === 90 || rot === 270) {
+      const tmp = w;
+      w = h;
+      h = tmp;
+    }
+    const sc = typeof comp.scale === "number" && comp.scale > 0 ? comp.scale : 1;
+    return [w * sc, h * sc];
+  }
+
+  function lookupPortByDir(comp, cardinal, resolvedStencil) {
+    const st = resolvedStencil || resolveStencil(comp.stencil, comp);
+    const ports = st.ports || {};
+    const req = [];
+    const opt = [];
+    for (const [pname, pdef] of Object.entries(ports)) {
+      const d = transformDir(pdef.dir, Boolean(comp.flip_x), Boolean(comp.flip_y), comp.rot || 0);
+      if (d === cardinal) {
+        if (pdef.optional) { opt.push(pname); }
+        else { req.push(pname); }
+      }
+    }
+    return req[0] || opt[0] || null;
+  }
+
+  function resolveLayout(spec) {
+    const { working, templateChildSource } = expandTemplates(spec);
+    const zonesRaw = working.zones;
+    const comps = working.components;
+    const nets = working.nets.slice();
+    const resolvedStencils = {};
+    const footprints = {};
+    const compZones = {};
+    const zoneComps = {};
+
+    for (const zid of Object.keys(zonesRaw)) {
+      zoneComps[zid] = [];
+    }
+    for (const [cid, comp] of Object.entries(comps)) {
+      const st = resolveStencil(comp.stencil, comp);
+      resolvedStencils[cid] = st;
+      footprints[cid] = getFootprint(comp, st);
+      const zid = comp.zone || "__ROOT__";
+      compZones[cid] = zid;
+      if (!zoneComps[zid]) { zoneComps[zid] = []; }
+      zoneComps[zid].push(cid);
+      if (!zonesRaw[zid]) {
+        zonesRaw[zid] = { origin: [0, 0], border: "none" };
+      }
+    }
+
+    const localPos = {};
+    const zoneBounds = {};
+    const zoneBorder = {};
+
+    for (const [zid, zcfg] of Object.entries(zonesRaw)) {
+      const zCids = zoneComps[zid] || [];
+      const zSet = new Set(zCids);
+      const arranged = new Set();
+
+      for (const cid of zCids) {
+        const c = comps[cid];
+        if (c.pinned === true && Array.isArray(c.pos) && c.pos.length === 2) {
+          localPos[cid] = [snapCoord(c.pos[0]), snapCoord(c.pos[1])];
+        }
+      }
+
+      let chainIdx = 0;
+      const rules = Array.isArray(zcfg.arrange) ? zcfg.arrange : [];
+      for (const rule of rules) {
+        if (!rule || typeof rule !== "object") { continue; }
+        const mode = rule.kind || rule.type || rule.flow;
+        const items = Array.isArray(rule.items) ? rule.items.filter((i) => comps[i]) : [];
+        if (items.length === 0) { continue; }
+        const connectStyle = rule.connect_style || null;
+        const gap = Math.max(0.5, rule.gap !== undefined ? Number(rule.gap) : (connectStyle ? 1.0 : 2.0));
+        let ax = 0;
+        let ay = 0;
+        if (Array.isArray(rule.at) && rule.at.length === 2) {
+          ax = snapCoord(rule.at[0]);
+          ay = snapCoord(rule.at[1]);
+        } else if (Array.isArray(comps[items[0]].pos) && comps[items[0]].pos.length === 2) {
+          ax = snapCoord(comps[items[0]].pos[0]);
+          ay = snapCoord(comps[items[0]].pos[1]);
+        }
+        const slots = [];
+        if (mode === "vstack") {
+          slots.push([ax, ay]);
+          for (let i = 1; i < items.length; i++) {
+            const hp = footprints[items[i - 1]][1];
+            const hc = footprints[items[i]][1];
+            slots.push([ax, snapCoord(slots[i - 1][1] + 0.5 * hp + gap + 0.5 * hc)]);
+          }
+        } else if (mode === "hstack") {
+          slots.push([ax, ay]);
+          for (let i = 1; i < items.length; i++) {
+            const wp = footprints[items[i - 1]][0];
+            const wc = footprints[items[i]][0];
+            slots.push([snapCoord(slots[i - 1][0] + 0.5 * wp + gap + 0.5 * wc), ay]);
+          }
+        } else if (mode === "grid_flow") {
+          const cols = Math.max(1, Number(rule.cols || 2));
+          const colGap = Math.max(0.5, Number(rule.col_gap !== undefined ? rule.col_gap : gap));
+          const rowGap = Math.max(0.5, Number(rule.row_gap !== undefined ? rule.row_gap : gap));
+          const actualCols = Math.min(cols, items.length);
+          const numRows = Math.ceil(items.length / cols);
+          const wCol = new Array(actualCols).fill(0);
+          const hRow = new Array(numRows).fill(0);
+          for (let i = 0; i < items.length; i++) {
+            const c = i % cols;
+            const r = Math.floor(i / cols);
+            wCol[c] = Math.max(wCol[c], footprints[items[i]][0]);
+            hRow[r] = Math.max(hRow[r], footprints[items[i]][1]);
+          }
+          const xs = [ax];
+          for (let c = 1; c < actualCols; c++) {
+            xs.push(snapCoord(xs[c - 1] + 0.5 * wCol[c - 1] + colGap + 0.5 * wCol[c]));
+          }
+          const ys = [ay];
+          for (let r = 1; r < numRows; r++) {
+            ys.push(snapCoord(ys[r - 1] + 0.5 * hRow[r - 1] + rowGap + 0.5 * hRow[r]));
+          }
+          for (let i = 0; i < items.length; i++) {
+            slots.push([xs[i % cols], ys[Math.floor(i / cols)]]);
+          }
+        }
+        for (let i = 0; i < items.length; i++) {
+          const cid = items[i];
+          arranged.add(cid);
+          if (!localPos[cid]) {
+            const c = comps[cid];
+            if (Array.isArray(c.pos) && c.pos.length === 2 && c.pinned === true) {
+              localPos[cid] = [snapCoord(c.pos[0]), snapCoord(c.pos[1])];
+            } else {
+              localPos[cid] = slots[i];
+            }
+          }
+        }
+        if ((mode === "vstack" || mode === "hstack") && (connectStyle === "THREAD_GAP" || connectStyle === "THREAD_JOINT")) {
+          const srcDir = mode === "vstack" ? "S" : "E";
+          const dstDir = mode === "vstack" ? "N" : "W";
+          for (let i = 0; i < items.length - 1; i++) {
+            const ci = items[i];
+            const cn = items[i + 1];
+            const sp = lookupPortByDir(comps[ci], srcDir, resolvedStencils[ci]) || "outlet";
+            const dp = lookupPortByDir(comps[cn], dstDir, resolvedStencils[cn]) || "inlet";
+            nets.push({
+              id: "__chain_" + zid + "_" + (chainIdx++),
+              from: ci + "." + sp,
+              to: cn + "." + dp,
+              style: connectStyle,
+              auto_generated: true
+            });
+          }
+        }
+      }
+
+      const placeMap = {};
+      for (const cid of zCids) {
+        const c = comps[cid];
+        if (c.place && typeof c.place === "object") {
+          const p = c.place;
+          let dir = null;
+          let anchor = null;
+          if (typeof p.dir === "string" && typeof p.of === "string") {
+            dir = p.dir;
+            anchor = p.of;
+          } else {
+            for (const k of ["above", "below", "left_of", "right_of"]) {
+              if (typeof p[k] === "string") {
+                dir = k;
+                anchor = p[k];
+                break;
+              }
+            }
+          }
+          if (dir && anchor) {
+            placeMap[cid] = [dir, anchor, Number(p.gap !== undefined ? p.gap : 2.0), Number(p.dx || 0), Number(p.dy || 0)];
+          }
+        } else if (!arranged.has(cid) && !localPos[cid] && Array.isArray(c.pos) && c.pos.length === 2) {
+          localPos[cid] = [snapCoord(c.pos[0]), snapCoord(c.pos[1])];
+        }
+      }
+
+      const pState = {};
+      const pTopo = [];
+      const dfsPlace = (node) => {
+        pState[node] = 1;
+        const anc = placeMap[node][1];
+        if (placeMap[anc] && !pState[anc]) {
+          dfsPlace(anc);
+        }
+        pState[node] = 2;
+        pTopo.push(node);
+      };
+      for (const cid of Object.keys(placeMap)) {
+        if (!pState[cid]) { dfsPlace(cid); }
+      }
+      for (const cid of pTopo) {
+        if (localPos[cid]) { continue; }
+        const [dir, anc, gap, dx, dy] = placeMap[cid];
+        if (localPos[anc] && zSet.has(anc)) {
+          const [ax, ay] = localPos[anc];
+          const [wa, ha] = footprints[anc];
+          const [wc, hc] = footprints[cid];
+          if (dir === "above" || dir === "N") {
+            localPos[cid] = [snapCoord(ax + dx), snapCoord(ay - (0.5 * ha + gap + 0.5 * hc) + dy)];
+          } else if (dir === "below" || dir === "S") {
+            localPos[cid] = [snapCoord(ax + dx), snapCoord(ay + (0.5 * ha + gap + 0.5 * hc) + dy)];
+          } else if (dir === "left_of" || dir === "W") {
+            localPos[cid] = [snapCoord(ax - (0.5 * wa + gap + 0.5 * wc) + dx), snapCoord(ay + dy)];
+          } else {
+            localPos[cid] = [snapCoord(ax + (0.5 * wa + gap + 0.5 * wc) + dx), snapCoord(ay + dy)];
+          }
+        } else if (Array.isArray(comps[cid].pos) && comps[cid].pos.length === 2) {
+          localPos[cid] = [snapCoord(comps[cid].pos[0]), snapCoord(comps[cid].pos[1])];
+        } else {
+          localPos[cid] = [0, 0];
+        }
+      }
+
+      for (const cid of zCids) {
+        if (!localPos[cid]) {
+          const c = comps[cid];
+          if (Array.isArray(c.pos) && c.pos.length === 2) {
+            localPos[cid] = [snapCoord(c.pos[0]), snapCoord(c.pos[1])];
+          } else if (!c.zone_edge) {
+            localPos[cid] = [0, 0];
+          }
+        }
+      }
+
+      const border = zcfg.border || "dashed";
+      const padding = zcfg.padding !== undefined ? Number(zcfg.padding) : (border === "none" ? 0.5 : 1.0);
+      zoneBorder[zid] = border;
+      let bounds;
+      if (Array.isArray(zcfg.bounds) && zcfg.bounds.length === 4) {
+        bounds = zcfg.bounds.map((v) => snapCoord(v));
+      } else {
+        const nonEdge = zCids.filter((c) => !comps[c].zone_edge && localPos[c]);
+        const boxCids = nonEdge.length > 0 ? nonEdge : zCids.filter((c) => localPos[c]);
+        if (boxCids.length > 0) {
+          let minX = Infinity;
+          let minY = Infinity;
+          let maxX = -Infinity;
+          let maxY = -Infinity;
+          for (const c of boxCids) {
+            const [lx, ly] = localPos[c];
+            const hw = 0.5 * footprints[c][0];
+            const hh = 0.5 * footprints[c][1];
+            minX = Math.min(minX, lx - hw);
+            maxX = Math.max(maxX, lx + hw);
+            minY = Math.min(minY, ly - hh);
+            maxY = Math.max(maxY, ly + hh);
+          }
+          const x0 = snapCoord(minX - padding);
+          const y0 = snapCoord(minY - padding);
+          const x1 = snapCoord(maxX + padding);
+          const y1 = snapCoord(maxY + padding);
+          bounds = [x0, y0, snapCoord(x1 - x0), snapCoord(y1 - y0)];
+        } else {
+          bounds = [0, 0, 2, 2];
+        }
+      }
+      zoneBounds[zid] = bounds;
+      const [bx0, by0, bw, bh] = bounds;
+      const bx1 = snapCoord(bx0 + bw);
+      const by1 = snapCoord(by0 + bh);
+      for (const cid of zCids) {
+        const c = comps[cid];
+        if (!c.zone_edge) { continue; }
+        if (c.pinned === true && localPos[cid]) { continue; }
+        const [cx, cy] = localPos[cid] || [snapCoord(bx0 + 0.5 * bw), snapCoord(by0 + 0.5 * bh)];
+        const edge = c.zone_edge;
+        if (edge === "N" || edge === "north") { localPos[cid] = [snapCoord(Math.min(Math.max(cx, bx0), bx1)), by0]; }
+        else if (edge === "S" || edge === "south") { localPos[cid] = [snapCoord(Math.min(Math.max(cx, bx0), bx1)), by1]; }
+        else if (edge === "W" || edge === "west") { localPos[cid] = [bx0, snapCoord(Math.min(Math.max(cy, by0), by1))]; }
+        else if (edge === "E" || edge === "east") { localPos[cid] = [bx1, snapCoord(Math.min(Math.max(cy, by0), by1))]; }
+      }
+    }
+
+    const zState = {};
+    const zTopo = [];
+    const dfsZone = (zid) => {
+      zState[zid] = 1;
+      const d = zonesRaw[zid] && zonesRaw[zid].dock;
+      if (d && typeof d.of_zone === "string" && zonesRaw[d.of_zone] && !zState[d.of_zone]) {
+        dfsZone(d.of_zone);
+      }
+      zState[zid] = 2;
+      zTopo.push(zid);
+    };
+    for (const zid of Object.keys(zonesRaw)) {
+      if (!zState[zid]) { dfsZone(zid); }
+    }
+
+    const zoneOrigins = {};
+    const vertDocks = new Set(["above", "below", "N", "S", "north", "south"]);
+    const aboveDocks = new Set(["above", "N", "north"]);
+    const leftDocks = new Set(["left_of", "W", "west"]);
+
+    for (const zid of zTopo) {
+      const zcfg = zonesRaw[zid] || {};
+      const [bxM, byM, bwM, bhM] = zoneBounds[zid];
+      const dock = zcfg.dock;
+      if (zcfg.pinned === true && Array.isArray(zcfg.origin) && zcfg.origin.length === 2) {
+        zoneOrigins[zid] = [snapCoord(zcfg.origin[0]), snapCoord(zcfg.origin[1])];
+        continue;
+      }
+      if (!dock || !zoneOrigins[dock.of_zone]) {
+        zoneOrigins[zid] = Array.isArray(zcfg.origin) && zcfg.origin.length === 2
+          ? [snapCoord(zcfg.origin[0]), snapCoord(zcfg.origin[1])]
+          : [0, 0];
+        continue;
+      }
+      const tz = dock.of_zone;
+      const [oTx, oTy] = zoneOrigins[tz];
+      const [bxT, byT, bwT, bhT] = zoneBounds[tz];
+      const tLeft = oTx + bxT;
+      const tRight = tLeft + bwT;
+      const tTop = oTy + byT;
+      const tBottom = tTop + bhT;
+      const gap = dock.gap !== undefined ? Number(dock.gap) : 2.0;
+
+      const resolveAlign = (axis, alignKey, endKw) => {
+        const alignVal = dock[alignKey];
+        const tOrig = axis === 0 ? oTx : oTy;
+        const tStart = axis === 0 ? tLeft : tTop;
+        const tSpan = axis === 0 ? bwT : bhT;
+        const mStart = axis === 0 ? bxM : byM;
+        const mSpan = axis === 0 ? bwM : bhM;
+        if (alignVal && typeof alignVal === "object" && localPos[alignVal.my] && localPos[alignVal.with]) {
+          return snapCoord(tOrig + localPos[alignVal.with][axis] - localPos[alignVal.my][axis]);
+        }
+        if (alignVal === "center") {
+          return snapCoord(tStart + 0.5 * tSpan - (mStart + 0.5 * mSpan));
+        }
+        if (alignVal === endKw) {
+          return snapCoord(tStart + tSpan - (mStart + mSpan));
+        }
+        return snapCoord(tStart - mStart);
+      };
+
+      let calcX;
+      let calcY;
+      if (vertDocks.has(dock.dir)) {
+        calcY = aboveDocks.has(dock.dir)
+          ? snapCoord(tTop - gap - (byM + bhM))
+          : snapCoord(tBottom + gap - byM);
+        calcX = resolveAlign(0, "align_x", "right");
+      } else {
+        calcX = leftDocks.has(dock.dir)
+          ? snapCoord(tLeft - gap - (bxM + bwM))
+          : snapCoord(tRight + gap - bxM);
+        calcY = resolveAlign(1, "align_y", "bottom");
+      }
+      zoneOrigins[zid] = [calcX, calcY];
+    }
+
+    const globalPos = {};
+    const geometries = {};
+    for (const [cid, comp] of Object.entries(comps)) {
+      const zid = compZones[cid];
+      const [ox, oy] = zoneOrigins[zid] || [0, 0];
+      const [lx, ly] = localPos[cid] || [0, 0];
+      const gx = snapCoord(ox + lx);
+      const gy = snapCoord(oy + ly);
+      globalPos[cid] = [gx, gy];
+      const st = resolvedStencils[cid];
+      const cx = gx * CELL_PX;
+      const cy = gy * CELL_PX;
+      const rot = comp.rot || 0;
+      const flipX = Boolean(comp.flip_x);
+      const flipY = Boolean(comp.flip_y);
+      const scale = typeof comp.scale === "number" && comp.scale > 0 ? comp.scale : 1;
+      const [fw, fh] = footprints[cid];
+      const ports = {};
+      for (const [pname, pdef] of Object.entries(st.ports || {})) {
+        const [x2, y2] = transformPoint(pdef.pos[0], pdef.pos[1], flipX, flipY, rot);
+        ports[pname] = {
+          px: [cleanZero(cx + scale * x2), cleanZero(cy + scale * y2)],
+          dir: transformDir(pdef.dir, flipX, flipY, rot)
+        };
+      }
+      const glyphs = (st.upright_glyphs || []).slice();
+      if (typeof comp.body_text === "string" && comp.body_text.trim()) {
+        glyphs.push({ text: comp.body_text.trim(), at: [0, 0], font_size_px: 11 });
+      }
+      const resolvedGlyphs = glyphs.map((g) => {
+        const [gx2, gy2] = transformPoint(g.at[0], g.at[1], flipX, flipY, rot);
+        return {
+          text: g.text,
+          x: cleanZero(cx + scale * gx2),
+          y: cleanZero(cy + scale * gy2),
+          fontSize: g.font_size_px || 11
+        };
+      });
+      geometries[cid] = {
+        cid,
+        comp,
+        zoneId: zid,
+        stencil: st,
+        cx,
+        cy,
+        wPx: fw * CELL_PX,
+        hPx: fh * CELL_PX,
+        rot,
+        flipX,
+        flipY,
+        scale,
+        ports,
+        uprightGlyphs: resolvedGlyphs
+      };
+    }
+
+    return {
+      working,
+      zonesRaw,
+      zoneOrigins,
+      zoneBounds,
+      zoneBorder,
+      localPos,
+      globalPos,
+      compZones,
+      geometries,
+      nets,
+      templateChildSource
+    };
+  }
+
+  function resolvePinPx(ref, geometries) {
+    if (typeof ref !== "string") { return null; }
+    if (ref.includes(".")) {
+      const idx = ref.indexOf(".");
+      const cid = ref.slice(0, idx);
+      const pname = ref.slice(idx + 1);
+      const g = geometries[cid];
+      return g && g.ports[pname] ? g.ports[pname] : null;
+    }
+    const g = geometries[ref];
+    if (!g) { return null; }
+    const keys = Object.keys(g.ports);
+    return keys.length === 1 ? g.ports[keys[0]] : null;
+  }
+
+  function buildMidpointGuideD(pts) {
+    if (pts.length < 2) { return ""; }
+    const d = ["M", pts[0][0], pts[0][1]];
+    for (let i = 0; i < pts.length - 1; i++) {
+      const [x0, y0] = pts[i];
+      const [x1, y1] = pts[i + 1];
+      if (Math.abs(x0 - x1) < 1e-6 || Math.abs(y0 - y1) < 1e-6) {
+        d.push("L", x1, y1);
+      } else {
+        const mx = 0.5 * (x0 + x1);
+        d.push("L", mx, y0, "L", mx, y1, "L", x1, y1);
+      }
+    }
+    return d.join(" ");
+  }
+
+  function renderPrimitive(prim, preserveStyles) {
+    const stroke = prim.stroke === "none" ? "none" : (preserveStyles && prim.stroke && prim.stroke !== "ink" ? prim.stroke : "var(--ink)");
+    const fill = prim.fill === "paper"
+      ? "var(--paper)"
+      : (prim.fill === "ink" ? "var(--ink)" : (preserveStyles && prim.fill ? prim.fill : (prim.fill || "none")));
+    const common = {
+      stroke,
+      fill,
+      "stroke-width": prim.stroke_width || 1.75,
+      "vector-effect": "non-scaling-stroke"
+    };
+    if (prim.dasharray) { common["stroke-dasharray"] = prim.dasharray; }
+    if (prim.kind === "rect") {
+      return svgElCreate("rect", Object.assign(common, { x: prim.x, y: prim.y, width: prim.width, height: prim.height }));
+    }
+    if (prim.kind === "line") {
+      return svgElCreate("line", Object.assign(common, { x1: prim.x1, y1: prim.y1, x2: prim.x2, y2: prim.y2 }));
+    }
+    if (prim.kind === "circle") {
+      return svgElCreate("circle", Object.assign(common, { cx: prim.cx, cy: prim.cy, r: prim.r }));
+    }
+    if (prim.kind === "ellipse") {
+      return svgElCreate("ellipse", Object.assign(common, { cx: prim.cx, cy: prim.cy, rx: prim.rx, ry: prim.ry }));
+    }
+    if (prim.kind === "polyline" || prim.kind === "polygon") {
+      const pts = (prim.points || []).map((p) => p[0] + "," + p[1]).join(" ");
+      return svgElCreate(prim.kind, Object.assign(common, { points: pts }));
+    }
+    if (prim.kind === "path") {
+      return svgElCreate("path", Object.assign(common, { d: prim.d }));
+    }
+    return null;
+  }
+
+  function clientToSvg(evt, rect) {
+    const r = rect || (dragState && dragState.svgRect) || svgEl.getBoundingClientRect();
+    const rx = (evt.clientX - r.left) / Math.max(1, r.width);
+    const ry = (evt.clientY - r.top) / Math.max(1, r.height);
+    return [viewBox.x + rx * viewBox.w, viewBox.y + ry * viewBox.h];
+  }
+
+  function syncViewBox() {
+    svgEl.setAttribute("viewBox", `${viewBox.x} ${viewBox.y} ${viewBox.w} ${viewBox.h}`);
+    canvasBgEl.setAttribute("x", String(viewBox.x - viewBox.w));
+    canvasBgEl.setAttribute("y", String(viewBox.y - viewBox.h));
+    canvasBgEl.setAttribute("width", String(viewBox.w * 3));
+    canvasBgEl.setAttribute("height", String(viewBox.h * 3));
+  }
+
+  function render() {
+    lastResolved = resolveLayout(rawSpec);
+    syncViewBox();
+
+    const zonesFrag = document.createDocumentFragment();
+    for (const [zid, zcfg] of Object.entries(lastResolved.zonesRaw)) {
+      if (zid === "__ROOT__") { continue; }
+      const [ox, oy] = lastResolved.zoneOrigins[zid] || [0, 0];
+      const [bx, by, bw, bh] = lastResolved.zoneBounds[zid] || [0, 0, 2, 2];
+      const xPx = (ox + bx) * CELL_PX;
+      const yPx = (oy + by) * CELL_PX;
+      const wPx = bw * CELL_PX;
+      const hPx = bh * CELL_PX;
+      const border = lastResolved.zoneBorder[zid];
+      const g = svgElCreate("g", {
+        class: "zone-group" + (selection && selection.kind === "zone" && selection.id === zid ? " selected" : ""),
+        "data-zone-id": zid
+      });
+      if (border === "none") {
+        g.appendChild(svgElCreate("rect", {
+          class: "zone-borderless-hit",
+          x: xPx,
+          y: yPx,
+          width: wPx,
+          height: hPx
+        }));
+      } else {
+        g.appendChild(svgElCreate("rect", {
+          class: "zone-frame",
+          x: xPx,
+          y: yPx,
+          width: wPx,
+          height: hPx,
+          fill: "none",
+          stroke: "var(--zone-border)",
+          "stroke-width": 1.5,
+          "stroke-dasharray": border === "dashed" ? "6,4" : null
+        }));
+      }
+      if (zcfg.label) {
+        const lbl = svgElCreate("text", {
+          x: xPx + 6,
+          y: yPx - 6,
+          fill: "var(--ink-muted)",
+          "font-size": 11,
+          "font-weight": "bold"
+        });
+        lbl.textContent = zcfg.label;
+        g.appendChild(lbl);
+      }
+      zonesFrag.appendChild(g);
+    }
+    layerZonesEl.replaceChildren(zonesFrag);
+
+    const netsFrag = document.createDocumentFragment();
+    for (let nIdx = 0; nIdx < lastResolved.nets.length; nIdx++) {
+      const net = lastResolved.nets[nIdx];
+      const style = net.style || "WIRE_SIG";
+      const rawRefs = Array.isArray(net.pins) ? net.pins : [net.from, net.to].filter(Boolean);
+      const endpoints = rawRefs.map((r) => resolvePinPx(r, lastResolved.geometries)).filter(Boolean);
+      if (endpoints.length < 2) { continue; }
+      const g = svgElCreate("g", {
+        class: "net-guide" + (selection && selection.kind === "net" && selection.index === nIdx ? " selected" : ""),
+        "data-net-index": nIdx,
+        "data-net-id": net.id || ("net_" + nIdx)
+      });
+      if (style === "THREAD_GAP" || style === "THREAD_JOINT") {
+        for (let i = 0; i < endpoints.length - 1; i++) {
+          const [x0, y0] = endpoints[i].px;
+          const [x1, y1] = endpoints[i + 1].px;
+          const mx = 0.5 * (x0 + x1);
+          const my = 0.5 * (y0 + y1);
+          const horiz = Math.abs(y0 - y1) <= Math.abs(x0 - x1);
+          g.appendChild(svgElCreate("line", {
+            x1: horiz ? mx - 4 : mx,
+            y1: horiz ? my : my - 4,
+            x2: horiz ? mx + 4 : mx,
+            y2: horiz ? my : my + 4,
+            stroke: "var(--ink-muted)",
+            "stroke-width": 1.25,
+            "stroke-dasharray": "2,2",
+            "stroke-opacity": "0.55"
+          }));
+        }
+      } else {
+        const wps = Array.isArray(net.waypoints)
+          ? net.waypoints.filter((w) => Array.isArray(w) && w.length === 2).map((w) => [w[0] * CELL_PX, w[1] * CELL_PX])
+          : [];
+        const pts = [endpoints[0].px].concat(wps, [endpoints[1].px]);
+        g.appendChild(svgElCreate("path", {
+          d: buildMidpointGuideD(pts),
+          fill: "none",
+          stroke: "var(--ink)",
+          "stroke-width": 2,
+          "stroke-dasharray": "6,4",
+          "stroke-opacity": "0.55"
+        }));
+        for (let k = 2; k < endpoints.length; k++) {
+          g.appendChild(svgElCreate("path", {
+            d: buildMidpointGuideD([endpoints[0].px, endpoints[k].px]),
+            fill: "none",
+            stroke: "var(--ink)",
+            "stroke-width": 2,
+            "stroke-dasharray": "6,4",
+            "stroke-opacity": "0.55"
+          }));
+        }
+        for (let wIdx = 0; wIdx < wps.length; wIdx++) {
+          g.appendChild(svgElCreate("circle", {
+            class: "wp-handle",
+            cx: wps[wIdx][0],
+            cy: wps[wIdx][1],
+            r: 5,
+            "data-net-index": nIdx,
+            "data-wp-index": wIdx
+          }));
+        }
+      }
+      netsFrag.appendChild(g);
+    }
+    layerNetsEl.replaceChildren(netsFrag);
+
+    const compsFrag = document.createDocumentFragment();
+    for (const [cid, geom] of Object.entries(lastResolved.geometries)) {
+      const g = svgElCreate("g", {
+        class: "comp-group" + (selection && selection.kind === "comp" && selection.id === cid ? " selected" : ""),
+        "data-comp-id": cid,
+        transform: `translate(${geom.cx},${geom.cy})`
+      });
+      g.appendChild(svgElCreate("rect", {
+        class: "comp-hit",
+        x: -0.5 * geom.wPx - 2,
+        y: -0.5 * geom.hPx - 2,
+        width: geom.wPx + 4,
+        height: geom.hPx + 4
+      }));
+      const sx = (geom.flipX ? -1 : 1) * geom.scale;
+      const sy = (geom.flipY ? -1 : 1) * geom.scale;
+      const tks = [];
+      if (geom.rot) { tks.push(`rotate(${geom.rot})`); }
+      if (sx !== 1 || sy !== 1) { tks.push(`scale(${sx},${sy})`); }
+      const symG = svgElCreate("g", { transform: tks.length ? tks.join(" ") : null });
+      const preserve = Boolean(geom.comp.preserve_svg_styles || geom.stencil.preserve_svg_styles);
+      for (const prim of (geom.stencil.primitives || [])) {
+        const el = renderPrimitive(prim, preserve);
+        if (el) { symG.appendChild(el); }
+      }
+      g.appendChild(symG);
+
+      for (const ug of geom.uprightGlyphs) {
+        const t = svgElCreate("text", {
+          x: ug.x - geom.cx,
+          y: ug.y - geom.cy,
+          fill: "var(--ink)",
+          "font-size": ug.fontSize,
+          "text-anchor": "middle",
+          "dominant-baseline": "central"
+        });
+        t.textContent = ug.text;
+        g.appendChild(t);
+      }
+
+      if (geom.comp.label) {
+        const angle = Number(geom.comp.label_angle || 0);
+        const ly = -0.5 * geom.hPx - 10;
+        const lbl = svgElCreate("text", {
+          x: 0,
+          y: ly,
+          fill: "var(--ink)",
+          "font-size": 10,
+          "text-anchor": "middle",
+          transform: angle ? `rotate(${angle} 0 ${ly})` : null
+        });
+        lbl.textContent = geom.comp.label;
+        g.appendChild(lbl);
+      }
+      compsFrag.appendChild(g);
+    }
+    layerCompsEl.replaceChildren(compsFrag);
+    renderInspector();
+  }
+
+  function getCompTarget(cid, createIfMissing = false) {
+    if (rawSpec.components && rawSpec.components[cid]) {
+      return rawSpec.components[cid];
+    }
+    const src = lastResolved && lastResolved.templateChildSource[cid];
+    if (src && rawSpec.zones && rawSpec.zones[src.zoneId]) {
+      const z = rawSpec.zones[src.zoneId];
+      if (!createIfMissing) {
+        return z.overrides && z.overrides[src.overrideId] ? z.overrides[src.overrideId] : null;
+      }
+      if (!z.overrides) { z.overrides = {}; }
+      if (!z.overrides[src.overrideId]) { z.overrides[src.overrideId] = {}; }
+      return z.overrides[src.overrideId];
+    }
+    return null;
+  }
+
+  function renderInspector() {
+    if (!selection || !lastResolved) {
+      inspectorBody.innerHTML = '<div class="muted">Click a component, zone, or net guide to inspect and edit.</div>';
+      return;
+    }
+    if (selection.kind === "comp") {
+      const geom = lastResolved.geometries[selection.id];
+      if (!geom) { return; }
+      const lp = lastResolved.localPos[selection.id] || [0, 0];
+      const gp = lastResolved.globalPos[selection.id] || [0, 0];
+      const target = getCompTarget(selection.id, false) || geom.comp;
+      inspectorBody.innerHTML = [
+        `<div class="kv"><span>Component</span><strong>${escapeHtml(selection.id)}</strong></div>`,
+        `<div class="kv"><span>Stencil</span><span>${escapeHtml(geom.comp.stencil)}</span></div>`,
+        `<div class="kv"><span>Zone</span><span>${escapeHtml(geom.zoneId)}</span></div>`,
+        `<div class="kv"><span>Local pos</span><span>[${lp[0]}, ${lp[1]}]</span></div>`,
+        `<div class="kv"><span>Global pos</span><span>[${gp[0]}, ${gp[1]}]</span></div>`,
+        `<div class="kv"><span>Transform</span><span>rot=${geom.rot} fx=${geom.flipX} fy=${geom.flipY}</span></div>`,
+        `<div class="kv"><span>Pinned</span><span>${Boolean(target.pinned)}</span></div>`,
+        '<div class="btn-row">' +
+          '<button type="button" data-act="rot">R (+90)</button>' +
+          '<button type="button" data-act="fx">H (flip_x)</button>' +
+          '<button type="button" data-act="fy">V (flip_y)</button>' +
+          '<button type="button" data-act="unpin">U (unpin)</button>' +
+        "</div>"
+      ].join("");
+    } else if (selection.kind === "zone") {
+      const zid = selection.id;
+      const org = lastResolved.zoneOrigins[zid] || [0, 0];
+      const z = rawSpec.zones && rawSpec.zones[zid] ? rawSpec.zones[zid] : {};
+      inspectorBody.innerHTML = [
+        `<div class="kv"><span>Zone</span><strong>${escapeHtml(zid)}</strong></div>`,
+        `<div class="kv"><span>Origin</span><span>[${org[0]}, ${org[1]}]</span></div>`,
+        `<div class="kv"><span>Border</span><span>${escapeHtml(z.border || "dashed")}</span></div>`,
+        `<div class="kv"><span>Pinned</span><span>${Boolean(z.pinned)}</span></div>`,
+        '<div class="btn-row"><button type="button" data-act="unpin-zone">U (unpin zone)</button></div>'
+      ].join("");
+    } else if (selection.kind === "net") {
+      const idx = selection.index;
+      const net = rawSpec.nets && rawSpec.nets[idx];
+      if (!net) {
+        inspectorBody.innerHTML = '<div class="muted">Auto-chained THREAD_GAP net.</div>';
+        return;
+      }
+      const wps = Array.isArray(net.waypoints) ? net.waypoints : [];
+      inspectorBody.innerHTML = [
+        `<div class="kv"><span>Net</span><strong>${escapeHtml(net.id || ("net_" + idx))}</strong></div>`,
+        `<div class="kv"><span>Style</span><span>${escapeHtml(net.style || "WIRE_SIG")}</span></div>`,
+        `<div class="kv"><span>Waypoints</span><span>${wps.length}</span></div>`,
+        '<div class="btn-row">' +
+          '<button type="button" data-act="add-wp">+ Waypoint</button>' +
+          '<button type="button" data-act="del-wp">- Waypoint</button>' +
+        "</div>"
+      ].join("");
+    }
+  }
+
+  function escapeHtml(s) {
+    return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+
+  function fitView() {
+    if (!lastResolved) { lastResolved = resolveLayout(rawSpec); }
+    let minX = Infinity;
+    let minY = Infinity;
+    let maxX = -Infinity;
+    let maxY = -Infinity;
+    for (const g of Object.values(lastResolved.geometries)) {
+      minX = Math.min(minX, g.cx - 0.5 * g.wPx);
+      maxX = Math.max(maxX, g.cx + 0.5 * g.wPx);
+      minY = Math.min(minY, g.cy - 0.5 * g.hPx);
+      maxY = Math.max(maxY, g.cy + 0.5 * g.hPx);
+    }
+    if (!Number.isFinite(minX)) {
+      viewBox = { x: -120, y: -120, w: 1000, h: 640 };
+    } else {
+      const pad = 120;
+      viewBox = {
+        x: minX - pad,
+        y: minY - pad,
+        w: Math.max(480, maxX - minX + 2 * pad),
+        h: Math.max(360, maxY - minY + 2 * pad)
+      };
+    }
+    render();
+  }
+
+  function orderObject(obj, keyOrder) {
+    const out = {};
+    for (const k of keyOrder) {
+      if (Object.prototype.hasOwnProperty.call(obj, k)) {
+        out[k] = obj[k];
+      }
+    }
+    for (const k of Object.keys(obj).sort()) {
+      if (!Object.prototype.hasOwnProperty.call(out, k)) {
+        out[k] = obj[k];
+      }
+    }
+    return out;
+  }
+
+  function dumpsInline(val) {
+    if (val === null) { return "null"; }
+    if (typeof val === "boolean" || typeof val === "number" || typeof val === "string") {
+      return JSON.stringify(val);
+    }
+    if (Array.isArray(val)) {
+      return "[" + val.map((item) => dumpsInline(item)).join(", ") + "]";
+    }
+    if (typeof val === "object") {
+      const parts = Object.entries(val).map(([k, v]) => JSON.stringify(k) + ": " + dumpsInline(v));
+      return "{" + parts.join(", ") + "}";
+    }
+    return JSON.stringify(val);
+  }
+
+  function formatSingleLineMap(mapping, keyOrder, indent) {
+    const entries = Object.entries(mapping);
+    if (entries.length === 0) { return "{}"; }
+    const pad = " ".repeat(indent + 2);
+    const closePad = " ".repeat(indent);
+    const lines = ["{"];
+    for (let i = 0; i < entries.length; i++) {
+      const [k, v] = entries[i];
+      const comma = i < entries.length - 1 ? "," : "";
+      const valObj = v && typeof v === "object" && !Array.isArray(v) ? orderObject(v, keyOrder) : v;
+      lines.push(`${pad}${JSON.stringify(k)}: ${dumpsInline(valObj)}${comma}`);
+    }
+    lines.push(`${closePad}}`);
+    return lines.join("\n");
+  }
+
+  function formatSingleLineList(seq, keyOrder, indent) {
+    if (seq.length === 0) { return "[]"; }
+    const pad = " ".repeat(indent + 2);
+    const closePad = " ".repeat(indent);
+    const lines = ["["];
+    for (let i = 0; i < seq.length; i++) {
+      const item = seq[i];
+      const comma = i < seq.length - 1 ? "," : "";
+      const valObj = item && typeof item === "object" && !Array.isArray(item) ? orderObject(item, keyOrder) : item;
+      lines.push(`${pad}${dumpsInline(valObj)}${comma}`);
+    }
+    lines.push(`${closePad}]`);
+    return lines.join("\n");
+  }
+
+  function formatGenericDict(mapping, indent) {
+    const entries = Object.entries(mapping);
+    if (entries.length === 0) { return "{}"; }
+    const pad = " ".repeat(indent + 2);
+    const closePad = " ".repeat(indent);
+    const lines = ["{"];
+    for (let i = 0; i < entries.length; i++) {
+      const [k, v] = entries[i];
+      const comma = i < entries.length - 1 ? "," : "";
+      lines.push(`${pad}${JSON.stringify(k)}: ${dumpsInline(v)}${comma}`);
+    }
+    lines.push(`${closePad}}`);
+    return lines.join("\n");
+  }
+
+  function formatTemplate(tpl, indent) {
+    const ordered = orderObject(tpl, TEMPLATE_KEY_ORDER);
+    const entries = Object.entries(ordered);
+    if (entries.length === 0) { return "{}"; }
+    const pad = " ".repeat(indent + 2);
+    const closePad = " ".repeat(indent);
+    const lines = ["{"];
+    for (let i = 0; i < entries.length; i++) {
+      const [k, v] = entries[i];
+      const comma = i < entries.length - 1 ? "," : "";
+      let rendered;
+      if (k === "components" && v && typeof v === "object") {
+        rendered = formatSingleLineMap(v, COMPONENT_KEY_ORDER, indent + 2);
+      } else if (k === "nets" && Array.isArray(v)) {
+        rendered = formatSingleLineList(v, NET_KEY_ORDER, indent + 2);
+      } else if ((k === "params" || k === "exports") && v && typeof v === "object") {
+        rendered = formatGenericDict(v, indent + 2);
+      } else {
+        rendered = dumpsInline(v);
+      }
+      lines.push(`${pad}${JSON.stringify(k)}: ${rendered}${comma}`);
+    }
+    lines.push(`${closePad}}`);
+    return lines.join("\n");
+  }
+
+  function formatZone(zone, indent) {
+    const ordered = orderObject(zone, ZONE_KEY_ORDER);
+    const entries = Object.entries(ordered);
+    if (entries.length === 0) { return "{}"; }
+    const pad = " ".repeat(indent + 2);
+    const closePad = " ".repeat(indent);
+    const lines = ["{"];
+    for (let i = 0; i < entries.length; i++) {
+      const [k, v] = entries[i];
+      const comma = i < entries.length - 1 ? "," : "";
+      let rendered;
+      if (k === "dock" && v && typeof v === "object") {
+        rendered = dumpsInline(orderObject(v, DOCK_KEY_ORDER));
+      } else if (k === "arrange" && Array.isArray(v)) {
+        rendered = formatSingleLineList(v, ARRANGE_KEY_ORDER, indent + 2);
+      } else if (k === "instances" && v && typeof v === "object") {
+        rendered = formatSingleLineMap(v, INSTANCE_KEY_ORDER, indent + 2);
+      } else if (k === "overrides" && v && typeof v === "object") {
+        rendered = formatSingleLineMap(v, COMPONENT_KEY_ORDER, indent + 2);
+      } else {
+        rendered = dumpsInline(v);
+      }
+      lines.push(`${pad}${JSON.stringify(k)}: ${rendered}${comma}`);
+    }
+    lines.push(`${closePad}}`);
+    return lines.join("\n");
+  }
+
+  function dumpsCanonicalSpec(spec) {
+    const ordered = orderObject(spec, ROOT_KEY_ORDER);
+    const entries = Object.entries(ordered);
+    if (entries.length === 0) { return "{}\n"; }
+    const lines = ["{"];
+    for (let i = 0; i < entries.length; i++) {
+      const [k, v] = entries[i];
+      const comma = i < entries.length - 1 ? "," : "";
+      let rendered;
+      if (k === "templates" && v && typeof v === "object") {
+        const te = Object.entries(v);
+        if (te.length === 0) {
+          rendered = "{}";
+        } else {
+          const tlines = ["{"];
+          for (let j = 0; j < te.length; j++) {
+            const [tk, tv] = te[j];
+            const tc = j < te.length - 1 ? "," : "";
+            const tr = tv && typeof tv === "object" ? formatTemplate(tv, 4) : dumpsInline(tv);
+            tlines.push(`    ${JSON.stringify(tk)}: ${tr}${tc}`);
+          }
+          tlines.push("  }");
+          rendered = tlines.join("\n");
+        }
+      } else if (k === "zones" && v && typeof v === "object") {
+        const ze = Object.entries(v);
+        if (ze.length === 0) {
+          rendered = "{}";
+        } else {
+          const zlines = ["{"];
+          for (let j = 0; j < ze.length; j++) {
+            const [zk, zv] = ze[j];
+            const zc = j < ze.length - 1 ? "," : "";
+            const zr = zv && typeof zv === "object" ? formatZone(zv, 4) : dumpsInline(zv);
+            zlines.push(`    ${JSON.stringify(zk)}: ${zr}${zc}`);
+          }
+          zlines.push("  }");
+          rendered = zlines.join("\n");
+        }
+      } else if (k === "components" && v && typeof v === "object") {
+        rendered = formatSingleLineMap(v, COMPONENT_KEY_ORDER, 2);
+      } else if (k === "nets" && Array.isArray(v)) {
+        rendered = formatSingleLineList(v, NET_KEY_ORDER, 2);
+      } else if ((k === "symbol_legend" || k === "title_block") && v && typeof v === "object") {
+        rendered = formatGenericDict(v, 2);
+      } else {
+        rendered = dumpsInline(v);
+      }
+      lines.push(`  ${JSON.stringify(k)}: ${rendered}${comma}`);
+    }
+    lines.push("}");
+    return lines.join("\n") + "\n";
+  }
+
+  function downloadCanonicalSpec() {
+    const payload = dumpsCanonicalSpec(rawSpec);
+    const blob = new Blob([payload], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = activeFileName;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+    setStatus("Saved " + activeFileName);
+  }
+
+  function parseCustomSvgText(stem, svgText, sidecar) {
+    const doc = new DOMParser().parseFromString(svgText, "image/svg+xml");
+    const root = doc.documentElement;
+    if (!root || root.tagName.toLowerCase() !== "svg") { return null; }
+    let wCells = 1;
+    let hCells = 1;
+    if (sidecar && Array.isArray(sidecar.size_cells) && sidecar.size_cells.length === 2) {
+      wCells = Number(sidecar.size_cells[0]) || 1;
+      hCells = Number(sidecar.size_cells[1]) || 1;
+    } else if (root.getAttribute("data-size-cells")) {
+      const parts = root.getAttribute("data-size-cells").split(",").map((s) => Number(s.trim()));
+      if (parts.length === 2 && parts[0] > 0 && parts[1] > 0) {
+        wCells = parts[0];
+        hCells = parts[1];
+      }
+    }
+    let vx = 0;
+    let vy = 0;
+    let vw = wCells * CELL_PX;
+    let vh = hCells * CELL_PX;
+    const vb = root.getAttribute("viewBox");
+    if (vb) {
+      const nums = vb.trim().split(/[\s,]+/).map(Number);
+      if (nums.length === 4 && nums[2] > 0 && nums[3] > 0) {
+        [vx, vy, vw, vh] = nums;
+      }
+    }
+    const sx = (wCells * CELL_PX) / vw;
+    const sy = (hCells * CELL_PX) / vh;
+    const tx = -vx * sx - 0.5 * wCells * CELL_PX;
+    const ty = -vy * sy - 0.5 * hCells * CELL_PX;
+    const preserve = root.getAttribute("data-preserve-styles") === "true" || Boolean(sidecar && sidecar.preserve_svg_styles);
+    const ports = {};
+    const primitives = [];
+
+    const portNodes = root.querySelectorAll('[id^="port:"]');
+    for (const pn of portNodes) {
+      const pname = pn.getAttribute("id").slice(5).trim();
+      if (!pname) { continue; }
+      const lx = Number(pn.getAttribute("cx") || pn.getAttribute("x") || 0);
+      const ly = Number(pn.getAttribute("cy") || pn.getAttribute("y") || 0);
+      const px = cleanZero(lx * sx + tx);
+      const py = cleanZero(ly * sy + ty);
+      const rawDir = (pn.getAttribute("data-dir") || "").trim().toUpperCase();
+      const dir = CW_DIRS.includes(rawDir)
+        ? rawDir
+        : (Math.abs(px) >= Math.abs(py) ? (px >= 0 ? "E" : "W") : (py >= 0 ? "S" : "N"));
+      ports[pname] = {
+        pos: [px, py],
+        dir,
+        mate_kind: pn.getAttribute("data-mate-kind") || null,
+        mate_size: pn.getAttribute("data-mate-size") || null,
+        optional: pn.getAttribute("data-optional") === "true"
+      };
+    }
+
+    const shapes = root.querySelectorAll("rect, circle, ellipse, line, polyline, polygon, path");
+    for (const sh of shapes) {
+      const eid = sh.getAttribute("id") || "";
+      if (eid.startsWith("port:")) { continue; }
+      const tag = sh.tagName.toLowerCase();
+      const stroke = preserve ? (sh.getAttribute("stroke") || "ink") : "ink";
+      const fill = preserve ? (sh.getAttribute("fill") || "none") : (sh.getAttribute("fill") === "none" ? "none" : "paper");
+      const sw = Number(sh.getAttribute("stroke-width") || 1.75);
+      if (tag === "rect") {
+        primitives.push({
+          kind: "rect",
+          x: Number(sh.getAttribute("x") || 0) * sx + tx,
+          y: Number(sh.getAttribute("y") || 0) * sy + ty,
+          width: Number(sh.getAttribute("width") || 0) * sx,
+          height: Number(sh.getAttribute("height") || 0) * sy,
+          stroke,
+          fill,
+          stroke_width: sw
+        });
+      } else if (tag === "circle") {
+        primitives.push({
+          kind: "circle",
+          cx: Number(sh.getAttribute("cx") || 0) * sx + tx,
+          cy: Number(sh.getAttribute("cy") || 0) * sy + ty,
+          r: Number(sh.getAttribute("r") || 0) * 0.5 * (sx + sy),
+          stroke,
+          fill,
+          stroke_width: sw
+        });
+      } else if (tag === "ellipse") {
+        primitives.push({
+          kind: "ellipse",
+          cx: Number(sh.getAttribute("cx") || 0) * sx + tx,
+          cy: Number(sh.getAttribute("cy") || 0) * sy + ty,
+          rx: Number(sh.getAttribute("rx") || 0) * sx,
+          ry: Number(sh.getAttribute("ry") || 0) * sy,
+          stroke,
+          fill,
+          stroke_width: sw
+        });
+      } else if (tag === "line") {
+        primitives.push({
+          kind: "line",
+          x1: Number(sh.getAttribute("x1") || 0) * sx + tx,
+          y1: Number(sh.getAttribute("y1") || 0) * sy + ty,
+          x2: Number(sh.getAttribute("x2") || 0) * sx + tx,
+          y2: Number(sh.getAttribute("y2") || 0) * sy + ty,
+          stroke,
+          fill: "none",
+          stroke_width: sw
+        });
+      } else if (tag === "polyline" || tag === "polygon") {
+        const rawPts = (sh.getAttribute("points") || "").trim().split(/[\s,]+/).map(Number);
+        const pts = [];
+        for (let i = 0; i + 1 < rawPts.length; i += 2) {
+          pts.push([rawPts[i] * sx + tx, rawPts[i + 1] * sy + ty]);
+        }
+        primitives.push({ kind: tag, points: pts, stroke, fill, stroke_width: sw });
+      } else if (tag === "path" && sh.getAttribute("d")) {
+        primitives.push({ kind: "path", d: sh.getAttribute("d"), stroke, fill, stroke_width: sw });
+      }
+    }
+
+    if (sidecar && sidecar.ports && typeof sidecar.ports === "object") {
+      Object.assign(ports, sidecar.ports);
+    }
+    return {
+      stencil_id: stem,
+      size_cells: [wCells, hCells],
+      ports,
+      primitives,
+      upright_glyphs: sidecar && Array.isArray(sidecar.upright_glyphs) ? sidecar.upright_glyphs : [],
+      preserve_svg_styles: preserve
+    };
+  }
+
+  function updateCustomStencilList() {
+    const ids = Object.keys(sessionCustomStencils).sort();
+    if (ids.length === 0) {
+      customStencilList.innerHTML = '<div class="muted">None loaded (in-memory only).</div>';
+    } else {
+      customStencilList.innerHTML = ids.map((id) => `<div>${escapeHtml(id)}</div>`).join("");
+    }
+  }
+
+  function applyCompAction(action) {
+    if (!selection || selection.kind !== "comp") { return; }
+    const target = getCompTarget(selection.id, action !== "unpin");
+    if (!target) { return; }
+    const geom = lastResolved && lastResolved.geometries[selection.id];
+    if (action === "rot") {
+      const baseRot = target.rot !== undefined ? Number(target.rot) : (geom ? geom.rot : 0);
+      target.rot = ((baseRot || 0) + 90) % 360;
+    } else if (action === "fx") {
+      const baseFx = target.flip_x !== undefined ? Boolean(target.flip_x) : Boolean(geom && geom.flipX);
+      target.flip_x = !baseFx;
+    } else if (action === "fy") {
+      const baseFy = target.flip_y !== undefined ? Boolean(target.flip_y) : Boolean(geom && geom.flipY);
+      target.flip_y = !baseFy;
+    } else if (action === "unpin") {
+      if (!target.pinned) { return; }
+      delete target.pinned;
+    }
+    render();
+  }
+
+  presetSelect.addEventListener("change", () => {
+    const key = presetSelect.value;
+    if (PRESETS[key]) {
+      rawSpec = deepClone(PRESETS[key]);
+      activeFileName = key + ".schematic.json";
+      selection = null;
+      fitView();
+      setStatus("Loaded preset: " + key);
+    }
+  });
+
+  openSpecBtn.addEventListener("click", () => openSpecInput.click());
+  openSpecInput.addEventListener("change", async () => {
+    const file = openSpecInput.files && openSpecInput.files[0];
+    if (!file) { return; }
+    try {
+      const text = await file.text();
+      rawSpec = JSON.parse(text);
+      activeFileName = file.name;
+      selection = null;
+      fitView();
+      setStatus("Opened " + file.name);
+    } catch (err) {
+      setStatus("Failed to parse JSON: " + err.message);
+    }
+    openSpecInput.value = "";
+  });
+
+  saveSpecBtn.addEventListener("click", downloadCanonicalSpec);
+
+  loadStencilBtn.addEventListener("click", () => loadStencilInput.click());
+  loadStencilInput.addEventListener("change", async () => {
+    const files = Array.from(loadStencilInput.files || []);
+    const svgFiles = new Map();
+    const sidecars = new Map();
+    const packs = [];
+    for (const f of files) {
+      const text = await f.text();
+      if (f.name.endsWith(".svg")) {
+        svgFiles.set(f.name.slice(0, -4), text);
+      } else if (f.name.endsWith(".ports.json")) {
+        sidecars.set(f.name.slice(0, -11), JSON.parse(text));
+      } else if (f.name.endsWith(".json")) {
+        packs.push({ name: f.name, data: JSON.parse(text) });
+      }
+    }
+    for (const [stem, svgText] of svgFiles.entries()) {
+      const parsed = parseCustomSvgText(stem, svgText, sidecars.get(stem) || null);
+      if (parsed) {
+        sessionCustomStencils[stem] = parsed;
+      }
+    }
+    for (const pack of packs) {
+      if (pack.data && pack.data.stencils && typeof pack.data.stencils === "object") {
+        for (const [sid, sdef] of Object.entries(pack.data.stencils)) {
+          sessionCustomStencils[sid] = sdef;
+        }
+      } else if (pack.data && pack.data.ports) {
+        const sid = pack.data.stencil_id || pack.name.replace(/\.json$/i, "");
+        sessionCustomStencils[sid] = pack.data;
+      }
+    }
+    updateCustomStencilList();
+    render();
+    setStatus("Loaded " + Object.keys(sessionCustomStencils).length + " custom stencil(s) in memory.");
+    loadStencilInput.value = "";
+  });
+
+  snapStepSelect.addEventListener("change", () => {
+    snapStep = Number(snapStepSelect.value) || 0.25;
+  });
+
+  themeSelect.addEventListener("change", () => {
+    document.body.setAttribute("data-theme", themeSelect.value);
+  });
+
+  fitViewBtn.addEventListener("click", fitView);
+
+  inspectorBody.addEventListener("click", (evt) => {
+    const btn = evt.target.closest("button[data-act]");
+    if (!btn) { return; }
+    const act = btn.getAttribute("data-act");
+    if (act === "rot" || act === "fx" || act === "fy" || act === "unpin") {
+      applyCompAction(act);
+    } else if (act === "unpin-zone" && selection && selection.kind === "zone") {
+      if (rawSpec.zones && rawSpec.zones[selection.id]) {
+        delete rawSpec.zones[selection.id].pinned;
+        render();
+      }
+    } else if ((act === "add-wp" || act === "del-wp") && selection && selection.kind === "net") {
+      const net = rawSpec.nets && rawSpec.nets[selection.index];
+      if (!net) { return; }
+      if (act === "add-wp") {
+        const rawRefs = Array.isArray(net.pins) ? net.pins : [net.from, net.to].filter(Boolean);
+        const p0 = resolvePinPx(rawRefs[0], lastResolved.geometries);
+        const p1 = resolvePinPx(rawRefs[1], lastResolved.geometries);
+        if (p0 && p1) {
+          if (!Array.isArray(net.waypoints)) { net.waypoints = []; }
+          net.waypoints.push([
+            snapCoord(0.5 * (p0.px[0] + p1.px[0]) / CELL_PX, snapStep),
+            snapCoord(0.5 * (p0.px[1] + p1.px[1]) / CELL_PX, snapStep)
+          ]);
+          render();
+        }
+      } else if (Array.isArray(net.waypoints) && net.waypoints.length > 0) {
+        net.waypoints.pop();
+        if (net.waypoints.length === 0) { delete net.waypoints; }
+        render();
+      }
+    }
+  });
+
+  svgEl.addEventListener("mousedown", (evt) => {
+    if (evt.button !== 0) { return; }
+    const svgRect = svgEl.getBoundingClientRect();
+    const [sx, sy] = clientToSvg(evt, svgRect);
+    const wpEl = evt.target.closest(".wp-handle");
+    if (wpEl) {
+      const nIdx = Number(wpEl.getAttribute("data-net-index"));
+      const wIdx = Number(wpEl.getAttribute("data-wp-index"));
+      selection = { kind: "net", index: nIdx };
+      dragState = { kind: "wp", netIndex: nIdx, wpIndex: wIdx, svgRect };
+      svgEl.classList.add("dragging");
+      render();
+      return;
+    }
+    const compEl = evt.target.closest(".comp-group");
+    if (compEl) {
+      const cid = compEl.getAttribute("data-comp-id");
+      const geom = lastResolved.geometries[cid];
+      selection = { kind: "comp", id: cid };
+      dragState = {
+        kind: "comp",
+        id: cid,
+        zoneId: geom.zoneId,
+        offsetX: sx - geom.cx,
+        offsetY: sy - geom.cy,
+        svgRect
+      };
+      svgEl.classList.add("dragging");
+      render();
+      return;
+    }
+    const netEl = evt.target.closest(".net-guide");
+    if (netEl) {
+      selection = { kind: "net", index: Number(netEl.getAttribute("data-net-index")) };
+      render();
+      return;
+    }
+    const zoneEl = evt.target.closest(".zone-group");
+    if (zoneEl) {
+      const zid = zoneEl.getAttribute("data-zone-id");
+      const [ox, oy] = lastResolved.zoneOrigins[zid] || [0, 0];
+      selection = { kind: "zone", id: zid };
+      dragState = {
+        kind: "zone",
+        id: zid,
+        startSvgX: sx,
+        startSvgY: sy,
+        startOx: ox,
+        startOy: oy,
+        svgRect
+      };
+      svgEl.classList.add("dragging");
+      render();
+      return;
+    }
+    selection = null;
+    dragState = { kind: "pan", startClientX: evt.clientX, startClientY: evt.clientY, startVb: Object.assign({}, viewBox), svgRect };
+    svgEl.classList.add("dragging");
+    render();
+  });
+
+  window.addEventListener("mousemove", (evt) => {
+    const [sx, sy] = clientToSvg(evt);
+    cursorCoords.textContent = `Grid: ${(sx / CELL_PX).toFixed(2)}, ${(sy / CELL_PX).toFixed(2)}`;
+    if (!dragState) { return; }
+    if (dragState.kind === "pan") {
+      const rect = dragState.svgRect || svgEl.getBoundingClientRect();
+      const dx = ((evt.clientX - dragState.startClientX) / Math.max(1, rect.width)) * dragState.startVb.w;
+      const dy = ((evt.clientY - dragState.startClientY) / Math.max(1, rect.height)) * dragState.startVb.h;
+      viewBox.x = dragState.startVb.x - dx;
+      viewBox.y = dragState.startVb.y - dy;
+      syncViewBox();
+      return;
+    }
+    if (dragState.kind === "comp") {
+      const [ox, oy] = lastResolved.zoneOrigins[dragState.zoneId] || [0, 0];
+      const gx = (sx - dragState.offsetX) / CELL_PX;
+      const gy = (sy - dragState.offsetY) / CELL_PX;
+      const lx = snapCoord(gx - ox, snapStep);
+      const ly = snapCoord(gy - oy, snapStep);
+      const existing = getCompTarget(dragState.id, false);
+      if (existing && existing.pinned === true && Array.isArray(existing.pos) && existing.pos[0] === lx && existing.pos[1] === ly) {
+        return;
+      }
+      const target = existing || getCompTarget(dragState.id, true);
+      if (target) {
+        target.pos = [lx, ly];
+        target.pinned = true;
+        render();
+      }
+      return;
+    }
+    if (dragState.kind === "zone") {
+      const z = rawSpec.zones && rawSpec.zones[dragState.id];
+      if (z) {
+        const dx = (sx - dragState.startSvgX) / CELL_PX;
+        const dy = (sy - dragState.startSvgY) / CELL_PX;
+        const ox = snapCoord(dragState.startOx + dx, snapStep);
+        const oy = snapCoord(dragState.startOy + dy, snapStep);
+        if (z.pinned === true && Array.isArray(z.origin) && z.origin[0] === ox && z.origin[1] === oy) {
+          return;
+        }
+        z.origin = [ox, oy];
+        z.pinned = true;
+        render();
+      }
+      return;
+    }
+    if (dragState.kind === "wp") {
+      const net = rawSpec.nets && rawSpec.nets[dragState.netIndex];
+      if (net && Array.isArray(net.waypoints) && net.waypoints[dragState.wpIndex]) {
+        const wx = snapCoord(sx / CELL_PX, snapStep);
+        const wy = snapCoord(sy / CELL_PX, snapStep);
+        const cur = net.waypoints[dragState.wpIndex];
+        if (Array.isArray(cur) && cur[0] === wx && cur[1] === wy) {
+          return;
+        }
+        net.waypoints[dragState.wpIndex] = [wx, wy];
+        render();
+      }
+    }
+  });
+
+  window.addEventListener("resize", () => {
+    if (dragState) { dragState.svgRect = null; }
+  });
+
+  window.addEventListener("mouseup", () => {
+    dragState = null;
+    svgEl.classList.remove("dragging");
+  });
+
+  svgEl.addEventListener("wheel", (evt) => {
+    evt.preventDefault();
+    const factor = evt.deltaY > 0 ? 1.1 : 0.9;
+    const [mx, my] = clientToSvg(evt);
+    const nw = Math.max(200, Math.min(8000, viewBox.w * factor));
+    const nh = Math.max(150, Math.min(6000, viewBox.h * factor));
+    viewBox.x = mx - ((mx - viewBox.x) / viewBox.w) * nw;
+    viewBox.y = my - ((my - viewBox.y) / viewBox.h) * nh;
+    viewBox.w = nw;
+    viewBox.h = nh;
+    syncViewBox();
+  }, { passive: false });
+
+  window.addEventListener("keydown", (evt) => {
+    const tag = document.activeElement ? document.activeElement.tagName : "";
+    if ((evt.ctrlKey || evt.metaKey) && evt.key.toLowerCase() === "s") {
+      evt.preventDefault();
+      downloadCanonicalSpec();
+      return;
+    }
+    if (tag === "INPUT" || tag === "SELECT" || tag === "TEXTAREA") {
+      return;
+    }
+    const k = evt.key.toLowerCase();
+    if (k === "r") { applyCompAction("rot"); }
+    else if (k === "h") { applyCompAction("fx"); }
+    else if (k === "v") { applyCompAction("fy"); }
+    else if (k === "u") {
+      if (selection && selection.kind === "comp") {
+        applyCompAction("unpin");
+      } else if (selection && selection.kind === "zone" && rawSpec.zones && rawSpec.zones[selection.id]) {
+        delete rawSpec.zones[selection.id].pinned;
+        render();
+      }
+    }
+  });
+
+  fitView();
+})();
+</script>
+</body>
+</html>

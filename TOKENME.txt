@@ -1,5 +1,5 @@
 # TOKENME_VERSION: 2.2
-# STATE_ROOT: d68a3b25
+# STATE_ROOT: 0aed29eb
 # ADR_COUNT: 8
 
 # === [PURPOSE] ===
@@ -8,22 +8,19 @@ BOUNDARY: Package root (pyproject.toml, schemgrid.py, LICENSE, NOTICE), ADRs (AD
 RUNTIME: Python >= 3.11 (Standard Library Only) [#sig:1a11d8]
 
 # === [TOPOLOGY] ===
-# [SIG_DRIFT: Structural signature shifted (7feea5 -> 6259ff). Verify edge accuracy, then run `--ack` or delete [#sig:old] to re-lock.]
-# [SIG_DRIFT: Structural signature shifted (ac68cb -> 89f65c). Verify edge accuracy, then run `--ack` or delete [#sig:old] to re-lock.]
-# [SIG_DRIFT: Structural signature shifted (fe62dd -> fa4e75). Verify edge accuracy, then run `--ack` or delete [#sig:old] to re-lock.]
-# [SIG_DRIFT: Structural signature shifted (25c933 -> 954b7e). Verify edge accuracy, then run `--ack` or delete [#sig:old] to re-lock.]
-pyproject.toml::project -> src/schemgrid/__init__.py::* : PEP 621 zero-dependency package root and CLI entry [#sig:3add8d]
-AGENTS.md::* -> .gitignore::* : Epistemic governance and repo ignore exclusions [#sig:7feea5]
+# [STALE_EDGE: Anchor '.git::gitdir' missing from workspace AST/structure. Update or remove edge.]
 .gitignore::* -> .git::gitdir : Local ignore rules scoped to worktree gitdir [#sig:6520db]
-README.md::* -> AGENTS.md::* : Human architecture overview and dual-track governance entrypoint [#sig:ac68cb]
-src/schemgrid/schema.py::save_spec_atomic -> src/schemgrid/errors.py::SchemgridError : Atomic UTF-8 No-BOM I/O and validation diagnostics [#sig:fe62dd]
+pyproject.toml::project -> src/schemgrid/__init__.py::* : PEP 621 zero-dependency package root and CLI entry [#sig:3add8d]
+AGENTS.md::* -> .gitignore::* : Epistemic governance and repo ignore exclusions [#sig:6259ff]
+README.md::* -> AGENTS.md::* : Human architecture overview and dual-track governance entrypoint [#sig:7cff4c]
+src/schemgrid/schema.py::save_spec_atomic -> src/schemgrid/errors.py::SchemgridError : Atomic UTF-8 No-BOM I/O and validation diagnostics [#sig:fa4e75]
 src/schemgrid/expand.py::expand_templates -> src/schemgrid/errors.py::Diagnostic : Pre-layout template expansion and export alias errors [#sig:1f7959]
 src/schemgrid/layout.py::resolve_layout -> src/schemgrid/expand.py::expand_templates : Lazy template expansion before two-stage DAG layout [#sig:8c4181]
 src/schemgrid/layout.py::resolve_layout -> src/schemgrid/schema.py::snap_coord : Sub-grid 0.25-cell coordinate quantization [#sig:8af1c9]
 tests/test_schema_and_layout.py::* -> src/schemgrid/layout.py::resolve_layout : Stdlib unittest verification of schema, expand, and layout [#sig:ca66e3]
 src/schemgrid/stencils.py::StencilRegistry -> src/schemgrid/data/stencils/PROVENANCE.json::* : Cached bundled 6-pack provenance firewall and theme loading [#sig:168929]
 src/schemgrid/stencils.py::StencilRegistry -> src/schemgrid/parametric.py::build_parametric_stencil : On-demand 1..48-pin sub-grid parametric stencil synthesis [#sig:52bbf1]
-src/schemgrid/stencils.py::StencilRegistry -> src/schemgrid/svg_ingest.py::ingest_custom_svg : Private external .svg and .ports.json ingestion precedence [#sig:25c933]
+src/schemgrid/stencils.py::StencilRegistry -> src/schemgrid/svg_ingest.py::ingest_custom_svg : Private external .svg and .ports.json ingestion precedence [#sig:954b7e]
 src/schemgrid/stencils.py::resolve_component_geometry -> src/schemgrid/layout.py::resolve_layout : Bidirectional flip_x/flip_y + rot + scale port stubs and upright glyphs [#sig:2e96d5]
 src/schemgrid/stencils.py::load_theme -> src/schemgrid/data/themes/default.json::* : Dual print/dark palettes and 0.0-default corner_radius_px line styles [#sig:22fa1d]
 tests/test_stencils_ingest_and_provenance.py::* -> src/schemgrid/stencils.py::resolve_component_geometry : Stdlib unittest verification of provenance, mirroring, parametric pins, and SVG ingest [#sig:8169dd]
@@ -38,13 +35,13 @@ tests/test_svg_cli_and_bom.py::* -> src/schemgrid/cli.py::main : Stdlib unittest
 # === [SHARDS] ===
 | Scope | Shard Mount Path | Trigger Reason | Files | Est. Tokens | Child `STATE_ROOT` |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| `src/` | `./src/TOKENME.src.txt` | `SYMBOL_COUNT(213)` | 24 | ~3259t | `9b1eb79a` |
-| `tests/` | `./tests/TOKENME.tests.txt` | `SYMBOL_COUNT(79)` | 4 | ~764t | `17dc19ab` |
+| `src/` | `./src/TOKENME.src.txt` | `SYMBOL_COUNT(213)` | 24 | ~3186t | `f8c51b8d` |
+| `tests/` | `./tests/TOKENME.tests.txt` | `SYMBOL_COUNT(92)` | 5 | ~927t | `14b100bf` |
 
 # === [ADRS] ===
 | Record ID | Date | Status & Supersession | Leaf Hash | Decision Artifact (`[RecordID]_[ISODate]_[TitleSlug].md`) |
 | :--- | :--- | :--- | :--- | :--- |
-| `ADR-001` | 2026-12-16 | Proposed | `3d3935` | `docs/decisions/ADR-001_2026-12-16_Zero-Dependency-Stdlib-Schematic-Compiler-And-Dual-Surface-Canvas.md` `[L1-L119]` |
+| `ADR-001` | 2026-12-16 | Implemented | `e92f1a` | `docs/decisions/ADR-001_2026-12-16_Zero-Dependency-Stdlib-Schematic-Compiler-And-Dual-Surface-Canvas.md` `[L1-L121]` |
 | `ADR-002` | 2026-12-16 | Implemented | `52a1da` | `docs/decisions/ADR-002_2026-12-16_Canonical-JSON-Schema-Zone-Relative-Coordinates-And-Live-Reflow.md` `[L1-L67]` |
 | `ADR-003` | 2026-12-16 | Implemented | `11942d` | `docs/decisions/ADR-003_2026-12-16_Non-Scaling-Stencils-Portal-Checkpoints-And-Steiner-Manhattan-Routing.md` `[L1-L68]` |
 | `ADR-004` | 2026-12-16 | Implemented | `96cd05` | `docs/decisions/ADR-004_2026-12-16_Schemgrid-Dual-CLI-Packaging-Subcommand-Surface-And-Color-Modes.md` `[L1-L134]` |
@@ -56,11 +53,15 @@ tests/test_svg_cli_and_bom.py::* -> src/schemgrid/cli.py::main : Stdlib unittest
 # === [FILES] ===
 | Path & Span | Archetype & Budget | Hash (`content:struct`) | Deterministic AST / Structural Signature | Declarative Role & Invariants |
 | :--- | :--- | :--- | :--- | :--- |
-| `.git` `[L1-L1]` | `DOMAIN_CODE` (<=88 B) | `1aa67a90:1aa67a` | `keys=[gitdir]` | Git worktree pointer linking checkout to main repo gitdir |
 | `.gitignore` `[L1-L8]` | `GOVERNANCE` (<=78 B) | `134a5b4f:134a5b` | `ignore_rules=8` | Excludes .agents/, Python caches, build/dist, venv, and private-stencils/ |
-| `AGENTS.md` `[L1-L12]` | `GOVERNANCE` (<=78 B) | `c92601f1:63c4c3` | `secs=AGENTS.md — Agentic Governan, Epistemic State & Declarativ, Architectural & Continuity I` | [SIG_DRIFT: fe92ec->63c4c3] TOKENME v2.2 epistemic routing, triage, and sig-drift governance rules |
+| `AGENTS.md` `[L1-L12]` | `GOVERNANCE` (<=78 B) | `c92601f1:63c4c3` | `secs=AGENTS.md — Agentic Governan, Epistemic State & Declarativ, Architectural & Continuity I` | TOKENME v2.2 epistemic routing, triage, and sig-drift governance rules |
 | `LICENSE` `[L1-L209]` | `GOVERNANCE` (<=152 B) | `d7c33433:573180` | `license=[Apache License]` | Apache-2.0 license with Generated Diagram Output Clarification appendix |
 | `NOTICE` `[L1-L34]` | `GOVERNANCE` (<=78 B) | `cd61f09e:46d5b3` | `license=[schemgrid]` | Copyright notice, output clarification, and upstream stencil attributions |
-| `README.md` `[L1-L144]` | `SPEC_DOC` (<=138 B) | `2b3f81ee:bd963e` | `secs=schemgrid, Compiler Architecture & Pipe, Core Design Invariants, Repository Structure, Quickstart & Verification...` | [SIG_DRIFT: 35991d->bd963e] Human architecture, Mermaid pipeline topology, 5-subcommand CLI surface, and setup |
+| `README.md` `[L1-L224]` | `SPEC_DOC` (<=165 B) | `1c1a65bb:e6b71d` | `secs=schemgrid, Compiler Architecture & Dual, Core Design Invariants, Repository Structure, Quickstart & Verification...` | [SIG_DRIFT: bd963e->e6b71d] Human architecture, Mermaid dual-surface topology, 5-subcommand CLI, private SVG guide, ADR-001..008 |
+| `agents/SKILL.md` `[L1-L47]` | `SPEC_DOC` (<=88 B) | `09d7ada8:834304` | `secs=schemgrid Operational Skill, 1. Closed-Loop CLI Workflow, 2. Zones, Relational Layout , 3. Orientation, Thread Matin, 4. Opt-In Hose Fillets, Priv` | [BOOTSTRAP_REQUIRED] |
+| `examples/flame_cult_2sec_plumbing.schematic.json` `[L1-L107]` | `DATA_SCHEMA` (<=123 B) | `a493b14e:6bae47` | `json_keys=[schema_version, title, symbol_legend, title_block, zones, components...]` | [BOOTSTRAP_REQUIRED] |
+| `examples/hydraulic_circuit.schematic.json` `[L1-L46]` | `DATA_SCHEMA` (<=70 B) | `62bc27ca:e72304` | `json_keys=[schema_version, title, symbol_legend, title_block, zones, components...]` | [BOOTSTRAP_REQUIRED] |
+| `examples/relay_can_box.schematic.json` `[L1-L51]` | `DATA_SCHEMA` (<=70 B) | `bd1b9222:9241e6` | `json_keys=[schema_version, title, title_block, zones, components, nets]` | [BOOTSTRAP_REQUIRED] |
 | `pyproject.toml` `[L1-L24]` | `BUILD_CONFIG` (<=53 B) | `3379e0e7:7599d0` | `keys=[build-system, project, tool.setuptools]` | Zero-dep PEP 621 setuptools config; schemgrid CLI entry; stdlib only |
 | `schemgrid.py` `[L1-L15]` | `ORCHESTRATOR` (<=123 B) | `ebd46e07:eaefe1` | `module_script (no top-level class/def)` | Zero-install root CLI bootstrap shim prepending ./src onto sys.path |
+| `tools/grid-editor.html` `[L1-L2350]` | `DOMAIN_CODE` (<=385 B) | `7376031c:e72bc4` | `[AGENT_POPULATE_SYMBOLS]` | [BOOTSTRAP_REQUIRED] |
