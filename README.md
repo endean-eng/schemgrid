@@ -38,19 +38,23 @@ flowchart TD
     classDef store fill:#0F172A,stroke:#38BDF8,stroke-width:2px,color:#F8FAFC;
 
     SpecIn[(".schematic.json Spec + Bundled / Private Stencils")]:::store
+    HashGate{"0. SHA-256 --if-changed Header Gate (cache.py)"}:::decision
+    CachedOut(["Exit 0: Reuse Fresh Cached .svg (< 2 ms)"]):::store
     Schema["1. Schema & Sub-Grid Quantizer (schema.py)"]:::primary
     Expand["2. Namespace-Isolated Template Expander (expand.py)"]:::primary
     Layout["3. Two-Stage DAG Layout & THREAD_GAP Chainer (layout.py)"]:::primary
     Route["4. Single-Canvas Steiner Manhattan A* Router (router.py)"]:::primary
     LintGate{"5. Spatial, Occlusion & Port-Mating Gate (linter.py)"}:::decision
     DiagOut(["Exit 1 (Lint Diagnostic) or Exit 2 (Schema / IO Fault)"]):::reject
-    Artifacts[("Exit 0: Vector .svg + Optional --bake JSON + BOM Schedules")]:::store
+    Artifacts[("Exit 0: Vector .svg (svg_emit.py) + --bake JSON + BOM (bom.py)")]:::store
 
-    SpecIn --> Schema --> Expand --> Layout --> Route --> LintGate
+    SpecIn --> HashGate
+    HashGate -- "Cache Hit" --> CachedOut
+    HashGate -- "Dirty / Forced" --> Schema --> Expand --> Layout --> Route --> LintGate
     LintGate -- "Clean" --> Artifacts
     LintGate -- "Violation" --> DiagOut
 
-    SpecIn ~~~ Schema ~~~ Expand ~~~ Layout ~~~ Route ~~~ LintGate ~~~ Artifacts
+    SpecIn ~~~ HashGate ~~~ Schema ~~~ Expand ~~~ Layout ~~~ Route ~~~ LintGate ~~~ Artifacts
 ```
 
 ---
@@ -70,6 +74,7 @@ flowchart TD
 ```text
 schemgrid/
 ├── pyproject.toml                  # Zero-dependency PEP 621 package & CLI script entry
+├── schemgrid.py                    # Zero-install root CLI bootstrap shim
 ├── LICENSE                         # Apache-2.0 + Generated Diagram Output Clarification
 ├── NOTICE                          # Attribution & output exception summary
 ├── docs/
@@ -77,6 +82,8 @@ schemgrid/
 ├── src/
 │   └── schemgrid/
 │       ├── __init__.py             # Package version (__version__ = "0.1.0")
+│       ├── __main__.py             # python -m schemgrid module entrypoint
+│       ├── cli.py                  # Five-subcommand argparse CLI dispatcher (0/1/2 exits)
 │       ├── errors.py               # Structured Diagnostic records & SchemgridError
 │       ├── schema.py               # .schematic.json validation, quantization & atomic I/O
 │       ├── expand.py               # Pre-layout sub-assembly template expansion
@@ -86,13 +93,18 @@ schemgrid/
 │       ├── svg_ingest.py           # Private .svg & .ports.json ingestion with XXE gate
 │       ├── router.py               # Corridor-first Steiner Manhattan A*, portals & rails
 │       ├── linter.py               # Two-axis MATING_MISMATCH & rotated label AABB linter
+│       ├── cache.py                # SHA-256 input digest & 512 B --if-changed header check
+│       ├── svg_emit.py             # Dual-mode SVG emitter, opt-in fillets & chrome blocks
+│       ├── sync_svg.py             # Inkscape comp:* translate/matrix snap-back importer
+│       ├── bom.py                  # Assembly fitting BOM & wire/hose cut-list exporter
 │       └── data/
 │           ├── themes/default.json # Print/dark palettes & 0.0-default line presets
 │           └── stencils/           # Bundled 6-pack JSON stencils + PROVENANCE.json
 └── tests/
     ├── test_schema_and_layout.py               # Schema, template & layout unittest suite
     ├── test_stencils_ingest_and_provenance.py  # Provenance, mirroring, parametric & SVG tests
-    └── test_router_mating_and_linter.py        # Router, portal, mating & rotated-label tests
+    ├── test_router_mating_and_linter.py        # Router, portal, mating & rotated-label tests
+    └── test_svg_cli_and_bom.py                 # SVG emit, opt-in fillets, cache, BOM & CLI tests
 ```
 
 ---
@@ -105,6 +117,9 @@ schemgrid/
 ### Installation & Local Execution
 
 ```bash
+# Zero-install execution directly from a repository checkout
+python schemgrid.py catalog
+
 # Editable development install (or pipx install . / uv tool install .)
 python -m pip install -e .
 
@@ -112,15 +127,15 @@ python -m pip install -e .
 python -m unittest discover -s tests -v
 ```
 
-### Target CLI Surface (`v0.1.0`)
+### CLI Surface (`v0.1.0`)
 
 | Subcommand | Purpose | Exit Codes |
 | :--- | :--- | :--- |
-| `schemgrid compile <spec.json>` | Resolve layout, route orthogonal nets, lint, emit `.svg`, and optionally `--bake` coordinates | `0` clean, `1` lint, `2` schema/IO |
+| `schemgrid compile <spec.json>` | Resolve layout, route orthogonal nets, lint, emit `.svg` (`--if-changed`), and optionally `--bake` coordinates | `0` clean, `1` lint, `2` schema/IO |
 | `schemgrid check <spec.json>` | Run layout, routing, collision, and mating gates with `--json` remedies and `--ascii` zone maps | `0` clean, `1` lint, `2` schema/IO |
-| `schemgrid catalog` | List bundled/custom stencil IDs, parametric options, valid port names, and line styles | `0` clean, `2` IO |
-| `schemgrid sync-svg <svg> <spec.json>` | Snap nudged `<g id="comp:*">` transforms back to `.schematic.json` with `"pinned": true` | `0` clean, `1` lint, `2` schema/IO |
-| `schemgrid bom <spec.json>` | Export deterministic Markdown, CSV, or JSON component callout and hose/wire run schedules | `0` clean, `2` schema/IO |
+| `schemgrid catalog` | List bundled/custom stencil IDs, parametric options, valid port names, and line styles (`--stencil-dir`) | `0` clean, `2` IO |
+| `schemgrid sync-svg <svg> <spec.json>` | Snap nudged `<g id="comp:*">` transforms back to `.schematic.json` with `"pinned": true` (`--compile`) | `0` clean, `1` lint, `2` schema/IO |
+| `schemgrid bom <spec.json>` | Export deterministic Markdown (`md`), CSV, or JSON component callout and hose/wire run schedules | `0` clean, `2` schema/IO |
 
 ---
 

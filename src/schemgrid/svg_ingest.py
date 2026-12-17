@@ -57,7 +57,7 @@ _WHITE_VALUES: frozenset[str] = frozenset(
 )
 
 Matrix2D = tuple[float, float, float, float, float, float]
-_IDENTITY: Matrix2D = (1.0, 0.0, 0.0, 1.0, 0.0, 0.0)
+IDENTITY_MATRIX: Matrix2D = (1.0, 0.0, 0.0, 1.0, 0.0, 0.0)
 
 
 def _clean_coord(val: float) -> float:
@@ -101,7 +101,8 @@ def _parse_float(raw: str | None, default: float = 0.0) -> float:
     return val if math.isfinite(val) else default
 
 
-def _mat_mul(m1: Matrix2D, m2: Matrix2D) -> Matrix2D:
+def mat_mul(m1: Matrix2D, m2: Matrix2D) -> Matrix2D:
+    """Compose two 2D affine matrices (a, b, c, d, e, f) as m1 * m2."""
     a1, b1, c1, d1, e1, f1 = m1
     a2, b2, c2, d2, e2, f2 = m2
     return (
@@ -119,10 +120,11 @@ def _apply_mat(m: Matrix2D, x: float, y: float) -> tuple[float, float]:
     return (_clean_coord(a * x + c * y + e), _clean_coord(b * x + d * y + f))
 
 
-def _parse_transform(attr: str | None) -> Matrix2D:
+def parse_svg_transform(attr: str | None) -> Matrix2D:
+    """Parse an SVG transform attribute into a cumulative 2D affine matrix."""
     if not attr or not attr.strip():
-        return _IDENTITY
-    mat = _IDENTITY
+        return IDENTITY_MATRIX
+    mat = IDENTITY_MATRIX
     for match in _TRANSFORM_FUNC_RE.finditer(attr):
         fname = match.group(1).strip().lower()
         nums = [float(x) for x in _NUM_RE.findall(match.group(2))]
@@ -141,7 +143,7 @@ def _parse_transform(attr: str | None) -> Matrix2D:
             rot_m = (cs, sn, -sn, cs, 0.0, 0.0)
             if len(nums) >= 3:
                 cx, cy = nums[1], nums[2]
-                op = _mat_mul(_mat_mul((1.0, 0.0, 0.0, 1.0, cx, cy), rot_m), (1.0, 0.0, 0.0, 1.0, -cx, -cy))
+                op = mat_mul(mat_mul((1.0, 0.0, 0.0, 1.0, cx, cy), rot_m), (1.0, 0.0, 0.0, 1.0, -cx, -cy))
             else:
                 op = rot_m
         elif fname == "matrix" and len(nums) >= 6:
@@ -152,8 +154,59 @@ def _parse_transform(attr: str | None) -> Matrix2D:
             op = (1.0, math.tan(math.radians(nums[0])), 0.0, 1.0, 0.0, 0.0)
         else:
             continue
-        mat = _mat_mul(mat, op)
+        mat = mat_mul(mat, op)
     return mat
+
+
+def parse_svg_xml(
+    svg_path: Path | str,
+    *,
+    reject_bom: bool = False,
+    error_code: str = "INVALID_CUSTOM_SVG",
+    msg_prefix: str = "",
+) -> ET.Element:
+    """Read and parse an SVG file with UTF-8, optional BOM, and DTD/entity rejection."""
+    path = Path(svg_path)
+    try:
+        raw_bytes = path.read_bytes()
+    except OSError as exc:
+        raise SchemgridError(
+            f"Failed to read SVG {path}: {exc}",
+            code="IO_ERROR",
+            exit_code=2,
+        ) from exc
+
+    if reject_bom and raw_bytes.startswith(b"\xef\xbb\xbf"):
+        raise SchemgridError(
+            f"{msg_prefix}UTF-8 BOM is forbidden in SVG {path}.",
+            code=error_code,
+            exit_code=2,
+        )
+
+    try:
+        xml_text = raw_bytes.decode("utf-8")
+    except UnicodeDecodeError as exc:
+        raise SchemgridError(
+            f"{msg_prefix}invalid UTF-8 in {path}: {exc}",
+            code=error_code,
+            exit_code=2,
+        ) from exc
+
+    if _DTD_ENTITY_RE.search(xml_text):
+        raise SchemgridError(
+            f"{msg_prefix}DTD/entity forbidden in {path}",
+            code=error_code,
+            exit_code=2,
+        )
+
+    try:
+        return ET.fromstring(xml_text)
+    except ET.ParseError as exc:
+        raise SchemgridError(
+            f"{msg_prefix}XML parse error in {path}: {exc}",
+            code=error_code,
+            exit_code=2,
+        ) from exc
 
 
 def _validate_safe_tree(root: ET.Element, svg_path: Path) -> None:
@@ -724,39 +777,12 @@ def ingest_custom_svg(svg_path: Path | str, sidecar_path: Path | str | None = No
     and entity-expansion payloads.
     """
     path = Path(svg_path)
-    try:
-        raw_bytes = path.read_bytes()
-    except OSError as exc:
-        raise SchemgridError(
-            f"Failed to read SVG {path}: {exc}",
-            code="IO_ERROR",
-            exit_code=2,
-        ) from exc
-
-    try:
-        xml_text = raw_bytes.decode("utf-8")
-    except UnicodeDecodeError as exc:
-        raise SchemgridError(
-            f"INVALID_CUSTOM_SVG: invalid UTF-8 in {path}: {exc}",
-            code="INVALID_CUSTOM_SVG",
-            exit_code=2,
-        ) from exc
-
-    if _DTD_ENTITY_RE.search(xml_text):
-        raise SchemgridError(
-            f"INVALID_CUSTOM_SVG: DTD/entity forbidden in {path}",
-            code="INVALID_CUSTOM_SVG",
-            exit_code=2,
-        )
-
-    try:
-        root = ET.fromstring(xml_text)
-    except ET.ParseError as exc:
-        raise SchemgridError(
-            f"INVALID_CUSTOM_SVG: XML parse error in {path}: {exc}",
-            code="INVALID_CUSTOM_SVG",
-            exit_code=2,
-        ) from exc
+    root = parse_svg_xml(
+        path,
+        reject_bom=False,
+        error_code="INVALID_CUSTOM_SVG",
+        msg_prefix="INVALID_CUSTOM_SVG: ",
+    )
 
     _validate_safe_tree(root, path)
     _strip_editor_metadata(root)
@@ -791,8 +817,8 @@ def ingest_custom_svg(svg_path: Path | str, sidecar_path: Path | str | None = No
         local = local_raw.lower()
         if local in _SKIP_SUBTREE_TAGS:
             return
-        local_mat = _mat_mul(parent_mat, _parse_transform(elem.attrib.get("transform")))
-        m_total = _mat_mul(m_norm, local_mat)
+        local_mat = mat_mul(parent_mat, parse_svg_transform(elem.attrib.get("transform")))
+        m_total = mat_mul(m_norm, local_mat)
         style = _parse_style_map(elem, parent_style)
 
         elem_id = elem.attrib.get("id", "")
@@ -831,7 +857,7 @@ def ingest_custom_svg(svg_path: Path | str, sidecar_path: Path | str | None = No
             if prim is not None:
                 primitives.append(prim)
 
-    _walk(root, _IDENTITY, {})
+    _walk(root, IDENTITY_MATRIX, {})
 
     if "ports" in sidecar:
         sc_ports = sidecar["ports"]

@@ -1,6 +1,6 @@
 # ADR-004: `schemgrid` Dual Zero-Install / Global CLI Packaging, Four-Subcommand Machine-Human Surface, and Dual Print/Dark SVG Color Modes
 
-* **Status:** Proposed
+* **Status:** Implemented
 * **Date:** 2026-12-16
 * **Author:** Elijah N. Dean, BSME (`endean-eng` / Dean Innovative Design LLC)
 * **Target Specification:** `schemgrid` Declarative Technical Schematic Compiler (`v0.1.0` CLI & Packaging Contract)

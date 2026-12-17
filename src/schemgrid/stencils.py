@@ -1021,19 +1021,118 @@ def resolve_component_geometry(
     )
 
 
+def _serialize_stencil(s: StencilDef) -> dict[str, Any]:
+    return {
+        "stencil_id": s.stencil_id,
+        "display_name": s.display_name,
+        "domain": s.domain,
+        "provenance": s.provenance,
+        "size_cells": [s.size_cells[0], s.size_cells[1]],
+        "flags": {
+            "is_portal": s.is_portal,
+            "slots": s.slots,
+            "is_rail_flag": s.is_rail_flag,
+            "has_body_text": s.has_body_text,
+            "is_reducer": s.is_reducer,
+        },
+        "ports": [
+            {
+                "name": p.name,
+                "dir": p.dir,
+                "mate_kind": p.mate_kind,
+                "optional": p.optional,
+            }
+            for p in s.ports.values()
+        ],
+    }
+
+
+def _format_stencil_ports_and_flags(s: StencilDef) -> tuple[str, str]:
+    port_tokens = [
+        f"{p.name}:{p.dir}"
+        + (f"/{p.mate_kind}" if p.mate_kind else "")
+        + ("?" if p.optional else "")
+        for p in s.ports.values()
+    ]
+    flag_tokens: list[str] = []
+    if s.is_portal:
+        flag_tokens.append(f"portal(slots={s.slots})")
+    if s.is_rail_flag:
+        flag_tokens.append("rail")
+    if s.has_body_text:
+        flag_tokens.append("body_text")
+    if s.is_reducer:
+        flag_tokens.append("reducer")
+    flags_str = f" flags=[{','.join(flag_tokens)}]" if flag_tokens else ""
+    return (", ".join(port_tokens), flags_str)
+
+
+def _serialize_line_style(ls: LineStyleDef) -> dict[str, Any]:
+    return {
+        "style_id": ls.style_id,
+        "domain": ls.domain,
+        "stroke_width_px": ls.stroke_width_px,
+        "dasharray": ls.dasharray,
+        "double_line": ls.double_line,
+        "visible": ls.visible,
+        "corner_radius_px": ls.corner_radius_px,
+    }
+
+
+def _format_line_style_lines(styles_list: list[LineStyleDef]) -> list[str]:
+    lines: list[str] = ["LINE_STYLES"]
+    for ls in styles_list:
+        dash_str = ls.dasharray if ls.dasharray else "solid"
+        dbl_str = " double" if ls.double_line else ""
+        vis_str = " hidden" if not ls.visible else ""
+        lines.append(
+            f"  {ls.style_id} ({ls.domain}) w={ls.stroke_width_px:g} {dash_str}"
+            f"{dbl_str}{vis_str} r={ls.corner_radius_px:g}"
+        )
+    return lines
+
+
 def render_catalog(
     registry: StencilRegistry | None = None,
     theme: ThemeDef | None = None,
     *,
     domain: str | None = None,
     as_json: bool = False,
+    stencil_id: str | None = None,
+    styles_only: bool = False,
 ) -> str:
     """Render a deterministic token-compact text or JSON catalog of stencils, parametric kinds, and line styles."""
+    if stencil_id is not None:
+        reg = registry if registry is not None else StencilRegistry()
+        sdef = reg.resolve(stencil_id)
+        if as_json:
+            return json.dumps({"stencils": [_serialize_stencil(sdef)]}, indent=2)
+        ports_str, flags_str = _format_stencil_ports_and_flags(sdef)
+        return (
+            f"STENCIL {sdef.stencil_id} ({sdef.display_name})\n"
+            f"  domain={sdef.domain} provenance={sdef.provenance} "
+            f"size={sdef.size_cells[0]:g}x{sdef.size_cells[1]:g}\n"
+            f"  ports=[{ports_str}]{flags_str}"
+        )
+
+    thm = theme if theme is not None else load_theme()
+    styles_list = [
+        ls
+        for ls in sorted(thm.line_styles.values(), key=lambda x: (x.domain, x.style_id))
+        if domain is None or ls.domain == domain
+    ]
+
+    if styles_only:
+        if as_json:
+            return json.dumps(
+                {"line_styles": [_serialize_line_style(ls) for ls in styles_list]},
+                indent=2,
+            )
+        return "\n".join(_format_line_style_lines(styles_list))
+
     from schemgrid.parametric import PARAMETRIC_DOMAINS, PARAMETRIC_KINDS
 
     reg = registry if registry is not None else StencilRegistry()
-    thm = theme if theme is not None else load_theme()
-
     stencils = reg.list_stencils(domain=domain)
     parametric_list = [
         {
@@ -1045,53 +1144,12 @@ def render_catalog(
         for kind in sorted(PARAMETRIC_KINDS)
         if domain is None or PARAMETRIC_DOMAINS[kind] == domain
     ]
-    styles_list = [
-        ls
-        for ls in sorted(thm.line_styles.values(), key=lambda x: (x.domain, x.style_id))
-        if domain is None or ls.domain == domain
-    ]
 
     if as_json:
         payload = {
-            "stencils": [
-                {
-                    "stencil_id": s.stencil_id,
-                    "display_name": s.display_name,
-                    "domain": s.domain,
-                    "provenance": s.provenance,
-                    "size_cells": [s.size_cells[0], s.size_cells[1]],
-                    "flags": {
-                        "is_portal": s.is_portal,
-                        "slots": s.slots,
-                        "is_rail_flag": s.is_rail_flag,
-                        "has_body_text": s.has_body_text,
-                        "is_reducer": s.is_reducer,
-                    },
-                    "ports": [
-                        {
-                            "name": p.name,
-                            "dir": p.dir,
-                            "mate_kind": p.mate_kind,
-                            "optional": p.optional,
-                        }
-                        for p in s.ports.values()
-                    ],
-                }
-                for s in stencils
-            ],
+            "stencils": [_serialize_stencil(s) for s in stencils],
             "parametric_families": parametric_list,
-            "line_styles": [
-                {
-                    "style_id": ls.style_id,
-                    "domain": ls.domain,
-                    "stroke_width_px": ls.stroke_width_px,
-                    "dasharray": ls.dasharray,
-                    "double_line": ls.double_line,
-                    "visible": ls.visible,
-                    "corner_radius_px": ls.corner_radius_px,
-                }
-                for ls in styles_list
-            ],
+            "line_styles": [_serialize_line_style(ls) for ls in styles_list],
         }
         return json.dumps(payload, indent=2)
 
@@ -1101,25 +1159,10 @@ def render_catalog(
         if s.domain != current_domain:
             current_domain = s.domain
             lines.append(f"[{current_domain}]")
-        port_tokens = [
-            f"{p.name}:{p.dir}"
-            + (f"/{p.mate_kind}" if p.mate_kind else "")
-            + ("?" if p.optional else "")
-            for p in s.ports.values()
-        ]
-        flag_tokens: list[str] = []
-        if s.is_portal:
-            flag_tokens.append(f"portal(slots={s.slots})")
-        if s.is_rail_flag:
-            flag_tokens.append("rail")
-        if s.has_body_text:
-            flag_tokens.append("body_text")
-        if s.is_reducer:
-            flag_tokens.append("reducer")
-        flags_str = f" flags=[{','.join(flag_tokens)}]" if flag_tokens else ""
+        ports_str, flags_str = _format_stencil_ports_and_flags(s)
         lines.append(
             f"  {s.stencil_id} size={s.size_cells[0]:g}x{s.size_cells[1]:g} "
-            f"ports=[{', '.join(port_tokens)}]{flags_str}"
+            f"ports=[{ports_str}]{flags_str}"
         )
 
     if parametric_list:
@@ -1128,14 +1171,6 @@ def render_catalog(
             lines.append(f"  {pf['stencil_id']} domain={pf['domain']}")
 
     if styles_list:
-        lines.append("LINE_STYLES")
-        for ls in styles_list:
-            dash_str = ls.dasharray if ls.dasharray else "solid"
-            dbl_str = " double" if ls.double_line else ""
-            vis_str = " hidden" if not ls.visible else ""
-            lines.append(
-                f"  {ls.style_id} ({ls.domain}) w={ls.stroke_width_px:g} {dash_str}"
-                f"{dbl_str}{vis_str} r={ls.corner_radius_px:g}"
-            )
+        lines.extend(_format_line_style_lines(styles_list))
 
     return "\n".join(lines)

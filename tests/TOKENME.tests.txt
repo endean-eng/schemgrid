@@ -1,0 +1,20 @@
+# TOKENME_VERSION: 2.2
+# STATE_ROOT: 17dc19ab
+# ADR_COUNT: 8
+
+# === [PURPOSE] ===
+# [BOOTSTRAP_REQUIRED: POPULATE_PURPOSE | SCOPE=tests/ | MAX_BYTES=270 | Write 3 lines: SYSTEM:, BOUNDARY:, RUNTIME: then run `python tokenme-sync.py` to lock [#sig] and self-consume this prompt]
+SYSTEM: [BOOTSTRAP_REQUIRED]
+BOUNDARY: [BOOTSTRAP_REQUIRED]
+RUNTIME: Python (pyproject)
+
+# === [TOPOLOGY] ===
+# [BOOTSTRAP_REQUIRED: POPULATE_TOPOLOGY | SCOPE=tests/ | TARGET_EDGES=2..6 | MAX_BYTES=504 | Format: `<src_file>::<anchor> -> <dst_file>::<anchor> : <mechanism>`]
+
+# === [FILES] ===
+| Path & Span | Archetype & Budget | Hash (`content:struct`) | Deterministic AST / Structural Signature | Declarative Role & Invariants |
+| :--- | :--- | :--- | :--- | :--- |
+| `tests/test_router_mating_and_linter.py` `[L1-L784]` | `TEST_SUITE` (<=187 B) | `c404acff:ee5929` | `classes=TestSteinerJunctionsAndCrossings(.test_steiner_t_dot_and_four_way_staggered_dual_t/0,.test_distinct_net_perpendicular_crossing_bridge_and_...` | Stdlib unittest suite for Steiner T-dots, bridges, portals, rail flags, mating, and rotated labels |
+| `tests/test_schema_and_layout.py` `[L1-L664]` | `TEST_SUITE` (<=179 B) | `269c680a:dd07c1` | `classes=TestSchemaAndQuantization(.test_package_constants_and_quantization/0,.test_diagnostic_and_error_contract/0,.test_schema_validation_b...` | Stdlib unittest suite for schema, templates, docking, THREAD_GAP, ASCII |
+| `tests/test_stencils_ingest_and_provenance.py` `[L1-L623]` | `TEST_SUITE` (<=175 B) | `7ca870a4:527413` | `classes=TestThemesAndProvenance(.test_bundled_theme_palettes_metrics_and_opt_in_radii/0,.test_partial_theme_override_and_bom_rejection/0,...` | Stdlib unittest suite for themes, provenance firewall, parametric pins, SVG ingest |
+| `tests/test_svg_cli_and_bom.py` `[L1-L1067]` | `TEST_SUITE` (<=200 B) | `08d249aa:2f2f5a` | `classes=TestClampedCornerFilletsAndSvgEmit(.test_fmt_num_edge_cases/0,.test_default_hose_flex_rectilinear_no_fillets/0,.test_opt_in_corner_radius_dynamic_cla...` | Stdlib unittest suite for opt-in clamped fillets, mirror isolation, SHA-256 cache, sync-svg, BOM, and 0/1/2 CLI exits |

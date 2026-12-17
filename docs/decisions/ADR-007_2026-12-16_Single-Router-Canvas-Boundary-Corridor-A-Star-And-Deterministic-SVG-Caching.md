@@ -1,6 +1,6 @@
 # ADR-007: Single-Router Canvas Boundary, Corridor-First Manhattan A*, Deterministic SVG Hashing, and Bundled Agent Skill Contract
 
-* **Status:** Proposed
+* **Status:** Implemented
 * **Date:** 2026-12-16
 * **Author:** Elijah N. Dean, BSME (`endean-eng` / Dean Innovative Design LLC)
 * **Target Specification:** `schemgrid` Declarative Technical Schematic Compiler (`v0.1.0` Performance, Determinism & Agent Ergonomics)

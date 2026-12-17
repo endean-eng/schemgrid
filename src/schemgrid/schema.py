@@ -979,15 +979,10 @@ def dumps_canonical_spec(spec: dict[str, Any]) -> str:
     return ("\n".join(lines) + "\n").replace("\r\n", "\n")
 
 
-def save_spec_atomic(path: Path | str, spec: dict[str, Any]) -> None:
-    """Atomically write a canonical UTF-8 No-BOM schematic spec to disk.
-
-    Why not Path.write_text(): text mode emits CRLF on Windows by default,
-    violating the LF-normalized canonical JSON contract; binary wb + fsync +
-    os.replace guarantees atomic LF persistence.
-    """
+def write_text_atomic(path: Path | str, content: str) -> None:
+    """Atomically write LF-normalized UTF-8 No-BOM text using binary temp file + fsync."""
     target = Path(path)
-    payload = dumps_canonical_spec(spec).encode("utf-8")
+    payload = content.replace("\r\n", "\n").encode("utf-8")
     tmp_name: str | None = None
     try:
         target.parent.mkdir(parents=True, exist_ok=True)
@@ -1015,3 +1010,13 @@ def save_spec_atomic(path: Path | str, spec: dict[str, Any]) -> None:
             code="IO_ERROR",
             exit_code=2,
         ) from exc
+
+
+def save_spec_atomic(path: Path | str, spec: dict[str, Any]) -> None:
+    """Atomically write a canonical UTF-8 No-BOM schematic spec to disk.
+
+    Why not Path.write_text(): text mode emits CRLF on Windows by default,
+    violating the LF-normalized canonical JSON contract; binary wb + fsync +
+    os.replace guarantees atomic LF persistence.
+    """
+    write_text_atomic(path, dumps_canonical_spec(spec))
