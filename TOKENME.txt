@@ -1,5 +1,5 @@
-# TOKENME_VERSION: 2.3
-# STATE_ROOT: 0d664df3
+# TOKENME_VERSION: 2.4
+# STATE_ROOT: d03938fc
 # ADR_COUNT: 8
 
 # === [PURPOSE] ===
@@ -8,7 +8,7 @@ BOUNDARY: Package root (pyproject.toml, schemgrid.py, LICENSE, NOTICE), ADRs (AD
 RUNTIME: Python >= 3.11 (Standard Library Only) [#sig:1a11d8]
 
 # === [TOPOLOGY] ===
-# [SIG_DRIFT: Structural signature shifted (7cff4c -> e8261e). Verify edge accuracy, then run `--ack` or delete [#sig:old] to re-lock.]
+# [SIG_DRIFT: Structural signature shifted (7cff4c -> fd5f59). Verify edge accuracy, then run `--ack` or delete [#sig:old] to re-lock.]
 # [SIG_DRIFT: Structural signature shifted (55fdad -> 8933cb). Verify edge accuracy, then run `--ack` or delete [#sig:old] to re-lock.]
 # [SIG_DRIFT: Structural signature shifted (1d656f -> efd307). Verify edge accuracy, then run `--ack` or delete [#sig:old] to re-lock.]
 # [SIG_DRIFT: Structural signature shifted (d78e76 -> 20335c). Verify edge accuracy, then run `--ack` or delete [#sig:old] to re-lock.]
@@ -37,20 +37,19 @@ tests/test_svg_cli_and_bom.py::* -> src/schemgrid/cli.py::main : Stdlib unittest
 # === [SHARDS] ===
 | Scope | Shard Mount Path | Trigger Reason | Files | Est. Tokens | Child `STATE_ROOT` |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| `src/` | `./src/TOKENME.src.txt` | `SYMBOL_COUNT(219)` | 24 | ~3334t | `f7b00943` |
-| `tests/` | `./tests/TOKENME.tests.txt` | `SYMBOL_COUNT(93)` | 5 | ~982t | `4de4d199` |
+| `src/` | `./src/TOKENME.src.txt` | `SYMBOL_COUNT(219)` | 24 | ~3334t | `09e2ffbf` |
+| `tests/` | `./tests/TOKENME.tests.txt` | `SYMBOL_COUNT(93)` | 5 | ~982t | `2e4f477f` |
 
 # === [ADRS] ===
-| Record ID | Date | Status & Supersession | Leaf Hash | Decision Artifact (`[RecordID]_[ISODate]_[TitleSlug].md`) |
-| :--- | :--- | :--- | :--- | :--- |
-| `ADR-001` | 2026-12-16 | Implemented | `e92f1a` | `docs/decisions/ADR-001_2026-12-16_Zero-Dependency-Stdlib-Schematic-Compiler-And-Dual-Surface-Canvas.md` `[L1-L121]` |
-| `ADR-002` | 2026-12-16 | Implemented | `52a1da` | `docs/decisions/ADR-002_2026-12-16_Canonical-JSON-Schema-Zone-Relative-Coordinates-And-Live-Reflow.md` `[L1-L67]` |
-| `ADR-003` | 2026-12-16 | Implemented | `11942d` | `docs/decisions/ADR-003_2026-12-16_Non-Scaling-Stencils-Portal-Checkpoints-And-Steiner-Manhattan-Routing.md` `[L1-L68]` |
-| `ADR-004` | 2026-12-16 | Implemented | `96cd05` | `docs/decisions/ADR-004_2026-12-16_Schemgrid-Dual-CLI-Packaging-Subcommand-Surface-And-Color-Modes.md` `[L1-L134]` |
-| `ADR-005` | 2026-12-16 | Implemented | `a078fe` | `docs/decisions/ADR-005_2026-12-16_Multi-Domain-Scope-Parametric-Stencils-And-Apache-Output-Exception.md` `[L1-L70]` |
-| `ADR-006` | 2026-12-16 | Implemented | `501812` | `docs/decisions/ADR-006_2026-12-16_Virtual-Rail-Flags-Subassembly-Templates-Title-Blocks-And-BOM-Export.md` `[L1-L65]` |
-| `ADR-007` | 2026-12-16 | Implemented | `b07596` | `docs/decisions/ADR-007_2026-12-16_Single-Router-Canvas-Boundary-Corridor-A-Star-And-Deterministic-SVG-Caching.md` `[L1-L117]` |
-| `ADR-008` | 2026-12-17 | Implemented | `cafd9c` | `docs/decisions/ADR-008_2026-12-17_Private-SVG-Stencils-Monochrome-Assembly-Silhouettes-And-Thread-Mating.md` `[L1-L136]` |
+# path | hash_8hex | status | lineage | touchpoints
+docs/decisions/ADR-001_2026-12-16_Zero-Dependency-Stdlib-Schematic-Compiler-And-Dual-Surface-Canvas.md | 4c29f3f4 | Implemented | - | src/schem/, tools/grid-editor.html, --check, --json, --sync-svg, --theme, --stencil-dir
+docs/decisions/ADR-002_2026-12-16_Canonical-JSON-Schema-Zone-Relative-Coordinates-And-Live-Reflow.md | 4345ffe0 | Implemented | Ext:001 | src/schem/schema.py, src/schem/layout.py, zones, arrange, dock, pinned, --bake, --ascii
+docs/decisions/ADR-003_2026-12-16_Non-Scaling-Stencils-Portal-Checkpoints-And-Steiner-Manhattan-Routing.md | 9e9f0743 | Implemented | Ext:001,002 | src/schem/stencils.py, src/schem/router.py, stencils/, scale, via, waypoints, nets
+docs/decisions/ADR-004_2026-12-16_Schemgrid-Dual-CLI-Packaging-Subcommand-Surface-And-Color-Modes.md | 75d2c111 | Implemented | Ext:001,002 | pyproject.toml, schemgrid.py, src/schemgrid/__main__.py, src/schemgrid/cli.py, compile, check, catalog, --color-mode
+docs/decisions/ADR-005_2026-12-16_Multi-Domain-Scope-Parametric-Stencils-And-Apache-Output-Exception.md | 5e09cdf2 | Implemented | Ext:001,003 | LICENSE, NOTICE, stencils/, src/schemgrid/parametric.py, pins, electrical, plumbing, hydraulics
+docs/decisions/ADR-006_2026-12-16_Virtual-Rail-Flags-Subassembly-Templates-Title-Blocks-And-BOM-Export.md | b2b4eacf | Implemented | Ext:002,003,004 | src/schemgrid/expand.py, src/schemgrid/bom.py, templates, title_block, rail_flags, bom
+docs/decisions/ADR-007_2026-12-16_Single-Router-Canvas-Boundary-Corridor-A-Star-And-Deterministic-SVG-Caching.md | 87a10f6e | Implemented | Ext:001,003,004 | tools/grid-editor.html, src/schemgrid/cache.py, src/schemgrid/router.py, agents/SKILL.md, schemgrid-spec-sha256
+docs/decisions/ADR-008_2026-12-17_Private-SVG-Stencils-Monochrome-Assembly-Silhouettes-And-Thread-Mating.md | ef4aa8b1 | Implemented | Ext:002,003,005,006 | src/schemgrid/svg_ingest.py, stencil_dirs, THREAD_GAP, MATING_MISMATCH, symbol_legend, label_angle, corner_radius_px
 
 # === [FILES] ===
 | Path & Span | Archetype & Budget | Hash (`content:struct`) | Deterministic AST / Structural Signature | Declarative Role & Invariants |
@@ -59,9 +58,10 @@ tests/test_svg_cli_and_bom.py::* -> src/schemgrid/cli.py::main : Stdlib unittest
 | `AGENTS.md` `[L1-L12]` | `GOVERNANCE` (<=78 B) | `c92601f1:63c4c3` | `secs=AGENTS.md — Agentic Governan, Epistemic State & Declarativ, Architectural & Continuity I` | TOKENME v2.2 epistemic routing, triage, and sig-drift governance rules |
 | `LICENSE` `[L1-L209]` | `GOVERNANCE` (<=152 B) | `d7c33433:573180` | `license=[Apache License]` | Apache-2.0 license with Generated Diagram Output Clarification appendix |
 | `NOTICE` `[L1-L34]` | `GOVERNANCE` (<=78 B) | `cd61f09e:46d5b3` | `license=[schemgrid]` | Copyright notice, output clarification, and upstream stencil attributions |
-| `README.md` `[L1-L224]` | `SPEC_DOC` (<=165 B) | `78f397cf:2ebd1f` | `secs=schemgrid, Compiler Architecture & Dual, Core Design Invariants, Repository Structure, Quickstart & Verification...` | [SIG_DRIFT: e6b71d->2ebd1f] Human architecture, Mermaid dual-surface topology, 5-subcommand CLI, private SVG guide, ADR-001..008 |
+| `README.md` `[L1-L306]` | `SPEC_DOC` (<=179 B) | `5e577623:efe31c` | `secs=schemgrid, Why schemgrid Exists: The Mi, Two First-Class Diagram Mode, Multi-Domain Logic Schematic, Monochrome Physical Shop Ass...` | [SIG_DRIFT: e6b71d->efe31c] Human architecture, Mermaid dual-surface topology, 5-subcommand CLI, private SVG guide, ADR-001..008 |
 | `agents/SKILL.md` `[L1-L47]` | `SPEC_DOC` (<=88 B) | `09d7ada8:834304` | `secs=schemgrid Operational Skill, 1. Closed-Loop CLI Workflow, 2. Zones, Relational Layout , 3. Orientation, Thread Matin, 4. Opt-In Hose Fillets, Priv` | Portable <=120-line agent CLI workflow, THREAD_GAP, mating, and custom SVG skill |
 | `docs/assets/flame_cult_2sec_plumbing.svg` `[OPAQUE_L3]` | `OPAQUE_ASSET` (<=88 B) | `2f11e9a5:0bf0ee` | `VECTOR_SVG (vector) ; meta=1/2" ; 1/2" Cross ; LP Supply ; 1/2" Wye Strainer` | [BOOTSTRAP_REQUIRED] |
+| `docs/assets/relay_can_box.svg` `[OPAQUE_L3]` | `OPAQUE_ASSET` (<=88 B) | `04dee9ca:710ebb` | `VECTOR_SVG (vector) ; meta=Relay &amp; Power Enclosure ; Field CAN &amp; Load Harness ; 12V BAT ; F1 15A ATO-15A` | [BOOTSTRAP_REQUIRED] |
 | `examples/flame_cult_2sec_plumbing.schematic.json` `[L1-L107]` | `DATA_SCHEMA` (<=123 B) | `3015c336:903105` | `json_keys=[schema_version, title, symbol_legend, title_block, zones, components...]` | [SIG_DRIFT: 6bae47->903105] Monochrome 2-section LP flame cultivator plumbing sheet with THREAD_GAP stacks, -35 labels, and fillets |
 | `examples/hydraulic_circuit.schematic.json` `[L1-L46]` | `DATA_SCHEMA` (<=70 B) | `62bc27ca:e72304` | `json_keys=[schema_version, title, symbol_legend, title_block, zones, components...]` | ISO 1219 pump, relief, 4/3 spool valve, and cylinder reference |
 | `examples/relay_can_box.schematic.json` `[L1-L51]` | `DATA_SCHEMA` (<=70 B) | `bd1b9222:9241e6` | `json_keys=[schema_version, title, title_block, zones, components, nets]` | 12V relay, Deutsch DT06-6S, bulkhead grommet, and J1939 CAN box |
