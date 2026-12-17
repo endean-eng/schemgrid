@@ -1,0 +1,119 @@
+# schemgrid
+
+Zero-dependency Python 3.11+ declarative technical schematic compiler, Steiner Manhattan router, spatial collision and thread-mating linter, and dual-mode (`print` / `dark`) vector SVG + BOM generator.
+
+`schemgrid` compiles canonical UTF-8 `.schematic.json` specifications into publication-grade schematics and monochrome physical shop-assembly sheets across electrical (IEC 60617), plumbing/LP gas (ISO 10628), fluid-power hydraulics (ISO 1219-1), and SAE J1939 / ISOBUS control harnesses using the Python standard library exclusively (`dependencies = []`).
+
+---
+
+## Compiler Architecture & Pipeline Topology
+
+```mermaid
+%%{init: {
+  'theme': 'base',
+  'flowchart': {
+    'wrappingWidth': 380,
+    'nodeSpacing': 35,
+    'rankSpacing': 50,
+    'curve': 'basis'
+  },
+  'themeVariables': {
+    'background': '#0F172A',
+    'primaryColor': '#1E293B',
+    'primaryTextColor': '#F8FAFC',
+    'primaryBorderColor': '#38BDF8',
+    'lineColor': '#38BDF8',
+    'secondaryColor': '#0F172A',
+    'tertiaryColor': '#1E293B',
+    'edgeLabelBackground': '#0F172A',
+    'clusterBkg': '#0F172A',
+    'clusterBorder': '#38BDF8',
+    'titleColor': '#F8FAFC'
+  }
+}}%%
+flowchart TD
+    classDef primary fill:#1E293B,stroke:#38BDF8,stroke-width:2px,color:#F8FAFC;
+    classDef decision fill:#1E293B,stroke:#F59E0B,stroke-width:2px,color:#F8FAFC;
+    classDef reject fill:#1E293B,stroke:#EF4444,stroke-width:2px,color:#F8FAFC;
+    classDef store fill:#0F172A,stroke:#38BDF8,stroke-width:2px,color:#F8FAFC;
+
+    SpecIn[(".schematic.json Spec + Bundled / Private Stencils")]:::store
+    Schema["1. Schema & Sub-Grid Quantizer (schema.py)"]:::primary
+    Expand["2. Namespace-Isolated Template Expander (expand.py)"]:::primary
+    Layout["3. Two-Stage DAG Layout & THREAD_GAP Chainer (layout.py)"]:::primary
+    Route["4. Single-Canvas Steiner Manhattan A* Router (router.py)"]:::primary
+    LintGate{"5. Spatial, Occlusion & Port-Mating Gate (linter.py)"}:::decision
+    DiagOut(["Exit 1 (Lint Diagnostic) or Exit 2 (Schema / IO Fault)"]):::reject
+    Artifacts[("Exit 0: Vector .svg + Optional --bake JSON + BOM Schedules")]:::store
+
+    SpecIn --> Schema --> Expand --> Layout --> Route --> LintGate
+    LintGate -- "Clean" --> Artifacts
+    LintGate -- "Violation" --> DiagOut
+
+    SpecIn ~~~ Schema ~~~ Expand ~~~ Layout ~~~ Route ~~~ LintGate ~~~ Artifacts
+```
+
+---
+
+## Core Design Invariants
+
+* **Zero Runtime Dependencies (`Python >= 3.11`):** Runs strictly on Python standard-library modules (`json`, `argparse`, `dataclasses`, `heapq`, `math`, `pathlib`, `tempfile`, `xml.etree.ElementTree`, `importlib.resources`).
+* **Sparse Zone-Relative Coordinate Truth:** Each coarse grid cell (`CELL_PX = 40`) subdivides into `SUBGRID_DIV = 4` integer routing sub-tracks (`TRACK_PX = 10`, `0.25`-cell increments). Component global coordinates satisfy $\mathbf{P}_{\mathrm{global}}(c) = \mathbf{O}_{\mathrm{zone}}(z) + \mathbf{P}_{\mathrm{local}}(c)$.
+* **Retained Live-Reflow Directives & Manual Pinning:** Relational placement directives (`templates`, `arrange` `vstack`/`hstack`/`grid_flow` with optional `connect_style: "THREAD_GAP" | "THREAD_JOINT"`, `place`, and cross-zone `dock` with `align_x`/`align_y` trunk collinearity) persist alongside `--bake` coordinates while respecting `"pinned": true` locks and `"note"` annotations.
+* **Compact Deterministic JSON Pretty-Printing:** `dumps_canonical_spec` emits `\n`-normalized UTF-8 (No-BOM) JSON with one compact horizontal line per component, `arrange` directive, `overrides` record, and net entry for minimal `git diff` churn.
+* **Air-Gapped Private Stencils:** External `.svg` and `.json` symbols placed in gitignored `private-stencils/` or `--stencil-dir` paths load locally without modifying bundled open-source stencil assets.
+
+---
+
+## Repository Structure
+
+```text
+schemgrid/
+├── pyproject.toml                  # Zero-dependency PEP 621 package & CLI script entry
+├── LICENSE                         # Apache-2.0 + Generated Diagram Output Clarification
+├── NOTICE                          # Attribution & output exception summary
+├── docs/
+│   └── decisions/                  # Architecture Decision Records (ADR-001 .. ADR-008)
+├── src/
+│   └── schemgrid/
+│       ├── __init__.py             # Package version (__version__ = "0.1.0")
+│       ├── errors.py               # Structured Diagnostic records & SchemgridError
+│       ├── schema.py               # .schematic.json validation, quantization & atomic I/O
+│       ├── expand.py               # Pre-layout sub-assembly template expansion
+│       └── layout.py               # Two-stage DAG layout, THREAD_GAP chaining & ASCII maps
+└── tests/
+    └── test_schema_and_layout.py   # Stdlib unittest verification suite
+```
+
+---
+
+## Quickstart & Verification
+
+### Prerequisites
+* Python `>= 3.11` (standard library only; no third-party runtime packages).
+
+### Installation & Local Execution
+
+```bash
+# Editable development install (or pipx install . / uv tool install .)
+python -m pip install -e .
+
+# Run the standard-library test suite without external test runners
+python -m unittest discover -s tests -v
+```
+
+### Target CLI Surface (`v0.1.0`)
+
+| Subcommand | Purpose | Exit Codes |
+| :--- | :--- | :--- |
+| `schemgrid compile <spec.json>` | Resolve layout, route orthogonal nets, lint, emit `.svg`, and optionally `--bake` coordinates | `0` clean, `1` lint, `2` schema/IO |
+| `schemgrid check <spec.json>` | Run layout, routing, collision, and mating gates with `--json` remedies and `--ascii` zone maps | `0` clean, `1` lint, `2` schema/IO |
+| `schemgrid catalog` | List bundled/custom stencil IDs, parametric options, valid port names, and line styles | `0` clean, `2` IO |
+| `schemgrid sync-svg <svg> <spec.json>` | Snap nudged `<g id="comp:*">` transforms back to `.schematic.json` with `"pinned": true` | `0` clean, `1` lint, `2` schema/IO |
+| `schemgrid bom <spec.json>` | Export deterministic Markdown, CSV, or JSON component callout and hose/wire run schedules | `0` clean, `2` schema/IO |
+
+---
+
+## License & Generated Diagram Output Exception
+
+`schemgrid` is distributed under the **Apache License, Version 2.0** (`LICENSE` and `NOTICE`), augmented by the **Generated Diagram Output Clarification** (`ADR-005`): standalone `.svg` diagram files produced by running `schemgrid` on a user's `.schematic.json` specification—including bundled stencil vector paths and CSS styling stamped into those `.svg` outputs—do not by themselves constitute derivative works of the `schemgrid` compiler requiring Apache-2.0 `NOTICE` or license-text reproduction in downstream technical manuals, PDFs, websites, or commercial hardware documentation.

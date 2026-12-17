@@ -1,0 +1,49 @@
+# TOKENME_VERSION: 2.2
+# STATE_ROOT: 1e4ace03
+# ADR_COUNT: 8
+
+# === [PURPOSE] ===
+SYSTEM: schemgrid declarative technical schematic compiler, Manhattan router, and SVG linter.
+BOUNDARY: Package root (pyproject.toml, LICENSE, NOTICE), ADRs (ADR-001..ADR-008), src/schemgrid/ schema/expand/layout, and tests/.
+RUNTIME: Python >= 3.11 (Standard Library Only) [#sig:4e7310]
+
+# === [TOPOLOGY] ===
+# [STALE_EDGE: Anchor 'src/schemgrid/__init__.py::__version__' missing from workspace AST/structure. Update or remove edge.]
+pyproject.toml::project -> src/schemgrid/__init__.py::__version__ : PEP 621 zero-dependency package root and CLI entry
+AGENTS.md::* -> .gitignore::* : Epistemic governance and repo ignore exclusions [#sig:7feea5]
+.gitignore::* -> .git::gitdir : Local ignore rules scoped to worktree gitdir [#sig:6520db]
+README.md::* -> AGENTS.md::* : Human architecture overview and dual-track governance entrypoint [#sig:f3ae0b]
+src/schemgrid/schema.py::save_spec_atomic -> src/schemgrid/errors.py::SchemgridError : Atomic UTF-8 No-BOM I/O and validation diagnostics [#sig:fe62dd]
+src/schemgrid/expand.py::expand_templates -> src/schemgrid/errors.py::Diagnostic : Pre-layout template expansion and export alias errors [#sig:1f7959]
+src/schemgrid/layout.py::resolve_layout -> src/schemgrid/expand.py::expand_templates : Lazy template expansion before two-stage DAG layout [#sig:8c4181]
+src/schemgrid/layout.py::resolve_layout -> src/schemgrid/schema.py::snap_coord : Sub-grid 0.25-cell coordinate quantization [#sig:8af1c9]
+tests/test_schema_and_layout.py::* -> src/schemgrid/layout.py::resolve_layout : Stdlib unittest verification of schema, expand, and layout [#sig:ca66e3]
+
+# === [ADRS] ===
+| Record ID | Date | Status & Supersession | Leaf Hash | Decision Artifact (`[RecordID]_[ISODate]_[TitleSlug].md`) |
+| :--- | :--- | :--- | :--- | :--- |
+| `ADR-001` | 2026-12-16 | Proposed | `3d3935` | `docs/decisions/ADR-001_2026-12-16_Zero-Dependency-Stdlib-Schematic-Compiler-And-Dual-Surface-Canvas.md` `[L1-L119]` |
+| `ADR-002` | 2026-12-16 | Implemented | `52a1da` | `docs/decisions/ADR-002_2026-12-16_Canonical-JSON-Schema-Zone-Relative-Coordinates-And-Live-Reflow.md` `[L1-L67]` |
+| `ADR-003` | 2026-12-16 | Proposed | `b378fa` | `docs/decisions/ADR-003_2026-12-16_Non-Scaling-Stencils-Portal-Checkpoints-And-Steiner-Manhattan-Routing.md` `[L1-L68]` |
+| `ADR-004` | 2026-12-16 | Proposed | `d948ee` | `docs/decisions/ADR-004_2026-12-16_Schemgrid-Dual-CLI-Packaging-Subcommand-Surface-And-Color-Modes.md` `[L1-L134]` |
+| `ADR-005` | 2026-12-16 | Proposed | `134fff` | `docs/decisions/ADR-005_2026-12-16_Multi-Domain-Scope-Parametric-Stencils-And-Apache-Output-Exception.md` `[L1-L70]` |
+| `ADR-006` | 2026-12-16 | Proposed | `2380bd` | `docs/decisions/ADR-006_2026-12-16_Virtual-Rail-Flags-Subassembly-Templates-Title-Blocks-And-BOM-Export.md` `[L1-L65]` |
+| `ADR-007` | 2026-12-16 | Proposed | `b6db5e` | `docs/decisions/ADR-007_2026-12-16_Single-Router-Canvas-Boundary-Corridor-A-Star-And-Deterministic-SVG-Caching.md` `[L1-L117]` |
+| `ADR-008` | 2026-12-17 | Proposed | `3f9f1f` | `docs/decisions/ADR-008_2026-12-17_Private-SVG-Stencils-Monochrome-Assembly-Silhouettes-And-Thread-Mating.md` `[L1-L135]` |
+
+# === [FILES] ===
+| Path & Span | Archetype & Budget | Hash (`content:struct`) | Deterministic AST / Structural Signature | Declarative Role & Invariants |
+| :--- | :--- | :--- | :--- | :--- |
+| `.git` `[L1-L1]` | `DOMAIN_CODE` (<=88 B) | `1aa67a90:1aa67a` | `keys=[gitdir]` | Git worktree pointer linking checkout to main repo gitdir |
+| `.gitignore` `[L1-L8]` | `GOVERNANCE` (<=78 B) | `134a5b4f:134a5b` | `ignore_rules=8` | Excludes .agents/, Python caches, build/dist, venv, and private-stencils/ |
+| `AGENTS.md` `[L1-L8]` | `GOVERNANCE` (<=78 B) | `3be030c6:fe92ec` | `secs=AGENTS.md — Agentic Governan, Epistemic State & Declarativ` | TOKENME v2.2 epistemic routing, triage, and sig-drift governance rules |
+| `LICENSE` `[L1-L209]` | `GOVERNANCE` (<=152 B) | `d7c33433:573180` | `license=[Apache License]` | Apache-2.0 license with Generated Diagram Output Clarification appendix |
+| `NOTICE` `[L1-L34]` | `GOVERNANCE` (<=78 B) | `cd61f09e:46d5b3` | `license=[schemgrid]` | Copyright notice, output clarification, and upstream stencil attributions |
+| `README.md` `[L1-L119]` | `SPEC_DOC` (<=123 B) | `c9bb85ef:d8fb59` | `secs=schemgrid, Compiler Architecture & Pipe, Core Design Invariants, Repository Structure, Quickstart & Verification...` | Human architecture, pipeline Mermaid topology, CLI surface, and setup |
+| `pyproject.toml` `[L1-L24]` | `BUILD_CONFIG` (<=53 B) | `3379e0e7:7599d0` | `keys=[build-system, project, tool.setuptools]` | Zero-dep PEP 621 setuptools config; schemgrid CLI entry; stdlib only |
+| `src/schemgrid/__init__.py` `[L1-L4]` | `BARREL_INIT` (<=43 B) | `dbec6e78:eaefe1` | `module_script (no top-level class/def)` | Package root exporting __version__ = 0.1.0 |
+| `src/schemgrid/errors.py` `[L1-L51]` | `DOMAIN_CODE` (<=88 B) | `e2cd2718:cc05f7` | `classes=Diagnostic(.to_dict/0), SchemgridError(.__init__/4)` | Structured Diagnostic dataclass (exit 1) and SchemgridError (exit 2) |
+| `src/schemgrid/expand.py` `[L1-L272]` | `DOMAIN_CODE` (<=210 B) | `0894d4a8:ab4fcc` | `defs=expand_templates/1:100-272` | Pre-layout template expander with param substitution, overrides, exports |
+| `src/schemgrid/layout.py` `[L1-L904]` | `DOMAIN_CODE` (<=313 B) | `663d2fd9:176071` | `classes=ResolvedZone(.global_bounds/0), ResolvedLayout:49-59 ; defs=resolve_layout/3:226-753, apply_baked_coords/2:756-781, render_cropped_ascii/1:838-904` | 2-stage DAG layout, THREAD_GAP chaining, 524288.0 buckets, clean --bake |
+| `src/schemgrid/schema.py` `[L1-L1017]` | `DATA_SCHEMA` (<=274 B) | `db690687:20473a` | `defs=coord_to_subgrid/1:180-188, snap_coord/1:191-197, load_spec/1:200-229, validate_spec/1:496-813, dumps_canonical_spec/1:933-979, save_spec_atomic/2:982-1017` | Schema validator, 0.25 sub-grid snap (excl bool), LF wb+fsync atomic save |
+| `tests/test_schema_and_layout.py` `[L1-L664]` | `TEST_SUITE` (<=179 B) | `269c680a:dd07c1` | `classes=TestSchemaAndQuantization(.test_package_constants_and_quantization/0,.test_diagnostic_and_error_contract/0,.test_schema_validation_b...` | Stdlib unittest suite for schema, templates, docking, THREAD_GAP, ASCII |

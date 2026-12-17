@@ -1,6 +1,6 @@
 # ADR-002: Canonical JSON Schema, Sparse Zone-Relative Coordinates, and Retained Relational Layout Directives
 
-* **Status:** Proposed
+* **Status:** Implemented
 * **Date:** 2026-12-16
 * **Author:** Elijah N. Dean, BSME (`endean-eng` / Dean Innovative Design LLC)
 * **Target Specification:** Declarative Technical Schematic Compiler (`v0.1.0` Schema & Layout Engine)

@@ -1,0 +1,34 @@
+schemgrid
+Copyright 2026 Elijah N. Dean (Dean Innovative Design LLC)
+
+This product is licensed under the Apache License, Version 2.0.
+You may obtain a copy of the License in the LICENSE file distributed with
+this repository or at http://www.apache.org/licenses/LICENSE-2.0.
+
+=========================================================================
+GENERATED DIAGRAM OUTPUT CLARIFICATION (SUMMARY)
+=========================================================================
+
+Standalone .svg diagram files produced by running schemgrid on a user's
+.schematic.json specification--including standard bundled stencil vector
+paths and CSS styling stamped into those .svg outputs--do not by
+themselves constitute derivative works of schemgrid requiring Apache-2.0
+NOTICE or license-text reproduction in downstream technical manuals,
+PDFs, websites, or commercial hardware documentation. See the full
+clarification appendix in LICENSE.
+
+=========================================================================
+UPSTREAM PERMISSIVE STENCIL PROVENANCE
+=========================================================================
+
+1. diagrams.net / jgraph Stencil Geometry
+   Portions of bundled multi-domain symbol and stencil geometry may be
+   derived from or adapted from diagrams.net (jgraph / drawio) stencil
+   libraries, licensed under the Apache License, Version 2.0.
+   Copyright (c) JGraph Ltd.
+
+2. schemdraw Symbol Geometry
+   Portions of bundled electrical schematic symbol geometry may be
+   derived from or adapted from schemdraw symbol definitions, licensed
+   under the MIT License.
+   Copyright (c) Collin J. Delker and schemdraw contributors.
