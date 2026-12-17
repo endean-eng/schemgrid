@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import contextlib
 import csv
 import io
 import json
@@ -973,14 +974,21 @@ class TestSubprocessCliEntryAndExitCodes(unittest.TestCase):
                 self.assertEqual(p_sync.returncode, 0, p_sync.stderr)
 
     def test_exit_codes_0_1_2(self) -> None:
+        def _run_main(argv: list[str]) -> tuple[int, str, str]:
+            out_buf = io.StringIO()
+            err_buf = io.StringIO()
+            with contextlib.redirect_stdout(out_buf), contextlib.redirect_stderr(err_buf):
+                code = main(argv)
+            return code, out_buf.getvalue(), err_buf.getvalue()
+
         with tempfile.TemporaryDirectory() as tmp:
             tmp_dir = Path(tmp)
 
             clean_path = tmp_dir / "clean.schematic.json"
             save_spec_atomic(clean_path, _make_clean_elec_spec())
-            self.assertEqual(main(["check", str(clean_path)]), 0)
-            self.assertEqual(main(["catalog", "--stencil", "ball_valve"]), 0)
-            self.assertEqual(main(["catalog", "--styles", "--domain", "plumbing"]), 0)
+            self.assertEqual(_run_main(["check", str(clean_path)])[0], 0)
+            self.assertEqual(_run_main(["catalog", "--stencil", "ball_valve"])[0], 0)
+            self.assertEqual(_run_main(["catalog", "--styles", "--domain", "plumbing"])[0], 0)
 
             coll_spec = {
                 "schema_version": "0.1",
@@ -994,9 +1002,13 @@ class TestSubprocessCliEntryAndExitCodes(unittest.TestCase):
             coll_path = tmp_dir / "coll.schematic.json"
             coll_svg = tmp_dir / "coll.svg"
             save_spec_atomic(coll_path, coll_spec)
-            self.assertEqual(main(["compile", str(coll_path), "-o", str(coll_svg)]), 1)
+            code, _, err = _run_main(["compile", str(coll_path), "-o", str(coll_svg)])
+            self.assertEqual(code, 1)
+            self.assertTrue(err.strip())
             self.assertFalse(coll_svg.exists())
-            self.assertEqual(main(["check", str(coll_path)]), 1)
+            code, _, err = _run_main(["check", str(coll_path)])
+            self.assertEqual(code, 1)
+            self.assertTrue(err.strip())
 
             mate_spec = {
                 "schema_version": "0.1",
@@ -1021,19 +1033,27 @@ class TestSubprocessCliEntryAndExitCodes(unittest.TestCase):
             }
             mate_path = tmp_dir / "mate.schematic.json"
             save_spec_atomic(mate_path, mate_spec)
-            self.assertEqual(main(["check", str(mate_path)]), 1)
+            code, _, err = _run_main(["check", str(mate_path)])
+            self.assertEqual(code, 1)
+            self.assertTrue(err.strip())
 
             bad_json = tmp_dir / "bad.schematic.json"
             bad_json.write_text("{not-json", encoding="utf-8")
-            self.assertEqual(main(["check", str(bad_json)]), 2)
+            code, _, err = _run_main(["check", str(bad_json)])
+            self.assertEqual(code, 2)
+            self.assertTrue(err.strip())
 
             bom_json = tmp_dir / "bom.schematic.json"
             bom_json.write_bytes(b"\xef\xbb\xbf{}")
-            self.assertEqual(main(["check", str(bom_json)]), 2)
+            code, _, err = _run_main(["check", str(bom_json)])
+            self.assertEqual(code, 2)
+            self.assertTrue(err.strip())
 
             invalid_schema = tmp_dir / "invalid_schema.schematic.json"
             invalid_schema.write_text(json.dumps({"unknown_root_key": 123}), encoding="utf-8")
-            self.assertEqual(main(["check", str(invalid_schema)]), 2)
+            code, _, err = _run_main(["check", str(invalid_schema)])
+            self.assertEqual(code, 2)
+            self.assertTrue(err.strip())
 
             p_err_json = subprocess.run(
                 [sys.executable, str(_REPO_ROOT / "schemgrid.py"), "check", str(invalid_schema), "--json"],
@@ -1057,12 +1077,17 @@ class TestSubprocessCliEntryAndExitCodes(unittest.TestCase):
                     "nets": [],
                 },
             )
-            self.assertEqual(main(["check", str(unknown_st)]), 2)
-            self.assertEqual(main(["catalog", "--stencil", "does_not_exist"]), 2)
-            self.assertEqual(
-                main(["compile", str(clean_path), "--stencil-dir", str(tmp_dir / "missing_dir")]),
-                2,
+            code, _, err = _run_main(["check", str(unknown_st)])
+            self.assertEqual(code, 2)
+            self.assertTrue(err.strip())
+            code, _, err = _run_main(["catalog", "--stencil", "does_not_exist"])
+            self.assertEqual(code, 2)
+            self.assertTrue(err.strip())
+            code, _, err = _run_main(
+                ["compile", str(clean_path), "--stencil-dir", str(tmp_dir / "missing_dir")]
             )
+            self.assertEqual(code, 2)
+            self.assertTrue(err.strip())
 
     def test_root_shim_ignores_repo_root_pythonpath_shadowing(self) -> None:
         env = os.environ.copy()

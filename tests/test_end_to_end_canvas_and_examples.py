@@ -17,6 +17,8 @@ _SRC_DIR = str(_REPO_ROOT / "src")
 if _SRC_DIR not in sys.path:
     sys.path.insert(0, _SRC_DIR)
 
+from schemgrid.bom import build_bom
+from schemgrid.cache import compute_compile_digest, is_svg_cache_fresh
 from schemgrid.cli import main
 from schemgrid.expand import expand_templates
 from schemgrid.layout import resolve_layout
@@ -129,6 +131,42 @@ class TestReferenceExamplesEndToEnd(unittest.TestCase):
 
     def test_flame_cultivator_svg_features(self) -> None:
         spec_path = _REPO_ROOT / "examples" / "flame_cult_2sec_plumbing.schematic.json"
+        spec = load_spec(spec_path)
+        reg = StencilRegistry()
+        theme = load_theme()
+        expanded, _ = expand_templates(spec)
+        resolved, layout_diags = resolve_layout(
+            expanded,
+            footprint_fn=reg.make_footprint_fn(),
+            port_lookup_fn=reg.make_port_lookup_fn(expanded.get("components", {})),
+        )
+        geoms = resolve_all_geometries(resolved, reg)
+        routing, route_diags = route_schematic(expanded, resolved, geoms, theme)
+        report = place_labels_and_lint(
+            expanded,
+            resolved,
+            geoms,
+            routing,
+            theme,
+            route_diagnostics=[*layout_diags, *route_diags],
+        )
+        self.assertEqual(report.diagnostics, [])
+
+        supply_segs = [s for s in routing.nets["HOSE_SUPPLY_MAIN"].segments if not s.is_stub]
+        self.assertEqual(len(supply_segs), 1)
+        self.assertEqual(supply_segs[0].orientation, "V")
+
+        for jnet in ("HOSE_JUMPER_L", "HOSE_JUMPER_R"):
+            jsegs = [s for s in routing.nets[jnet].segments if not s.is_stub]
+            self.assertEqual(len(jsegs), 2)
+            self.assertEqual({s.orientation for s in jsegs}, {"H", "V"})
+
+        bom = build_bom(expanded, reg)
+        nip_by_size = {r.size: r.qty for r in bom.components if r.stencil_id == "hex_nipple_npt"}
+        self.assertEqual(nip_by_size, {'1/2"': 3, '3/8"': 6})
+        self.assertEqual(sum(r.qty for r in bom.components if r.stencil_id == "tee_fitting"), 3)
+        self.assertEqual(sum(r.qty for r in bom.components if r.stencil_id == "cross_fitting"), 1)
+
         with tempfile.TemporaryDirectory() as tmpdir:
             out_svg = Path(tmpdir) / "flame.svg"
             code, _, err = _run_cli(
@@ -153,6 +191,16 @@ class TestReferenceExamplesEndToEnd(unittest.TestCase):
             for expected_glyph in ("R", "S", "G", '1/2"', '3/8"'):
                 self.assertIn(expected_glyph, glyph_texts)
 
+            for hidden_cid in ("CRS_MAIN", "TEE_CTR", "NIP_SUP1"):
+                comp_grp = _find_by_id(root, f"comp:{hidden_cid}")
+                self.assertIsNotNone(comp_grp)
+                comp_label_elems = [
+                    el
+                    for el in comp_grp.iter(f"{_SVG_NS}text")
+                    if "sg-comp-label" in el.attrib.get("class", "")
+                ]
+                self.assertEqual(comp_label_elems, [])
+
             self.assertIn("rotate(-35)", svg_text)
 
             nets_group = _find_by_id(root, "layer-nets")
@@ -162,6 +210,22 @@ class TestReferenceExamplesEndToEnd(unittest.TestCase):
                 for p in nets_group.iter(f"{_SVG_NS}path")
             ]
             self.assertTrue(any(" A " in d for d in net_paths))
+
+        flame_digest = compute_compile_digest(spec, theme, "print", reg)
+        self.assertTrue(
+            is_svg_cache_fresh(
+                _REPO_ROOT / "docs" / "assets" / "flame_cult_2sec_plumbing.svg",
+                flame_digest,
+            )
+        )
+        relay_spec = load_spec(_REPO_ROOT / "examples" / "relay_can_box.schematic.json")
+        relay_digest = compute_compile_digest(relay_spec, theme, "auto", reg)
+        self.assertTrue(
+            is_svg_cache_fresh(
+                _REPO_ROOT / "docs" / "assets" / "relay_can_box.svg",
+                relay_digest,
+            )
+        )
 
     def test_relay_can_box_rectilinear_no_arcs_portal_and_parametric(self) -> None:
         spec_path = _REPO_ROOT / "examples" / "relay_can_box.schematic.json"

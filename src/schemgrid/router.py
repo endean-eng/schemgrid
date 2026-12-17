@@ -20,7 +20,8 @@ from schemgrid.stencils import (
 C_STEP: int = 10
 C_TURN: int = 25
 C_CROSS: int = 140
-C_ZONE_WALL: int = 40
+# Why not C_ZONE_WALL = 40: port-axis departure+arrival turns cost 4*25+2*10=120 on a 4-bend detour, so 2*75=150 > 120 preserves zone-wall avoidance.
+C_ZONE_WALL: int = 75
 CORRIDOR_PAD_TRACKS: int = 12
 JUNCTION_RADIUS_PX: float = 3.0
 BRIDGE_RADIUS_PX: float = 5.0
@@ -48,6 +49,20 @@ _PORT_INWARD_BIT: dict[str, int] = {
     "W": _BIT_E,
     "S": _BIT_N,
     "N": _BIT_S,
+}
+
+_PORT_OUTWARD_DIR_IDX: dict[str, int] = {
+    "N": 0,
+    "E": 1,
+    "S": 2,
+    "W": 3,
+}
+
+_PORT_ARRIVAL_DIR_IDX: dict[str, int] = {
+    "N": 2,
+    "E": 3,
+    "S": 0,
+    "W": 1,
 }
 
 
@@ -633,6 +648,9 @@ def _astar_manhattan(
     vertex_nets: dict[tuple[int, int], set[str]],
     net_mask: dict[str, dict[tuple[int, int], int]],
     wall_edge_penalty: dict[tuple[tuple[int, int], tuple[int, int]], int],
+    *,
+    start_dir_idx: int = -1,
+    target_port_entry_dirs: dict[tuple[int, int], int] | None = None,
 ) -> list[tuple[int, int]] | None:
     """Run heapq Manhattan A* on the 10 px sub-grid within bounded search limits.
 
@@ -647,13 +665,14 @@ def _astar_manhattan(
     own_masks = net_mask[nid]
     src_mask = own_masks.get(src, 0)
 
+    init_dir = start_dir_idx if start_dir_idx in (0, 1, 2, 3) else -1
     start_h = _heuristic_to_boxes(src[0], src[1], goal_boxes)
     heap: list[tuple[int, int, int, int, int, int]] = [
-        (start_h, 0, 0, src[0], src[1], -1)
+        (start_h, 0, 0, src[0], src[1], init_dir)
     ]
-    best_g: dict[tuple[int, int, int], int] = {(src[0], src[1], -1): 0}
+    best_g: dict[tuple[int, int, int], int] = {(src[0], src[1], init_dir): 0}
     parent: dict[tuple[int, int, int], tuple[int, int, int] | None] = {
-        (src[0], src[1], -1): None
+        (src[0], src[1], init_dir): None
     }
     tie = 1
 
@@ -674,7 +693,7 @@ def _astar_manhattan(
             return path
 
         p1_foreign = False
-        if prev_dir != -1:
+        if p1 != src and prev_dir != -1:
             p1_owners = vertex_nets.get(p1)
             if p1_owners:
                 for o in p1_owners:
@@ -746,7 +765,13 @@ def _astar_manhattan(
             step_wall = wall_edge_penalty.get(ekey, 0) if wall_edge_penalty else 0
 
             step_turn = C_TURN if (prev_dir != -1 and d_idx != prev_dir) else 0
-            ng = g + C_STEP + step_turn + step_cross + step_wall
+            req_entry = (
+                target_port_entry_dirs.get(p2)
+                if (is_goal and target_port_entry_dirs)
+                else None
+            )
+            step_arrival = C_TURN if (req_entry is not None and d_idx != req_entry) else 0
+            ng = g + C_STEP + step_turn + step_arrival + step_cross + step_wall
             nstate = (u2, v2, d_idx)
             if ng < best_g.get(nstate, 1_000_000_000):
                 best_g[nstate] = ng
@@ -1201,6 +1226,9 @@ def route_schematic(
         goal_set: set[tuple[int, int]],
         goal_boxes: list[tuple[int, int, int, int]],
         nid: str,
+        *,
+        start_dir_idx: int = -1,
+        target_port_entry_dirs: dict[tuple[int, int], int] | None = None,
     ) -> list[tuple[int, int]] | None:
         if src_pt in goal_set:
             return [src_pt]
@@ -1239,6 +1267,8 @@ def route_schematic(
             vertex_nets,
             net_mask,
             wall_edge_penalty,
+            start_dir_idx=start_dir_idx,
+            target_port_entry_dirs=target_port_entry_dirs,
         )
         if found is not None:
             return found
@@ -1254,6 +1284,8 @@ def route_schematic(
             vertex_nets,
             net_mask,
             wall_edge_penalty,
+            start_dir_idx=start_dir_idx,
+            target_port_entry_dirs=target_port_entry_dirs,
         )
 
     pending_routed_meta: dict[str, dict[str, Any]] = {}
@@ -1300,6 +1332,7 @@ def route_schematic(
                 continue
 
             cur_pt = group[0].port.stub_subgrid
+            cur_dir_idx = _PORT_OUTWARD_DIR_IDX.get(group[0].port.dir, -1)
             tree_verts: set[tuple[int, int]] = {cur_pt}
             tree_boxes: list[tuple[int, int, int, int]] = [
                 (cur_pt[0], cur_pt[1], cur_pt[0], cur_pt[1])
@@ -1333,6 +1366,8 @@ def route_schematic(
                     {pinfo.slot_in},
                     [(pinfo.slot_in[0], pinfo.slot_in[1], pinfo.slot_in[0], pinfo.slot_in[1])],
                     net_id,
+                    start_dir_idx=cur_dir_idx,
+                    target_port_entry_dirs=None,
                 )
                 if hop is None:
                     diagnostics.append(
@@ -1373,6 +1408,7 @@ def route_schematic(
                         (pinfo.slot_out[0], pinfo.slot_out[1], pinfo.slot_out[0], pinfo.slot_out[1])
                     )
                 cur_pt = pinfo.slot_out
+                cur_dir_idx = -1
                 branch_idx += 1
 
             for wp_pt in waypoints_sg:
@@ -1381,6 +1417,8 @@ def route_schematic(
                     {wp_pt},
                     [(wp_pt[0], wp_pt[1], wp_pt[0], wp_pt[1])],
                     net_id,
+                    start_dir_idx=cur_dir_idx,
+                    target_port_entry_dirs=None,
                 )
                 if hop is None:
                     diagnostics.append(
@@ -1395,14 +1433,22 @@ def route_schematic(
                 else:
                     _commit_hop(hop, branch_idx)
                     cur_pt = wp_pt
+                    cur_dir_idx = -1
                     branch_idx += 1
 
             p1_sg = group[1].port.stub_subgrid
+            p1_entry = (
+                {p1_sg: _PORT_ARRIVAL_DIR_IDX[group[1].port.dir]}
+                if group[1].port.dir in _PORT_ARRIVAL_DIR_IDX
+                else None
+            )
             hop_p1 = _route_two_phase(
                 cur_pt,
                 {p1_sg},
                 [(p1_sg[0], p1_sg[1], p1_sg[0], p1_sg[1])],
                 net_id,
+                start_dir_idx=cur_dir_idx,
+                target_port_entry_dirs=p1_entry,
             )
             if hop_p1 is None:
                 diagnostics.append(
@@ -1426,7 +1472,15 @@ def route_schematic(
 
             for extra_ep in group[2:]:
                 src_extra = extra_ep.port.stub_subgrid
-                hop_extra = _route_two_phase(src_extra, tree_verts, tree_boxes, net_id)
+                hop_extra = _route_two_phase(
+                    src_extra,
+                    tree_verts,
+                    tree_boxes,
+                    net_id,
+                    start_dir_idx=_PORT_OUTWARD_DIR_IDX.get(extra_ep.port.dir, -1),
+                    # Why not target_port_entry_dirs on tree_verts: interior Steiner trunk taps must remain penalty-free for perpendicular degree-3 T-junctions.
+                    target_port_entry_dirs=None,
+                )
                 if hop_extra is None:
                     diagnostics.append(
                         Diagnostic(

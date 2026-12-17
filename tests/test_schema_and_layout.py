@@ -199,6 +199,53 @@ class TestSchemaAndQuantization(unittest.TestCase):
             self.assertEqual(ctx.exception.exit_code, 2)
             self.assertEqual(ctx.exception.code, "UTF8_BOM_ERROR")
 
+    def test_hide_label_and_empty_label_validation_and_key_order(self) -> None:
+        spec = {
+            "schema_version": "0.1",
+            "title": "Hide Label Contract",
+            "components": {
+                "NIP1": {
+                    "preserve_svg_styles": False,
+                    "hide_label": True,
+                    "label_angle": -35,
+                    "stencil": "hex_nipple_npt",
+                    "pos": [0.0, 0.0],
+                    "size": '1/2"',
+                },
+                "NIP2": {
+                    "stencil": "hex_nipple_npt",
+                    "pos": [2.0, 0.0],
+                    "label": "",
+                    "hide_label": False,
+                },
+            },
+            "nets": [],
+        }
+        self.assertEqual(validate_spec(spec), [])
+
+        text = dumps_canonical_spec(spec)
+        nip1_lines = [ln for ln in text.splitlines() if '"NIP1": {' in ln]
+        self.assertEqual(len(nip1_lines), 1)
+        nip1_line = nip1_lines[0]
+        idx_angle = nip1_line.index('"label_angle": -35')
+        idx_hide = nip1_line.index('"hide_label": true')
+        idx_preserve = nip1_line.index('"preserve_svg_styles": false')
+        self.assertLess(idx_angle, idx_hide)
+        self.assertLess(idx_hide, idx_preserve)
+
+        nip2_lines = [ln for ln in text.splitlines() if '"NIP2": {' in ln]
+        self.assertEqual(len(nip2_lines), 1)
+        self.assertIn('"label": ""', nip2_lines[0])
+        self.assertIn('"hide_label": false', nip2_lines[0])
+
+        for bad_val in ("true", 1, None):
+            bad_spec = copy.deepcopy(spec)
+            bad_spec["components"]["NIP1"]["hide_label"] = bad_val
+            diags = validate_spec(bad_spec)
+            self.assertTrue(
+                any(d.code == "SCHEMA_INVALID" and "hide_label" in d.message for d in diags)
+            )
+
 
 class TestPrettyPrinterAndAtomicSave(unittest.TestCase):
     def test_single_line_records_and_atomic_roundtrip(self) -> None:

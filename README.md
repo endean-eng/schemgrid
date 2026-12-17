@@ -6,7 +6,7 @@ Declarative schematic compiler, Steiner Manhattan router, spatial and thread-mat
 
 ![12-row 2-section LP flame cultivator plumbing assembly sheet](docs/assets/flame_cult_2sec_plumbing.svg)
 
-*Monochrome `print`-mode shop assembly sheet compiled from [`examples/flame_cult_2sec_plumbing.schematic.json`](examples/flame_cult_2sec_plumbing.schematic.json): `border: "none"` zones, exploded `THREAD_GAP` fitting stacks, `hex_nipple_npt_sae45` SAE 45 flare cones, `-35` deg angled callouts, upright `R`/`S`/`G`/`1/2"`/`3/8"` glyphs, top-left `SYMBOL KEY` (`symbol_legend`), `minimal` title block, and opt-in `corner_radius: 12` filleted `HOSE_ASSY_SOLID` and double-line `HOSE_FLEX_LP` hoses.*
+*Monochrome `print`-mode shop assembly sheet compiled from [`examples/flame_cult_2sec_plumbing.schematic.json`](examples/flame_cult_2sec_plumbing.schematic.json): `border: "none"` zones, exploded `THREAD_GAP` fitting stacks, `hex_nipple_npt_sae45` SAE 45 flare cones, near-tip `-35` deg angled callouts, `hide_label` implied hex nipples, upright `R`/`S`/`G`/`1/2"`/`3/8"` glyphs, top-left `SYMBOL KEY` (`symbol_legend`), `minimal` title block, and opt-in `corner_radius: 12` filleted `HOSE_ASSY_SOLID` and double-line `HOSE_FLEX_LP` hoses.*
 
 ![12V relay, Deutsch DT06-6S, bulkhead grommet, and J1939 CAN bulkhead schematic](docs/assets/relay_can_box.svg)
 
@@ -41,7 +41,7 @@ One compiler serves both multi-domain logic schematics and monochrome physical s
 * **Exploded Thread Stacks (`THREAD_GAP` / `THREAD_JOINT`):** `vstack` and `hstack` `arrange` rules accept `"connect_style": "THREAD_GAP"` (zero-stroke exploded spacing that still enforces mating and BOM continuity) or `"THREAD_JOINT"` (`1.0 px` dashed `"2,3"` centerline ticks).
 * **Pure Silhouette Print Encoding:** `print` mode renders `#000000` ink on `#FFFFFF` paper across `16` named line styles without relying on color fills, keeping hardware manuals legible on monochrome shop printers.
 * **Two-Axis `MATING_MISMATCH` Validation:** `linter.py` checks both `mate_kind` (`NPT_M <-> NPT_F/NPT`, `SAE45_M -> SAE45_SWIVEL/HOSE_END` or `HOSE_*` nets, `ELEC_PIN <-> ELEC_PIN`, and `HYD_PORT <-> NPT_*` on fluid styles while rejecting `HYD_PORT <-> NPT_*` on direct `THREAD_GAP`) and normalized nominal `mate_size` (including stepped reducers like `"1/2\"x3/8\""` and auxiliary `"port_sizes"` overrides).
-* **Mirroring With Upright Interior Glyphs:** Components support `"rot"` in `{0, 90, 180, 270}`, `"flip_x"`, `"flip_y"` (reflection applied before clockwise rotation), and `"scale"` in `[0.40, 3.00]`. Symbol geometry renders with `vector-effect="non-scaling-stroke"`, while intrinsic glyphs (`"R"`, `"S"`, `"G"`, `"M"`), `"body_text"` (`"1/2\""`, `"3/8\""`), and angled callouts (`"label_angle"` in `[-75, 75]`) emit as upright, unscaled sibling `<text>` elements.
+* **Mirroring, Upright Interior Glyphs & Near-Tip Callouts:** Components support `"rot"` in `{0, 90, 180, 270}`, `"flip_x"`, `"flip_y"` (reflection applied before clockwise rotation), `"scale"` in `[0.40, 3.00]`, and `"hide_label": true` (suppressing exterior callouts on implied intermediate fittings while retaining `"size"` and `"part_no"` in mating lints and BOM rollups). Symbol geometry renders with `vector-effect="non-scaling-stroke"`, while intrinsic glyphs (`"R"`, `"S"`, `"G"`, `"M"`), `"body_text"` (`"1/2\""`, `"3/8\""`), and near-tip-anchored angled callouts (`"label_angle"` in `[-75, 75]`) emit as upright, unscaled sibling `<text>` elements.
 * **Flare Stub Clearance, Opt-In Hose Fillets & Cut Schedules:** `SAE45_M`, `SAE45_SWIVEL`, and `HOSE_END` ports project outward lead-out stubs (`>= 20 px` at `scale >= 1.0`) so hose paths clear flare chevrons orthogonally. All `16` bundled line styles default to `corner_radius_px = 0.0` (rectilinear orthogonal corners); flexible hoses opt into circular SVG `A` arc fillets per net (`"corner_radius": 12`) or per theme, dynamically clamped at each turn:
 
 $$r_{\mathrm{eff}} = \min(r_{\mathrm{target}},\; 0.45 \cdot L_{\mathrm{prev}},\; 0.45 \cdot L_{\mathrm{next}})$$
@@ -124,8 +124,8 @@ flowchart TD
 | `schema.py`, `expand.py` | Intake | UTF-8 No-BOM JSON validation, `0.25`-cell quantization, template expansion |
 | `stencils.py`, `parametric.py`, `svg_ingest.py` | Library | 5-tier registry, 6 parametric `1..48`-pin families, XXE-gated private `.svg` ingest |
 | `layout.py` | Layout | Two-stage DAG solver (`arrange`, `place`, `dock`, `pinned`), `THREAD_GAP`, `--ascii` maps |
-| `router.py` | Routing | Corridor-first Steiner A* (`12`-track pad, costs `10`/`25`/`140`/`40`), T-dots, jump bridges |
-| `linter.py` | Verification | Two-axis `MATING_MISMATCH`, `_SpatialHashGrid` + 2D OBB SAT occlusion, `[N]` badge fallback |
+| `router.py` | Routing | Corridor-first Steiner A* (`12`-track pad, port-axis turn costs `10`/`25`/`140`/`75`), T-dots, jump bridges |
+| `linter.py` | Verification | Two-axis `MATING_MISMATCH`, `_SpatialHashGrid` + near-tip 2D OBB SAT, `hide_label`, `[N]` badge fallback |
 | `cache.py`, `svg_emit.py`, `bom.py`, `sync_svg.py` | Output | `0.01 px` SVG, `512 B` SHA-256 cache, `print`/`dark`/`auto`, BOM, Inkscape sync |
 
 The router runs two-phase corridor-first Steiner Manhattan A* (`CORRIDOR_PAD_TRACKS = 12` sub-tracks = `3` coarse cells, with full-canvas fallback), enforces degree-3 T-junction dots (`JUNCTION_RADIUS_PX = 3.0`), prohibits 4-way shared-net crossings via staggered dual-T geometry, and draws crossing jump bridges (`BRIDGE_RADIUS_PX = 5.0`) on perpendicular distinct-net crossings.
@@ -152,18 +152,18 @@ Relational placement directives (`dock`, `arrange`, `place`) persist alongside `
     }
   },
   "components": {
-    "FILT1": {"stencil": "filter_wye", "zone": "SUPPLY_DROP", "rot": 90, "label": "1/2\" Wye Strainer", "size": "1/2\""},
-    "NIP_SUP1": {"stencil": "hex_nipple_npt", "zone": "SUPPLY_DROP", "rot": 90, "label": "1/2\" Hex Nipple", "size": "1/2\""},
+    "FILT1": {"stencil": "filter_wye", "zone": "SUPPLY_DROP", "rot": 90, "label": "Filter Wye, 1/2\"", "size": "1/2\""},
+    "NIP_SUP1": {"stencil": "hex_nipple_npt", "zone": "SUPPLY_DROP", "rot": 90, "size": "1/2\"", "hide_label": true},
     "SOL_M": {"stencil": "solenoid_assy", "zone": "SUPPLY_DROP", "rot": 90, "label": "SH4U49", "size": "1/2\""},
-    "FLR_SUP1": {"stencil": "hex_nipple_npt_sae45", "zone": "SUPPLY_DROP", "rot": 90, "label": "1/2\" Flare Nipple", "size": "1/2\""},
-    "FLR_REG_IN": {"stencil": "hex_nipple_npt_sae45", "zone": "SUPPLY_DROP", "rot": 270, "label": "1/2\" Flare Adapter", "size": "1/2\""},
+    "FLR_SUP1": {"stencil": "hex_nipple_npt_sae45", "zone": "SUPPLY_DROP", "rot": 90, "label": "1/2\"", "size": "1/2\""},
+    "FLR_REG_IN": {"stencil": "hex_nipple_npt_sae45", "zone": "SUPPLY_DROP", "rot": 270, "label": "1/2\"", "size": "1/2\""},
     "REG1": {"stencil": "regulator_assy", "zone": "SUPPLY_DROP", "rot": 90, "label": "1584VL", "size": "1/2\"", "port_sizes": {"gauge": "1/4\""}},
     "GAUGE1": {"stencil": "stemmed_gauge", "zone": "SUPPLY_DROP", "place": {"right_of": "REG1", "gap": 0.75}, "rot": 90, "label": "1/4\" x 60psi", "size": "1/4\""},
-    "NIP_REG_CRS": {"stencil": "hex_nipple_npt", "zone": "SUPPLY_DROP", "rot": 90, "label": "1/2\" Hex Nipple", "size": "1/2\""}
+    "NIP_REG_CRS": {"stencil": "hex_nipple_npt", "zone": "SUPPLY_DROP", "rot": 90, "size": "1/2\"", "hide_label": true}
   },
   "nets": [
     {"id": "HOSE_SUPPLY_MAIN", "from": "FLR_SUP1.outlet", "to": "FLR_REG_IN.outlet",
-     "style": "HOSE_ASSY_SOLID", "waypoints": [[16.5, 10.5]], "label": "1/2\"x54\"", "size": "1/2\"", "cut_length": "54\"", "corner_radius": 12},
+     "style": "HOSE_ASSY_SOLID", "label": "1/2\"x54\"", "size": "1/2\"", "cut_length": "54\"", "corner_radius": 12},
     {"id": "REG_GAUGE_JOINT", "from": "REG1.gauge", "to": "GAUGE1.stem", "style": "THREAD_GAP"}
   ]
 }
@@ -184,7 +184,7 @@ Point any coding agent at [`agents/SKILL.md`](agents/SKILL.md) (a compact `47`-l
 
 ### Offline Browser Canvas (`tools/grid-editor.html`)
 
-Open [`tools/grid-editor.html`](tools/grid-editor.html) directly over `file://` in any desktop browser with zero internet access, zero CDN scripts, and zero local server (`2,351`-line self-contained vanilla HTML/SVG/JS):
+Open [`tools/grid-editor.html`](tools/grid-editor.html) directly over `file://` in any desktop browser with zero internet access, zero CDN scripts, and zero local server (self-contained vanilla HTML/SVG/JS):
 
 * **Single-Router Boundary:** Renders translucent orthogonal midpoint guide lines (`stroke-opacity="0.55"`) during interactive drags without duplicating Steiner A* routing, keeping `src/schemgrid/router.py` as the sole authoritative router.
 * **3 Preloaded Presets & Snap Controls:** Switch instantaneously between `relay_can_box`, `hydraulic_circuit`, and `flame_cult_2sec_plumbing` (verified identical to `examples/*.schematic.json`), toggle `Print Monochrome` or `Blueprint Dark`, and drag components or zones on `0.25`, `0.5`, or `1.0` cell snap steps.

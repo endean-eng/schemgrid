@@ -9,6 +9,7 @@ _SRC_DIR = str(Path(__file__).resolve().parents[1] / "src")
 if _SRC_DIR not in sys.path:
     sys.path.insert(0, _SRC_DIR)
 
+from schemgrid.bom import build_bom
 from schemgrid.layout import resolve_layout
 from schemgrid.linter import (
     check_port_mating,
@@ -171,6 +172,76 @@ class TestSteinerJunctionsAndCrossings(unittest.TestCase):
         unit_edges = _expand_unit_edges(routing)
         for owners in unit_edges.values():
             self.assertEqual(len(set(owners)), 1)
+
+    def test_port_axis_turn_penalties_prefer_outer_l_sweep_and_preserve_t_taps(self) -> None:
+        spec_sweeps = {
+            "schema_version": "0.1",
+            "components": {
+                "FLR_L": {
+                    "stencil": "hex_nipple_npt_sae45",
+                    "pos": [4.0, 0.0],
+                    "flip_x": True,
+                    "size": '3/8"',
+                    "nc_ports": ["inlet"],
+                },
+                "JMP_L": {
+                    "stencil": "hex_nipple_npt_sae45",
+                    "pos": [0.0, 4.0],
+                    "rot": 270,
+                    "size": '3/8"',
+                    "nc_ports": ["inlet"],
+                },
+                "FLR_R": {
+                    "stencil": "hex_nipple_npt_sae45",
+                    "pos": [8.0, 0.0],
+                    "size": '3/8"',
+                    "nc_ports": ["inlet"],
+                },
+                "JMP_R": {
+                    "stencil": "hex_nipple_npt_sae45",
+                    "pos": [12.0, 4.0],
+                    "rot": 270,
+                    "size": '3/8"',
+                    "nc_ports": ["inlet"],
+                },
+            },
+            "nets": [
+                {"id": "SWEEP_L", "from": "FLR_L.outlet", "to": "JMP_L.outlet", "style": "HOSE_FLEX_LP"},
+                {"id": "SWEEP_R", "from": "FLR_R.outlet", "to": "JMP_R.outlet", "style": "HOSE_FLEX_LP"},
+            ],
+        }
+        _, _, routing_s, route_diags_s, report_s = _compile_pipeline(spec_sweeps)
+        self.assertEqual(route_diags_s, [])
+        self.assertEqual(report_s.error_count, 0)
+
+        segs_l = [s for s in routing_s.nets["SWEEP_L"].segments if not s.is_stub]
+        segs_r = [s for s in routing_s.nets["SWEEP_R"].segments if not s.is_stub]
+        self.assertEqual(len(segs_l), 2)
+        self.assertEqual(len(segs_r), 2)
+        self.assertEqual({s.orientation for s in segs_l}, {"H", "V"})
+        self.assertEqual({s.orientation for s in segs_r}, {"H", "V"})
+        self.assertEqual(segs_l[0].end_px, (0.0, 0.0))
+        self.assertEqual(segs_r[0].end_px, (480.0, 0.0))
+
+        spec_tap = {
+            "schema_version": "0.1",
+            "components": {
+                "A": {"stencil": "spst_switch", "pos": [0.0, 0.0], "nc_ports": ["in"]},
+                "B": {"stencil": "indicator_lamp", "pos": [6.0, 0.0], "nc_ports": ["out"]},
+                "C": {"stencil": "dc_source", "pos": [3.0, -3.0], "nc_ports": ["pos"]},
+            },
+            "nets": [
+                {"id": "TRUNK_T", "pins": ["A.out", "B.in", "C.neg"], "style": "WIRE_PWR"}
+            ],
+        }
+        _, _, routing_t, route_diags_t, _ = _compile_pipeline(spec_tap)
+        self.assertEqual(route_diags_t, [])
+        rnet_t = routing_t.nets["TRUNK_T"]
+        self.assertEqual(len(rnet_t.junctions), 1)
+        self.assertEqual(rnet_t.junctions[0].degree, 3)
+        tap_segs = [s for s in rnet_t.segments if not s.is_stub and s.branch_index == 1]
+        self.assertEqual(len(tap_segs), 1)
+        self.assertEqual(tap_segs[0].orientation, "V")
 
 
 class TestPortalsZonesAndVirtualRails(unittest.TestCase):
@@ -804,6 +875,181 @@ class TestRotatedLabelsBodyTextAndLinter(unittest.TestCase):
                 for d in rep_cross.diagnostics
             )
         )
+
+    def test_bidirectional_near_tip_angled_callout_anchoring_and_long_proximity(self) -> None:
+        theme = load_theme()
+        safety = float(theme.occlusion_safety_px)
+
+        for angle_deg in (-35.0, 35.0):
+            spec = {
+                "schema_version": "0.1",
+                "components": {
+                    "TOP_REF": {
+                        "stencil": "dc_source",
+                        "pos": [0.0, 0.0],
+                        "nc_ports": ["pos"],
+                        "hide_label": True,
+                    },
+                    "COMP_S": {
+                        "stencil": "dc_source",
+                        "pos": [0.0, 4.0],
+                        "nc_ports": ["neg"],
+                        "label": "S-FACE",
+                        "label_angle": angle_deg,
+                    },
+                    "COMP_N": {
+                        "stencil": "spst_switch",
+                        "pos": [8.0, 4.0],
+                        "nc_ports": ["in", "out"],
+                        "label": "N-FACE",
+                        "label_angle": angle_deg,
+                    },
+                },
+                "nets": [
+                    {"id": "FEED_S", "from": "TOP_REF.neg", "to": "COMP_S.pos", "style": "WIRE_PWR"}
+                ],
+            }
+            _, geoms, _, _, report = _compile_pipeline(spec)
+            self.assertEqual(report.error_count, 0)
+            by_target = {lbl.target_id: lbl for lbl in report.placed_labels if lbl.kind == "component"}
+
+            theta = angle_deg * math.pi / 180.0
+            cos_t = math.cos(theta)
+            sin_t = math.sin(theta)
+            s = -1.0 if angle_deg < 0.0 else 1.0
+
+            lbl_n = by_target["COMP_N"]
+            geom_n = geoms["COMP_N"]
+            hw_n = 0.5 * lbl_n.unrotated_size_px[0]
+            hh_n = 0.5 * lbl_n.unrotated_size_px[1]
+            u_n, v_n = s * hw_n, hh_n
+            ax_n = lbl_n.center_px[0] + u_n * cos_t - v_n * sin_t
+            ay_n = lbl_n.center_px[1] + u_n * sin_t + v_n * cos_t
+            self.assertLessEqual(abs(ax_n - geom_n.center_px[0]), 10.0)
+            self.assertAlmostEqual(ax_n, geom_n.center_px[0], places=5)
+            self.assertLessEqual(abs((geom_n.bbox_px[1] - ay_n) - safety), 2.0)
+
+            lbl_s = by_target["COMP_S"]
+            geom_s = geoms["COMP_S"]
+            hw_s = 0.5 * lbl_s.unrotated_size_px[0]
+            hh_s = 0.5 * lbl_s.unrotated_size_px[1]
+            u_s, v_s = -s * hw_s, -hh_s
+            ax_s = lbl_s.center_px[0] + u_s * cos_t - v_s * sin_t
+            ay_s = lbl_s.center_px[1] + u_s * sin_t + v_s * cos_t
+            self.assertLessEqual(abs(ax_s - geom_s.center_px[0]), 10.0)
+            self.assertAlmostEqual(ax_s, geom_s.center_px[0], places=5)
+            self.assertLessEqual(abs((ay_s - geom_s.bbox_px[3]) - safety), 2.0)
+
+        long_spec = {
+            "schema_version": "0.1",
+            "components": {
+                "LONG_COMP": {
+                    "stencil": "ball_valve",
+                    "pos": [0.0, 0.0],
+                    "nc_ports": ["inlet", "outlet"],
+                    "label": "MAIN PRESSURE REGULATOR ASSY",
+                    "label_angle": -35.0,
+                }
+            },
+            "nets": [],
+        }
+        _, _, _, _, long_report = _compile_pipeline(long_spec)
+        self.assertEqual(long_report.error_count, 0)
+        self.assertEqual([d for d in long_report.diagnostics if d.code == "LABEL_OCCLUSION"], [])
+        long_lbls = [lbl for lbl in long_report.placed_labels if lbl.target_id == "LONG_COMP"]
+        self.assertEqual(len(long_lbls), 1)
+        self.assertGreaterEqual(long_lbls[0].unrotated_size_px[0], 140.0)
+
+    def test_hide_label_empty_label_and_body_text_deduplication_preserve_mating_and_bom(self) -> None:
+        spec = {
+            "schema_version": "0.1",
+            "components": {
+                "H1": {
+                    "stencil": "hex_nipple_npt",
+                    "pos": [0.0, 0.0],
+                    "label": "Hidden Nipple",
+                    "size": '1/2"',
+                    "part_no": "NP-50",
+                    "hide_label": True,
+                    "nc_ports": ["west", "east"],
+                },
+                "E1": {
+                    "stencil": "hex_nipple_npt",
+                    "pos": [3.0, 0.0],
+                    "label": "",
+                    "size": '1/2"',
+                    "part_no": "NP-50",
+                    "nc_ports": ["west", "east"],
+                },
+                "T1": {
+                    "stencil": "tee_fitting",
+                    "pos": [6.0, 0.0],
+                    "body_text": '1/2"',
+                    "size": '1/2"',
+                    "nc_ports": ["west", "east", "branch"],
+                },
+                "G1": {
+                    "stencil": "globe_valve",
+                    "pos": [9.0, 0.0],
+                    "label": "Globe Valve",
+                    "size": '3/8"',
+                    "nc_ports": ["inlet", "outlet"],
+                },
+                "F1": {
+                    "stencil": "fuse",
+                    "pos": [12.0, 0.0],
+                    "label": "F1 15A",
+                    "part_no": "ATO-15A",
+                    "nc_ports": ["in", "out"],
+                },
+            },
+            "nets": [],
+        }
+        _, _, _, _, report = _compile_pipeline(spec)
+        self.assertEqual(report.error_count, 0)
+        comp_lines = {
+            lbl.target_id: lbl.lines for lbl in report.placed_labels if lbl.kind == "component"
+        }
+        self.assertNotIn("H1", comp_lines)
+        self.assertNotIn("E1", comp_lines)
+        self.assertNotIn("T1", comp_lines)
+        self.assertEqual(comp_lines["G1"], ("Globe Valve",))
+        self.assertEqual(comp_lines["F1"], ("F1 15A", "ATO-15A"))
+
+        bom = build_bom(spec, StencilRegistry())
+        by_key = {(r.stencil_id, r.size, r.part_no): r for r in bom.components}
+        self.assertEqual(by_key[("hex_nipple_npt", '1/2"', "NP-50")].qty, 2)
+        self.assertEqual(by_key[("hex_nipple_npt", '1/2"', "NP-50")].designators, ("E1", "H1"))
+        self.assertEqual(by_key[("tee_fitting", '1/2"', "")].qty, 1)
+        self.assertEqual(by_key[("globe_valve", '3/8"', "")].qty, 1)
+        self.assertEqual(by_key[("fuse", "", "ATO-15A")].qty, 1)
+
+        mismatch_spec = {
+            "schema_version": "0.1",
+            "components": {
+                "V_HIDE": {
+                    "stencil": "ball_valve",
+                    "pos": [0.0, 0.0],
+                    "size": '1/2"',
+                    "hide_label": True,
+                    "nc_ports": ["inlet"],
+                },
+                "N_EMPTY": {
+                    "stencil": "hex_nipple_npt",
+                    "pos": [2.0, 0.0],
+                    "label": "",
+                    "size": '3/8"',
+                    "nc_ports": ["east"],
+                },
+            },
+            "nets": [
+                {"id": "J_BAD", "from": "V_HIDE.outlet", "to": "N_EMPTY.west", "style": "THREAD_GAP"}
+            ],
+        }
+        _, _, _, _, rep_mismatch = _compile_pipeline(mismatch_spec)
+        mismatches = [d for d in rep_mismatch.diagnostics if d.code == "MATING_MISMATCH"]
+        self.assertEqual(len(mismatches), 1)
+        self.assertEqual(mismatches[0].severity, "error")
 
 
 if __name__ == "__main__":

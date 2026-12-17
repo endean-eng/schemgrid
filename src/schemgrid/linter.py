@@ -575,25 +575,37 @@ def check_port_mating(
 
 
 def _build_component_callout_lines(comp: dict[str, Any]) -> tuple[str, ...]:
-    lines: list[str] = []
+    """Build deduplicated exterior callout lines for a component, honoring hide_label and empty labels."""
+    if comp.get("hide_label") is True:
+        return ()
     raw_label = comp.get("label")
-    if isinstance(raw_label, str) and raw_label.strip():
-        lines.append(raw_label.strip())
     raw_sub = comp.get("sublabel")
-    if isinstance(raw_sub, str) and raw_sub.strip():
+    has_sub = isinstance(raw_sub, str) and bool(raw_sub.strip())
+    if isinstance(raw_label, str) and not raw_label.strip() and not has_sub:
+        return ()
+
+    lines: list[str] = []
+    has_explicit_label = isinstance(raw_label, str) and bool(raw_label.strip())
+    if has_explicit_label:
+        lines.append(raw_label.strip())
+    if has_sub:
         lines.append(raw_sub.strip())
 
-    existing = " ".join(lines)
+    raw_body = comp.get("body_text")
+    body_str = raw_body.strip() if isinstance(raw_body, str) else ""
+    already_shown = " ".join([*lines, body_str]).strip()
+
     extras: list[str] = []
     raw_size = comp.get("size")
-    if isinstance(raw_size, str) and raw_size.strip():
+    # Why not suppress part_no when label is set: only auto-appended size is omitted so labeled parts (e.g. fuses) keep their 2-line part_no callout.
+    if not has_explicit_label and isinstance(raw_size, str) and raw_size.strip():
         s_val = raw_size.strip()
-        if s_val not in existing:
+        if s_val not in already_shown:
             extras.append(s_val)
     raw_pn = comp.get("part_no")
     if isinstance(raw_pn, str) and raw_pn.strip():
         p_val = raw_pn.strip()
-        if p_val not in existing:
+        if p_val not in already_shown:
             extras.append(p_val)
     if extras:
         lines.append(" ".join(extras))
@@ -903,7 +915,7 @@ def place_labels_and_lint(
                 face_ports[port.dir] += 1
 
         candidates: list[tuple[float, float]] = []
-        if abs(angle_deg) < 1e-6:
+        if abs(angle_deg) < 10.0:
             ordered_faces = sorted(
                 ("N", "S", "E", "W"), key=lambda f: (face_ports[f], _FACE_RANK[f])
             )
@@ -922,79 +934,104 @@ def place_labels_and_lint(
                             else:
                                 candidates.append((xmin - safety - step - 0.5 * w_rot, cy + lat))
         else:
-            phi = abs(angle_deg) * math.pi / 180.0
-            cos_phi = math.cos(phi)
-            sin_phi = math.sin(phi)
-            s = 1.0 if angle_deg < 0.0 else -1.0
-            half_bw = 0.5 * (xmax - xmin)
-            half_bh = 0.5 * (ymax - ymin)
-            max_callout_dist_px = 62.0
-            d_norm = half_bw * sin_phi + half_bh * cos_phi + 0.5 * h_unrot + safety + 2.0
-            nw_side = "W" if s > 0.0 else "E"
-            se_side = "E" if s > 0.0 else "W"
-            pen_nw_norm = face_ports["N"] + face_ports[nw_side]
-            pen_se_norm = face_ports["S"] + face_ports[se_side]
-            raw_scored: list[tuple[int, int, float, float, float]] = []
+            theta = angle_deg * math.pi / 180.0
+            cos_t = math.cos(theta)
+            sin_t = math.sin(theta)
+            abs_sin = abs(sin_t)
+            s = -1.0 if angle_deg < 0.0 else 1.0
+            hw = 0.5 * w_unrot
+            hh = 0.5 * h_unrot
+            max_tip_dist_px = 36.0
+            raw_scored: list[tuple[int, int, int, int, float, float, float]] = []
 
-            def _push_rot(tier_rank: int, port_penalty: int, px_c: float, py_c: float) -> None:
-                dist = _point_to_bbox_dist(px_c, py_c, geom.bbox_px)
-                if dist <= max_callout_dist_px + 1e-6:
-                    raw_scored.append((tier_rank, port_penalty, dist, px_c, py_c))
+            def _anchor_center(face: str, tx: float, ty: float) -> tuple[float, float]:
+                if face == "N":
+                    return (tx - s * hw * cos_t + hh * sin_t, ty - (hw * abs_sin + hh * cos_t))
+                if face == "S":
+                    return (tx + s * hw * cos_t - hh * sin_t, ty + (hw * abs_sin + hh * cos_t))
+                if face == "E":
+                    return (tx + (hw * cos_t + hh * abs_sin), ty + hw * sin_t - s * hh * cos_t)
+                return (tx - (hw * cos_t + hh * abs_sin), ty - hw * sin_t + s * hh * cos_t)
 
-            for tier_rank, extra_step, norm_extra in ((0, 0.0, 0.0), (1, 10.0, 12.0)):
-                y_n = ymin - safety - extra_step - 0.5 * h_rot
-                y_s = ymax + safety + extra_step + 0.5 * h_rot
-                x_e = xmax + safety + extra_step + 0.5 * w_rot
-                x_w = xmin - safety - extra_step - 0.5 * w_rot
-                _push_rot(tier_rank, face_ports["N"], cx, y_n)
-                _push_rot(tier_rank, face_ports["N"], cx + s * 12.0, y_n)
-                _push_rot(tier_rank, face_ports["S"], cx, y_s)
-                _push_rot(tier_rank, face_ports["S"], cx - s * 12.0, y_s)
-                _push_rot(tier_rank, face_ports["E"], x_e, cy)
-                _push_rot(tier_rank, face_ports["W"], x_w, cy)
-                dn = d_norm + norm_extra
-                _push_rot(tier_rank, pen_nw_norm, cx - s * sin_phi * dn, cy - cos_phi * dn)
-                _push_rot(tier_rank, pen_se_norm, cx + s * sin_phi * dn, cy + cos_phi * dn)
+            def _push_rot(
+                tier_rank: int,
+                port_penalty: int,
+                lat_rank: int,
+                face: str,
+                tx: float,
+                ty: float,
+            ) -> None:
+                # Why not measure proximity from center_px: long angled labels have midpoints 0.5*W from their 4 px-anchored near tip.
+                tip_dist = _point_to_bbox_dist(tx, ty, geom.bbox_px)
+                if tip_dist <= max_tip_dist_px + 1e-6:
+                    cand_cx, cand_cy = _anchor_center(face, tx, ty)
+                    raw_scored.append(
+                        (
+                            tier_rank,
+                            port_penalty,
+                            lat_rank,
+                            _FACE_RANK[face],
+                            tip_dist,
+                            cand_cx,
+                            cand_cy,
+                        )
+                    )
 
-            for x_base, y_base, x_nudge, pen in (
-                (
-                    xmax + safety + 0.35 * w_rot,
-                    ymax + safety + 0.5 * h_rot,
-                    8.0,
-                    face_ports["S"] + face_ports["E"],
-                ),
-                (
-                    xmin - safety - 0.35 * w_rot,
-                    ymin - safety - 0.5 * h_rot,
-                    -8.0,
-                    face_ports["N"] + face_ports["W"],
-                ),
-                (
-                    xmax + safety + 0.35 * w_rot,
-                    ymin - safety - 0.5 * h_rot,
-                    8.0,
-                    face_ports["N"] + face_ports["E"],
-                ),
-                (
-                    xmin - safety - 0.35 * w_rot,
-                    ymax + safety + 0.5 * h_rot,
-                    -8.0,
-                    face_ports["S"] + face_ports["W"],
-                ),
+            for tier_rank, extra_step in ((0, 0.0), (1, 10.0)):
+                for lat_rank, lat in ((0, 0.0), (1, -10.0), (1, 10.0)):
+                    _push_rot(
+                        tier_rank,
+                        face_ports["N"],
+                        lat_rank,
+                        "N",
+                        cx + lat,
+                        ymin - safety - extra_step,
+                    )
+                    _push_rot(
+                        tier_rank,
+                        face_ports["S"],
+                        lat_rank,
+                        "S",
+                        cx + lat,
+                        ymax + safety + extra_step,
+                    )
+                    _push_rot(
+                        tier_rank,
+                        face_ports["E"],
+                        lat_rank,
+                        "E",
+                        xmax + safety + extra_step,
+                        cy + lat,
+                    )
+                    _push_rot(
+                        tier_rank,
+                        face_ports["W"],
+                        lat_rank,
+                        "W",
+                        xmin - safety - extra_step,
+                        cy + lat,
+                    )
+
+            for tx, ty, face_a, face_b in (
+                (xmax + safety, ymin - safety, "N", "E"),
+                (xmin - safety, ymin - safety, "N", "W"),
+                (xmax + safety, ymax + safety, "S", "E"),
+                (xmin - safety, ymax + safety, "S", "W"),
             ):
-                _push_rot(1, pen, x_base, y_base)
-                _push_rot(1, pen, x_base + x_nudge, y_base)
+                corner_pen = face_ports[face_a] + face_ports[face_b]
+                _push_rot(2, corner_pen, 2, face_a, tx, ty)
+                _push_rot(2, corner_pen, 2, face_b, tx, ty)
 
-            raw_scored.sort(key=lambda item: (item[0], item[1], item[2]))
+            raw_scored.sort(key=lambda item: (item[0], item[1], item[2], item[3], item[4]))
             seen_pts: set[tuple[int, int]] = set()
-            for _, _, _, cand_cx, cand_cy in raw_scored:
+            for _, _, _, _, _, cand_cx, cand_cy in raw_scored:
                 pt_key = (int(round(cand_cx * 100.0)), int(round(cand_cy * 100.0)))
                 if pt_key in seen_pts:
                     continue
                 seen_pts.add(pt_key)
                 candidates.append((cand_cx, cand_cy))
             if not candidates:
-                candidates.append((cx, ymin - safety - 0.5 * h_rot))
+                candidates.append(_anchor_center("N", cx, ymin - safety))
 
         chosen_center: tuple[float, float] | None = None
         chosen_aabb: tuple[float, float, float, float] | None = None

@@ -94,6 +94,7 @@ COMPONENT_KEY_ORDER: tuple[str, ...] = (
     "port_sizes",
     "part_no",
     "label_angle",
+    "hide_label",
     "preserve_svg_styles",
     "pinned",
     "nc_ports",
@@ -350,10 +351,10 @@ def _validate_component(
                 target_id=comp_id,
             )
 
-    for bk in ("flip_x", "flip_y", "preserve_svg_styles", "pinned"):
+    for bk in ("flip_x", "flip_y", "hide_label", "preserve_svg_styles", "pinned"):
         if bk in comp:
             bv = comp[bk]
-            allow_ph = allow_placeholders and bk in ("flip_x", "flip_y")
+            allow_ph = allow_placeholders and bk in ("flip_x", "flip_y", "hide_label")
             if not (isinstance(bv, bool) or (allow_ph and _is_tpl_placeholder(bv))):
                 _err(diags, f"{context}.{comp_id}.{bk} must be a boolean.", target_id=comp_id)
 

@@ -1,5 +1,5 @@
 # TOKENME_VERSION: 2.4
-# STATE_ROOT: 2e4f477f
+# STATE_ROOT: 98db8120
 # ADR_COUNT: 8
 
 # === [PURPOSE] ===
@@ -8,14 +8,15 @@ BOUNDARY: tests/test_*.py modules verifying src/schemgrid/, examples/, tools/gri
 RUNTIME: Python >= 3.11 (stdlib unittest) [#sig:1109f1]
 
 # === [TOPOLOGY] ===
+# [SIG_DRIFT: Structural signature shifted (ea16ee -> ca2496). Verify edge accuracy, then run `--ack` or delete [#sig:old] to re-lock.]
 tests/test_schema_and_layout.py::TestSchemaAndQuantization -> tests/test_stencils_ingest_and_provenance.py::TestThemesAndProvenance : Schema and stencil registry contracts [#sig:ea16ee]
 tests/test_router_mating_and_linter.py::TestSteinerJunctionsAndCrossings -> tests/test_svg_cli_and_bom.py::TestClampedCornerFilletsAndSvgEmit : Routed geometry to SVG emit and BOM [#sig:4c3bc7]
 
 # === [FILES] ===
 | Path & Span | Archetype & Budget | Hash (`content:struct`) | Deterministic AST / Structural Signature | Declarative Role & Invariants |
 | :--- | :--- | :--- | :--- | :--- |
-| `tests/test_end_to_end_canvas_and_examples.py` `[L1-L435]` | `TEST_SUITE` (<=155 B) | `0ae935b3:9e0259` | `classes=TestReferenceExamplesEndToEnd[5m], TestOfflineBrowserCanvasAndDocsHygiene(.test_grid_editor_offline_airgap_contro...` | Stdlib unittest suite for end-to-end reference examples, offline grid-editor.html preset parity, and docs hygiene |
-| `tests/test_router_mating_and_linter.py` `[L1-L810]` | `TEST_SUITE` (<=190 B) | `1a989c60:898853` | `classes=TestSteinerJunctionsAndCrossings(.test_steiner_t_dot_and_four_way_staggered_dual_t/0,.test_distinct_net_perpendicular_crossing_bridge_and_zer...` | [SIG_DRIFT: ee5929->898853] Stdlib unittest suite for Steiner T-dots, bridges, portals, rail flags, mating, and rotated labels |
-| `tests/test_schema_and_layout.py` `[L1-L664]` | `TEST_SUITE` (<=179 B) | `269c680a:dd07c1` | `classes=TestSchemaAndQuantization(.test_package_constants_and_quantization/0,.test_diagnostic_and_error_contract/0,.test_schema_validation_b...` | Stdlib unittest suite for schema, templates, docking, THREAD_GAP, ASCII |
+| `tests/test_end_to_end_canvas_and_examples.py` `[L1-L499]` | `TEST_SUITE` (<=162 B) | `6db424cf:4e21e9` | `classes=TestReferenceExamplesEndToEnd[5m], TestOfflineBrowserCanvasAndDocsHygiene(.test_grid_editor_offline_airgap_controls_an...` | [SIG_DRIFT: 9e0259->4e21e9] Stdlib unittest suite for end-to-end reference examples, offline grid-editor.html preset parity, and docs hygiene |
+| `tests/test_router_mating_and_linter.py` `[L1-L1056]` | `TEST_SUITE` (<=204 B) | `247cafda:4aa0f6` | `classes=TestSteinerJunctionsAndCrossings(.test_steiner_t_dot_and_four_way_staggered_dual_t/0,.test_distinct_net_perpendicular_crossing_bridge_and_zero_collinear...` | [SIG_DRIFT: 898853->4aa0f6] Stdlib unittest suite for L-sweep port routing, Steiner T-dots, bridges, portals, rail flags, mating, near-tip labels, hide_label |
+| `tests/test_schema_and_layout.py` `[L1-L711]` | `TEST_SUITE` (<=183 B) | `fd0c74a6:83c891` | `classes=TestSchemaAndQuantization[5m], TestPrettyPrinterAndAtomicSave(.test_single_line_records_and_atomic_roundtrip/0), TestTemplateExpansion(...` | [SIG_DRIFT: dd07c1->83c891] Stdlib unittest suite for schema, templates, docking, THREAD_GAP, ASCII |
 | `tests/test_stencils_ingest_and_provenance.py` `[L1-L623]` | `TEST_SUITE` (<=175 B) | `7ca870a4:527413` | `classes=TestThemesAndProvenance(.test_bundled_theme_palettes_metrics_and_opt_in_radii/0,.test_partial_theme_override_and_bom_rejection/0,...` | Stdlib unittest suite for themes, provenance firewall, parametric pins, SVG ingest |
-| `tests/test_svg_cli_and_bom.py` `[L1-L1084]` | `TEST_SUITE` (<=204 B) | `da2542eb:d448bd` | `classes=TestClampedCornerFilletsAndSvgEmit(.test_fmt_num_edge_cases/0,.test_default_hose_flex_rectilinear_no_fillets/0,.test_opt_in_corner_radius_dynamic_clampi...` | [SIG_DRIFT: 2f2f5a->d448bd] Stdlib unittest suite for opt-in clamped fillets, mirror isolation, SHA-256 cache, sync-svg, BOM, and 0/1/2 CLI exits |
+| `tests/test_svg_cli_and_bom.py` `[L1-L1109]` | `TEST_SUITE` (<=204 B) | `483a48b0:c01f0a` | `classes=TestClampedCornerFilletsAndSvgEmit(.test_fmt_num_edge_cases/0,.test_default_hose_flex_rectilinear_no_fillets/0,.test_opt_in_corner_radius_dynamic_clampi...` | [SIG_DRIFT: d448bd->c01f0a] Stdlib unittest suite for opt-in clamped fillets, mirror isolation, SHA-256 cache, sync-svg, BOM, and 0/1/2 CLI exits |
