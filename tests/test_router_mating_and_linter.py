@@ -14,6 +14,7 @@ from schemgrid.linter import (
     check_port_mating,
     measure_rotated_text_box,
     place_labels_and_lint,
+    placed_labels_overlap_obb,
 )
 from schemgrid.router import (
     BRIDGE_RADIUS_PX,
@@ -657,7 +658,7 @@ class TestRotatedLabelsBodyTextAndLinter(unittest.TestCase):
         self.assertGreaterEqual(len(occ_zero), 1)
         self.assertEqual(occ_zero[0].severity, "error")
 
-        _, _, _, _, rep_rot = _compile_pipeline(_build_stack_spec(-35.0))
+        _, geoms_rot, _, _, rep_rot = _compile_pipeline(_build_stack_spec(-35.0))
         occ_rot = [d for d in rep_rot.diagnostics if d.code == "LABEL_OCCLUSION"]
         self.assertEqual(occ_rot, [])
         self.assertEqual(rep_rot.error_count, 0)
@@ -665,12 +666,36 @@ class TestRotatedLabelsBodyTextAndLinter(unittest.TestCase):
         self.assertEqual(len(comp_labels), 4)
         for i in range(len(comp_labels)):
             for j in range(i + 1, len(comp_labels)):
-                a = comp_labels[i].aabb_px
-                b = comp_labels[j].aabb_px
-                overlap = (min(a[2], b[2]) - max(a[0], b[0]) > 1e-6) and (
-                    min(a[3], b[3]) - max(a[1], b[1]) > 1e-6
-                )
-                self.assertFalse(overlap)
+                self.assertFalse(placed_labels_overlap_obb(comp_labels[i], comp_labels[j]))
+        for lbl in comp_labels:
+            x0, y0, x1, y1 = geoms_rot[lbl.target_id].bbox_px
+            px, py = lbl.center_px
+            dx = (x0 - px) if px < x0 else ((px - x1) if px > x1 else 0.0)
+            dy = (y0 - py) if py < y0 else ((py - y1) if py > y1 else 0.0)
+            self.assertLessEqual(math.hypot(dx, dy), 65.0)
+
+        flare_spec = {
+            "schema_version": "0.1",
+            "components": {
+                "FLR1": {
+                    "stencil": "hex_nipple_npt_sae45",
+                    "pos": [0.0, 0.0],
+                    "size": '3/8"',
+                    "nc_ports": ["inlet", "outlet"],
+                }
+            },
+            "nets": [],
+        }
+        _, flare_geoms, _, _, _ = _compile_pipeline(flare_spec)
+        flr_out = flare_geoms["FLR1"].ports["outlet"]
+        self.assertAlmostEqual(
+            math.hypot(
+                flr_out.stub_px[0] - flr_out.raw_px[0],
+                flr_out.stub_px[1] - flr_out.raw_px[1],
+            ),
+            2.0 * float(TRACK_PX),
+            places=6,
+        )
 
     def test_body_text_and_intrinsic_upright_glyphs_do_not_occlude_host(self) -> None:
         spec = {
@@ -736,8 +761,9 @@ class TestRotatedLabelsBodyTextAndLinter(unittest.TestCase):
         spec_nm = {
             "schema_version": "0.1",
             "zones": {
-                "ZA": {"origin": [0.0, 0.0], "border": "dashed"},
+                "ZA": {"origin": [0.0, 0.0], "bounds": [-1.5, -1.5, 3.0, 4.0], "border": "dashed"},
                 "ZB": {
+                    "bounds": [-1.5, -1.5, 3.0, 4.0],
                     "border": "dashed",
                     "dock": {"dir": "right_of", "of_zone": "ZA", "gap": 2.0, "align_y": "top"},
                 },

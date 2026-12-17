@@ -720,6 +720,7 @@ def validate_spec(spec: dict[str, Any]) -> list[Diagnostic]:
                                     f"zones.{zid}.arrange[{aidx}].cols must be an integer >= 1.",
                                     target_id=zid,
                                 )
+                            # Why not < 0.5 here: validate_spec enforces >= 0.5 while layout.py::resolve_layout relaxes THREAD_GAP/THREAD_JOINT to 0.0.
                             for gk in ("gap", "col_gap", "row_gap"):
                                 if gk in rule and (not _is_num(rule[gk]) or float(rule[gk]) < 0.5):
                                     _err(

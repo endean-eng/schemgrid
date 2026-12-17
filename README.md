@@ -66,7 +66,7 @@ flowchart TD
 * **Zero Runtime Dependencies (`Python >= 3.11`):** Runs strictly on Python standard-library modules (`json`, `argparse`, `dataclasses`, `heapq`, `math`, `pathlib`, `tempfile`, `xml.etree.ElementTree`, `importlib.resources`).
 * **Sparse Zone-Relative Coordinate Truth:** Each coarse grid cell (`CELL_PX = 40`) subdivides into `SUBGRID_DIV = 4` integer routing sub-tracks (`TRACK_PX = 10`, `0.25`-cell increments). Component global coordinates satisfy `P_global(c) = O_zone(z) + P_local(c)`.
 * **Retained Live-Reflow Directives & Manual Pinning:** Relational placement directives (`templates`, `arrange` `vstack`/`hstack`/`grid_flow` with optional `connect_style: "THREAD_GAP" | "THREAD_JOINT"`, `place`, and cross-zone `dock` with `align_x`/`align_y` trunk collinearity) persist alongside `--bake` coordinates while respecting `"pinned": true` locks and `"note"` annotations.
-* **Two-Axis Port Mating & Rotated Callouts:** `linter.py` validates thread/flare kind compatibility (`NPT_M <-> NPT_F`, `SAE45_M -> HOSE_*`, `ELEC_PIN`, `HYD_PORT`) and nominal pipe/flare sizes (`"1/2\""`, `"3/8\""`, stepped reducers `"1/2\"x3/8\""`), while supporting rotated callouts (`label_angle` in `[-75, 75]`) and upright body glyphs (`"R"`, `"S"`, `"G"`, `"1/2\""`).
+* **Two-Axis Port Mating & Rotated Callouts:** `linter.py` validates thread/flare kind compatibility (`NPT_M <-> NPT_F`, `SAE45_M -> HOSE_*`, `ELEC_PIN`, `HYD_PORT`) and nominal pipe/flare sizes (`"1/2\""`, `"3/8\""`, stepped reducers `"1/2\"x3/8\""`), while supporting rotated callouts (`label_angle` in `[-75, 75]`) via 2D oriented bounding-box (SAT) occlusion checks and upright body glyphs (`"R"`, `"S"`, `"G"`, `"1/2\""`).
 * **Rectilinear Default with Opt-In Hose Fillets:** All bundled line presets default to `corner_radius_px = 0.0` for crisp orthogonal wires; flexible hoses opt into smooth circular SVG `A` arc fillets per net (`"corner_radius": 12`) or per theme, dynamically clamped to `min(r, 0.45 * L_prev, 0.45 * L_next)`.
 * **Single-Router Offline Browser Canvas (`tools/grid-editor.html`):** Self-contained vanilla HTML/SVG/JS drag-and-drop canvas with zero external CDN URLs and zero duplicated Steiner router code, rendering translucent orthogonal net guides, `R`/`H`/`V`/`U` hotkeys, local in-memory `.svg`/`.json` stencil previews, and compact one-line-per-record JSON output matching `schema.dumps_canonical_spec`.
 
@@ -103,7 +103,7 @@ schemgrid/
 |       +-- parametric.py           # Sub-grid 1..48-pin parametric stencil generators
 |       +-- svg_ingest.py           # Private .svg & .ports.json ingestion with XXE gate
 |       +-- router.py               # Corridor-first Steiner Manhattan A*, portals & rails
-|       +-- linter.py               # Two-axis MATING_MISMATCH & rotated label AABB linter
+|       +-- linter.py               # Two-axis MATING_MISMATCH & 2D OBB SAT label linter
 |       +-- cache.py                # SHA-256 input digest & 512 B --if-changed header check
 |       +-- svg_emit.py             # Dual-mode SVG emitter, opt-in fillets & chrome blocks
 |       +-- sync_svg.py             # Inkscape comp:* translate/matrix snap-back importer

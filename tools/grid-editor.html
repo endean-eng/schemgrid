@@ -395,20 +395,20 @@ html, body {
         "border": "none"
       },
       "SUPPLY_DROP": {
-        "origin": [14.0, 2.5],
+        "origin": [14.0, 3.25],
         "border": "none",
         "dock": {"dir": "above", "of_zone": "CENTER_TRUNK", "gap": 0.0, "align_x": {"my": "NIP_REG_CRS", "with": "CRS_MAIN"}},
         "arrange": [
-          {"kind": "vstack", "at": [0.0, 0.0], "gap": 1.0, "connect_style": "THREAD_GAP", "items": ["FILT1", "NIP_SUP1", "SOL_M", "FLR_SUP1"]},
-          {"kind": "vstack", "at": [0.0, 9.5], "gap": 1.0, "connect_style": "THREAD_GAP", "items": ["FLR_REG_IN", "REG1", "NIP_REG_CRS"]}
+          {"kind": "vstack", "at": [0.0, 0.0], "gap": 0.75, "connect_style": "THREAD_GAP", "items": ["FILT1", "NIP_SUP1", "SOL_M", "FLR_SUP1"]},
+          {"kind": "vstack", "at": [0.0, 9.25], "gap": 0.75, "connect_style": "THREAD_GAP", "items": ["FLR_REG_IN", "REG1", "NIP_REG_CRS"]}
         ]
       },
       "LEFT_ARM": {
-        "origin": [6.0, 18.0],
+        "origin": [6.75, 18.0],
         "border": "none",
         "dock": {"dir": "left_of", "of_zone": "CENTER_TRUNK", "gap": 0.0, "align_y": {"my": "BUSH_ARM_L", "with": "CRS_MAIN"}},
         "arrange": [
-          {"kind": "hstack", "at": [0.0, 0.0], "gap": 1.0, "connect_style": "THREAD_GAP", "items": ["FLR_ARM_L", "GLB_L", "NIP_ARM_L", "BUSH_ARM_L"]}
+          {"kind": "hstack", "at": [0.0, 0.0], "gap": 0.75, "connect_style": "THREAD_GAP", "items": ["FLR_ARM_L", "GLB_L", "NIP_ARM_L", "BUSH_ARM_L"]}
         ]
       },
       "RIGHT_ARM": {
@@ -416,16 +416,16 @@ html, body {
         "border": "none",
         "dock": {"dir": "right_of", "of_zone": "CENTER_TRUNK", "gap": 0.0, "align_y": {"my": "BUSH_ARM_R", "with": "CRS_MAIN"}},
         "arrange": [
-          {"kind": "hstack", "at": [0.0, 0.0], "gap": 1.0, "connect_style": "THREAD_GAP", "items": ["BUSH_ARM_R", "NIP_ARM_R", "GLB_R", "FLR_ARM_R"]}
+          {"kind": "hstack", "at": [0.0, 0.0], "gap": 0.75, "connect_style": "THREAD_GAP", "items": ["BUSH_ARM_R", "NIP_ARM_R", "GLB_R", "FLR_ARM_R"]}
         ]
       },
       "LOWER_BAR": {
-        "origin": [14.0, 20.5],
+        "origin": [14.0, 20.75],
         "border": "none",
-        "dock": {"dir": "below", "of_zone": "CENTER_TRUNK", "gap": 0.5, "align_x": {"my": "NIP_TRUNK", "with": "CRS_MAIN"}},
+        "dock": {"dir": "below", "of_zone": "CENTER_TRUNK", "gap": 0.75, "align_x": {"my": "NIP_TRUNK", "with": "CRS_MAIN"}},
         "arrange": [
-          {"kind": "vstack", "at": [0.0, 0.0], "gap": 1.5, "connect_style": "THREAD_GAP", "items": ["NIP_TRUNK", "TEE_CTR"]},
-          {"kind": "hstack", "at": [-11.25, 2.5], "gap": 1.25, "connect_style": "THREAD_GAP", "items": ["TEE_L", "NIP_SEC_L1", "SOL_L", "NIP_SEC_L2", "BUSH_SEC_L", "TEE_CTR", "BUSH_SEC_R", "NIP_SEC_R2", "SOL_R", "NIP_SEC_R1", "TEE_R"]}
+          {"kind": "vstack", "at": [0.0, 0.0], "gap": 1.0, "connect_style": "THREAD_GAP", "items": ["NIP_TRUNK", "TEE_CTR"]},
+          {"kind": "hstack", "at": [-10.0, 2.0], "gap": 1.0, "connect_style": "THREAD_GAP", "items": ["TEE_L", "NIP_SEC_L1", "SOL_L", "NIP_SEC_L2", "BUSH_SEC_L", "TEE_CTR", "BUSH_SEC_R", "NIP_SEC_R2", "SOL_R", "NIP_SEC_R1", "TEE_R"]}
         ]
       }
     },
@@ -433,43 +433,43 @@ html, body {
       "CRS_MAIN": {"stencil": "cross_fitting", "zone": "CENTER_TRUNK", "pos": [0.0, 0.0], "label": "1/2\" Cross", "body_text": "1/2\"", "size": "1/2\"", "label_angle": -35},
       "TANK_IN": {"stencil": "offpage_in", "zone": "SUPPLY_DROP", "pos": [0.0, -2.5], "place": {"above": "FILT1", "gap": 1.5}, "rot": 90, "label": "LP Supply"},
       "FILT1": {"stencil": "filter_wye", "zone": "SUPPLY_DROP", "pos": [0.0, 0.0], "rot": 90, "label": "1/2\" Wye Strainer", "size": "1/2\""},
-      "NIP_SUP1": {"stencil": "hex_nipple_npt", "zone": "SUPPLY_DROP", "pos": [0.0, 2.0], "rot": 90, "label": "1/2\" Hex Nipple", "size": "1/2\""},
-      "SOL_M": {"stencil": "solenoid_assy", "zone": "SUPPLY_DROP", "pos": [0.0, 4.0], "rot": 90, "label": "SH4U49", "size": "1/2\""},
-      "FLR_SUP1": {"stencil": "hex_nipple_npt_sae45", "zone": "SUPPLY_DROP", "pos": [0.0, 6.0], "rot": 90, "label": "1/2\" Flare Nipple", "size": "1/2\""},
-      "FLR_REG_IN": {"stencil": "hex_nipple_npt_sae45", "zone": "SUPPLY_DROP", "pos": [0.0, 9.5], "rot": 270, "label": "1/2\" Flare Adapter", "size": "1/2\""},
-      "REG1": {"stencil": "regulator_assy", "zone": "SUPPLY_DROP", "pos": [0.0, 11.5], "rot": 90, "label": "1584VL", "size": "1/2\"", "port_sizes": {"gauge": "1/4\""}},
-      "GAUGE1": {"stencil": "stemmed_gauge", "zone": "SUPPLY_DROP", "pos": [2.0, 11.5], "place": {"right_of": "REG1", "gap": 1.0}, "rot": 90, "label": "1/4\" x 60psi", "size": "1/4\""},
-      "NIP_REG_CRS": {"stencil": "hex_nipple_npt", "zone": "SUPPLY_DROP", "pos": [0.0, 13.5], "rot": 90, "label": "1/2\" Hex Nipple", "size": "1/2\""},
+      "NIP_SUP1": {"stencil": "hex_nipple_npt", "zone": "SUPPLY_DROP", "pos": [0.0, 1.75], "rot": 90, "label": "1/2\" Hex Nipple", "size": "1/2\""},
+      "SOL_M": {"stencil": "solenoid_assy", "zone": "SUPPLY_DROP", "pos": [0.0, 3.5], "rot": 90, "label": "SH4U49", "size": "1/2\""},
+      "FLR_SUP1": {"stencil": "hex_nipple_npt_sae45", "zone": "SUPPLY_DROP", "pos": [0.0, 5.25], "rot": 90, "label": "1/2\" Flare Nipple", "size": "1/2\""},
+      "FLR_REG_IN": {"stencil": "hex_nipple_npt_sae45", "zone": "SUPPLY_DROP", "pos": [0.0, 9.25], "rot": 270, "label": "1/2\" Flare Adapter", "size": "1/2\""},
+      "REG1": {"stencil": "regulator_assy", "zone": "SUPPLY_DROP", "pos": [0.0, 11.0], "rot": 90, "label": "1584VL", "size": "1/2\"", "port_sizes": {"gauge": "1/4\""}},
+      "GAUGE1": {"stencil": "stemmed_gauge", "zone": "SUPPLY_DROP", "pos": [1.75, 11.0], "place": {"right_of": "REG1", "gap": 0.75}, "rot": 90, "label": "1/4\" x 60psi", "size": "1/4\""},
+      "NIP_REG_CRS": {"stencil": "hex_nipple_npt", "zone": "SUPPLY_DROP", "pos": [0.0, 12.75], "rot": 90, "label": "1/2\" Hex Nipple", "size": "1/2\""},
       "FLR_ARM_L": {"stencil": "hex_nipple_npt_sae45", "zone": "LEFT_ARM", "pos": [0.0, 0.0], "flip_x": true, "label": "3/8\" Flare", "size": "3/8\"", "label_angle": -35},
-      "GLB_L": {"stencil": "globe_valve", "zone": "LEFT_ARM", "pos": [2.0, 0.0], "label": "Globe Valve", "size": "3/8\"", "label_angle": -35},
-      "NIP_ARM_L": {"stencil": "hex_nipple_npt", "zone": "LEFT_ARM", "pos": [4.0, 0.0], "label": "3/8\" Nipple", "size": "3/8\"", "label_angle": -35},
-      "BUSH_ARM_L": {"stencil": "reducing_bushing_npt", "zone": "LEFT_ARM", "pos": [6.0, 0.0], "flip_x": true, "label": "1/2\"x3/8\" Bushing", "size": "1/2\"x3/8\"", "label_angle": -35},
+      "GLB_L": {"stencil": "globe_valve", "zone": "LEFT_ARM", "pos": [1.75, 0.0], "label": "Globe Valve", "size": "3/8\"", "label_angle": -35},
+      "NIP_ARM_L": {"stencil": "hex_nipple_npt", "zone": "LEFT_ARM", "pos": [3.5, 0.0], "label": "3/8\" Nipple", "size": "3/8\"", "label_angle": -35},
+      "BUSH_ARM_L": {"stencil": "reducing_bushing_npt", "zone": "LEFT_ARM", "pos": [5.25, 0.0], "flip_x": true, "label": "1/2\"x3/8\" Bushing", "size": "1/2\"x3/8\"", "label_angle": -35},
       "BUSH_ARM_R": {"stencil": "reducing_bushing_npt", "zone": "RIGHT_ARM", "pos": [0.0, 0.0], "label": "1/2\"x3/8\" Bushing", "size": "1/2\"x3/8\"", "label_angle": -35},
-      "NIP_ARM_R": {"stencil": "hex_nipple_npt", "zone": "RIGHT_ARM", "pos": [2.0, 0.0], "label": "3/8\" Nipple", "size": "3/8\"", "label_angle": -35},
-      "GLB_R": {"stencil": "globe_valve", "zone": "RIGHT_ARM", "pos": [4.0, 0.0], "label": "Globe Valve", "size": "3/8\"", "label_angle": -35},
-      "FLR_ARM_R": {"stencil": "hex_nipple_npt_sae45", "zone": "RIGHT_ARM", "pos": [6.0, 0.0], "label": "3/8\" Flare", "size": "3/8\"", "label_angle": -35},
+      "NIP_ARM_R": {"stencil": "hex_nipple_npt", "zone": "RIGHT_ARM", "pos": [1.75, 0.0], "label": "3/8\" Nipple", "size": "3/8\"", "label_angle": -35},
+      "GLB_R": {"stencil": "globe_valve", "zone": "RIGHT_ARM", "pos": [3.5, 0.0], "label": "Globe Valve", "size": "3/8\"", "label_angle": -35},
+      "FLR_ARM_R": {"stencil": "hex_nipple_npt_sae45", "zone": "RIGHT_ARM", "pos": [5.25, 0.0], "label": "3/8\" Flare", "size": "3/8\"", "label_angle": -35},
       "NIP_TRUNK": {"stencil": "hex_nipple_npt", "zone": "LOWER_BAR", "pos": [0.0, 0.0], "rot": 90, "label": "1/2\" Hex Nipple", "size": "1/2\""},
-      "TEE_CTR": {"stencil": "tee_fitting", "zone": "LOWER_BAR", "pos": [0.0, 2.5], "flip_y": true, "label": "1/2\" Tee", "body_text": "1/2\"", "size": "1/2\"", "label_angle": -35},
-      "TEE_L": {"stencil": "tee_fitting", "zone": "LOWER_BAR", "pos": [-11.25, 2.5], "rot": 270, "label": "3/8\" Tee", "body_text": "3/8\"", "size": "3/8\"", "label_angle": -35},
-      "NIP_SEC_L1": {"stencil": "hex_nipple_npt", "zone": "LOWER_BAR", "pos": [-9.0, 2.5], "label": "3/8\" Nipple", "size": "3/8\"", "label_angle": -35},
-      "SOL_L": {"stencil": "solenoid_assy", "zone": "LOWER_BAR", "pos": [-6.75, 2.5], "label": "H3U49", "size": "3/8\"", "label_angle": -35},
-      "NIP_SEC_L2": {"stencil": "hex_nipple_npt", "zone": "LOWER_BAR", "pos": [-4.5, 2.5], "label": "3/8\" Nipple", "size": "3/8\"", "label_angle": -35},
-      "BUSH_SEC_L": {"stencil": "reducing_bushing_npt", "zone": "LOWER_BAR", "pos": [-2.25, 2.5], "flip_x": true, "label": "1/2\"x3/8\" Bushing", "size": "1/2\"x3/8\"", "label_angle": -35},
-      "BUSH_SEC_R": {"stencil": "reducing_bushing_npt", "zone": "LOWER_BAR", "pos": [2.25, 2.5], "label": "1/2\"x3/8\" Bushing", "size": "1/2\"x3/8\"", "label_angle": -35},
-      "NIP_SEC_R2": {"stencil": "hex_nipple_npt", "zone": "LOWER_BAR", "pos": [4.5, 2.5], "label": "3/8\" Nipple", "size": "3/8\"", "label_angle": -35},
-      "SOL_R": {"stencil": "solenoid_assy", "zone": "LOWER_BAR", "pos": [6.75, 2.5], "label": "H3U49", "size": "3/8\"", "label_angle": -35},
-      "NIP_SEC_R1": {"stencil": "hex_nipple_npt", "zone": "LOWER_BAR", "pos": [9.0, 2.5], "label": "3/8\" Nipple", "size": "3/8\"", "label_angle": -35},
-      "TEE_R": {"stencil": "tee_fitting", "zone": "LOWER_BAR", "pos": [11.25, 2.5], "rot": 90, "label": "3/8\" Tee", "body_text": "3/8\"", "size": "3/8\"", "label_angle": -35},
-      "FLR_JMP_L": {"stencil": "hex_nipple_npt_sae45", "zone": "LOWER_BAR", "pos": [-11.25, 0.5], "place": {"above": "TEE_L", "gap": 1.0}, "rot": 270, "label": "3/8\" Flare", "size": "3/8\"", "label_angle": -35},
-      "FLR_JMP_R": {"stencil": "hex_nipple_npt_sae45", "zone": "LOWER_BAR", "pos": [11.25, 0.5], "place": {"above": "TEE_R", "gap": 1.0}, "rot": 270, "label": "3/8\" Flare", "size": "3/8\"", "label_angle": -35},
-      "FLR_OUT_L": {"stencil": "hex_nipple_npt_sae45", "zone": "LOWER_BAR", "pos": [-11.25, 4.5], "place": {"below": "TEE_L", "gap": 1.0}, "rot": 90, "label": "3/8\" Flare", "size": "3/8\"", "label_angle": -35},
-      "FLR_OUT_R": {"stencil": "hex_nipple_npt_sae45", "zone": "LOWER_BAR", "pos": [11.25, 4.5], "place": {"below": "TEE_R", "gap": 1.0}, "rot": 90, "label": "3/8\" Flare", "size": "3/8\"", "label_angle": -35},
-      "OUT_M2": {"stencil": "offpage_out", "zone": "LOWER_BAR", "pos": [-7.25, 7.75], "place": {"below": "FLR_OUT_L", "gap": 2.5, "dx": 4.0}, "label": "To Manifold #2"},
-      "OUT_M3": {"stencil": "offpage_out", "zone": "LOWER_BAR", "pos": [7.25, 7.75], "place": {"below": "FLR_OUT_R", "gap": 2.5, "dx": -4.0}, "flip_x": true, "label": "To Manifold #3"}
+      "TEE_CTR": {"stencil": "tee_fitting", "zone": "LOWER_BAR", "pos": [0.0, 2.0], "flip_y": true, "label": "1/2\" Tee", "body_text": "1/2\"", "size": "1/2\"", "label_angle": -35},
+      "TEE_L": {"stencil": "tee_fitting", "zone": "LOWER_BAR", "pos": [-10.0, 2.0], "rot": 270, "label": "3/8\" Tee", "body_text": "3/8\"", "size": "3/8\"", "label_angle": -35},
+      "NIP_SEC_L1": {"stencil": "hex_nipple_npt", "zone": "LOWER_BAR", "pos": [-8.0, 2.0], "label": "3/8\" Nipple", "size": "3/8\"", "label_angle": -35},
+      "SOL_L": {"stencil": "solenoid_assy", "zone": "LOWER_BAR", "pos": [-6.0, 2.0], "label": "H3U49", "size": "3/8\"", "label_angle": -35},
+      "NIP_SEC_L2": {"stencil": "hex_nipple_npt", "zone": "LOWER_BAR", "pos": [-4.0, 2.0], "label": "3/8\" Nipple", "size": "3/8\"", "label_angle": -35},
+      "BUSH_SEC_L": {"stencil": "reducing_bushing_npt", "zone": "LOWER_BAR", "pos": [-2.0, 2.0], "flip_x": true, "label": "1/2\"x3/8\" Bushing", "size": "1/2\"x3/8\"", "label_angle": -35},
+      "BUSH_SEC_R": {"stencil": "reducing_bushing_npt", "zone": "LOWER_BAR", "pos": [2.0, 2.0], "label": "1/2\"x3/8\" Bushing", "size": "1/2\"x3/8\"", "label_angle": -35},
+      "NIP_SEC_R2": {"stencil": "hex_nipple_npt", "zone": "LOWER_BAR", "pos": [4.0, 2.0], "label": "3/8\" Nipple", "size": "3/8\"", "label_angle": -35},
+      "SOL_R": {"stencil": "solenoid_assy", "zone": "LOWER_BAR", "pos": [6.0, 2.0], "label": "H3U49", "size": "3/8\"", "label_angle": -35},
+      "NIP_SEC_R1": {"stencil": "hex_nipple_npt", "zone": "LOWER_BAR", "pos": [8.0, 2.0], "label": "3/8\" Nipple", "size": "3/8\"", "label_angle": -35},
+      "TEE_R": {"stencil": "tee_fitting", "zone": "LOWER_BAR", "pos": [10.0, 2.0], "rot": 90, "label": "3/8\" Tee", "body_text": "3/8\"", "size": "3/8\"", "label_angle": -35},
+      "FLR_JMP_L": {"stencil": "hex_nipple_npt_sae45", "zone": "LOWER_BAR", "pos": [-10.0, 0.25], "place": {"above": "TEE_L", "gap": 0.75}, "rot": 270, "label": "3/8\" Flare", "size": "3/8\"", "label_angle": -35},
+      "FLR_JMP_R": {"stencil": "hex_nipple_npt_sae45", "zone": "LOWER_BAR", "pos": [10.0, 0.25], "place": {"above": "TEE_R", "gap": 0.75}, "rot": 270, "label": "3/8\" Flare", "size": "3/8\"", "label_angle": -35},
+      "FLR_OUT_L": {"stencil": "hex_nipple_npt_sae45", "zone": "LOWER_BAR", "pos": [-10.0, 3.75], "place": {"below": "TEE_L", "gap": 0.75}, "rot": 90, "label": "3/8\" Flare", "size": "3/8\"", "label_angle": -35},
+      "FLR_OUT_R": {"stencil": "hex_nipple_npt_sae45", "zone": "LOWER_BAR", "pos": [10.0, 3.75], "place": {"below": "TEE_R", "gap": 0.75}, "rot": 90, "label": "3/8\" Flare", "size": "3/8\"", "label_angle": -35},
+      "OUT_M2": {"stencil": "offpage_out", "zone": "LOWER_BAR", "pos": [-4.5, 7.0], "place": {"below": "FLR_OUT_L", "gap": 2.5, "dx": 5.5}, "label": "To Manifold #2"},
+      "OUT_M3": {"stencil": "offpage_out", "zone": "LOWER_BAR", "pos": [4.5, 7.0], "place": {"below": "FLR_OUT_R", "gap": 2.5, "dx": -5.5}, "flip_x": true, "label": "To Manifold #3"}
     },
     "nets": [
       {"id": "LP_SUPPLY_IN", "from": "TANK_IN.pin", "to": "FILT1.inlet", "style": "PIPE_SUPPLY_PRI"},
-      {"id": "HOSE_SUPPLY_MAIN", "from": "FLR_SUP1.outlet", "to": "FLR_REG_IN.outlet", "style": "HOSE_ASSY_SOLID", "waypoints": [[15.5, 10.25]], "label": "1/2\"x54\"", "size": "1/2\"", "cut_length": "54\"", "corner_radius": 12},
+      {"id": "HOSE_SUPPLY_MAIN", "from": "FLR_SUP1.outlet", "to": "FLR_REG_IN.outlet", "style": "HOSE_ASSY_SOLID", "waypoints": [[16.5, 10.5]], "label": "1/2\"x54\"", "size": "1/2\"", "cut_length": "54\"", "corner_radius": 12},
       {"id": "REG_GAUGE_JOINT", "from": "REG1.gauge", "to": "GAUGE1.stem", "style": "THREAD_GAP"},
       {"id": "REG_CRS_JOINT", "from": "NIP_REG_CRS.east", "to": "CRS_MAIN.north", "style": "THREAD_GAP"},
       {"id": "ARM_L_CRS_JOINT", "from": "BUSH_ARM_L.inlet", "to": "CRS_MAIN.west", "style": "THREAD_GAP"},
@@ -528,7 +528,7 @@ html, body {
   "solenoid_valve_no": {"size_cells": [1, 1], "ports": {"inlet": {"pos": [-20, 0], "dir": "W"}, "outlet": {"pos": [20, 0], "dir": "E"}, "coil": {"pos": [0, -20], "dir": "N", "optional": true}}, "primitives": [{"kind": "polygon", "points": [[-16, -8], [-16, 8], [0, 0]], "stroke": "ink", "fill": "paper", "stroke_width": 1.75}, {"kind": "polygon", "points": [[16, -8], [16, 8], [0, 0]], "stroke": "ink", "fill": "paper", "stroke_width": 1.75}, {"kind": "rect", "x": -9, "y": -18, "width": 18, "height": 10, "stroke": "ink", "fill": "paper", "stroke_width": 1.5}]},
   "solenoid_assy": {"size_cells": [1, 1], "upright_glyphs": [{"text": "S", "at": [0, 2], "font_size_px": 11}], "ports": {"inlet": {"pos": [-20, 0], "dir": "W"}, "outlet": {"pos": [20, 0], "dir": "E"}, "coil": {"pos": [0, -20], "dir": "N", "optional": true}}, "primitives": [{"kind": "rect", "x": -14, "y": -8, "width": 28, "height": 20, "stroke": "ink", "fill": "paper", "stroke_width": 1.75}, {"kind": "rect", "x": -10, "y": -18, "width": 20, "height": 10, "stroke": "ink", "fill": "paper", "stroke_width": 1.75}, {"kind": "line", "x1": -20, "y1": 0, "x2": -14, "y2": 0, "stroke": "ink", "fill": "none", "stroke_width": 2}, {"kind": "line", "x1": 14, "y1": 0, "x2": 20, "y2": 0, "stroke": "ink", "fill": "none", "stroke_width": 2}, {"kind": "line", "x1": 0, "y1": -20, "x2": 0, "y2": -18, "stroke": "ink", "fill": "none", "stroke_width": 1.5}]},
   "hex_nipple_npt": {"size_cells": [1, 1], "ports": {"west": {"pos": [-20, 0], "dir": "W"}, "east": {"pos": [20, 0], "dir": "E"}}, "primitives": [{"kind": "rect", "x": -18, "y": -6, "width": 12, "height": 12, "stroke": "ink", "fill": "paper", "stroke_width": 1.5}, {"kind": "rect", "x": 6, "y": -6, "width": 12, "height": 12, "stroke": "ink", "fill": "paper", "stroke_width": 1.5}, {"kind": "rect", "x": -6, "y": -11, "width": 12, "height": 22, "stroke": "ink", "fill": "paper", "stroke_width": 1.75}, {"kind": "line", "x1": -6, "y1": -5, "x2": 6, "y2": -5, "stroke": "ink", "fill": "none", "stroke_width": 1.25}, {"kind": "line", "x1": -6, "y1": 5, "x2": 6, "y2": 5, "stroke": "ink", "fill": "none", "stroke_width": 1.25}, {"kind": "line", "x1": -20, "y1": 0, "x2": -18, "y2": 0, "stroke": "ink", "fill": "none", "stroke_width": 1.75}, {"kind": "line", "x1": 18, "y1": 0, "x2": 20, "y2": 0, "stroke": "ink", "fill": "none", "stroke_width": 1.75}]},
-  "hex_nipple_npt_sae45": {"size_cells": [1, 1], "ports": {"inlet": {"pos": [-20, 0], "dir": "W"}, "outlet": {"pos": [20, 0], "dir": "E"}}, "primitives": [{"kind": "rect", "x": -18, "y": -6, "width": 12, "height": 12, "stroke": "ink", "fill": "paper", "stroke_width": 1.5}, {"kind": "rect", "x": -6, "y": -11, "width": 11, "height": 22, "stroke": "ink", "fill": "paper", "stroke_width": 1.75}, {"kind": "path", "d": "M 5 -8 L 14 -6 L 20 0 L 14 6 L 5 8 Z", "stroke": "ink", "fill": "paper", "stroke_width": 1.75}, {"kind": "path", "d": "M 8 -5 L 15 0 L 8 5", "stroke": "ink", "fill": "none", "stroke_width": 1.5}, {"kind": "path", "d": "M 12 -4 L 18 0 L 12 4", "stroke": "ink", "fill": "none", "stroke_width": 1.5}, {"kind": "line", "x1": -20, "y1": 0, "x2": -18, "y2": 0, "stroke": "ink", "fill": "none", "stroke_width": 1.75}]},
+  "hex_nipple_npt_sae45": {"size_cells": [1, 1], "ports": {"inlet": {"pos": [-20, 0], "dir": "W"}, "outlet": {"pos": [20, 0], "dir": "E"}}, "primitives": [{"kind": "rect", "x": -18, "y": -6, "width": 12, "height": 12, "stroke": "ink", "fill": "paper", "stroke_width": 1.5}, {"kind": "rect", "x": -6, "y": -11, "width": 11, "height": 22, "stroke": "ink", "fill": "paper", "stroke_width": 1.75}, {"kind": "line", "x1": -6, "y1": -5, "x2": 5, "y2": -5, "stroke": "ink", "fill": "none", "stroke_width": 1.25}, {"kind": "line", "x1": -6, "y1": 5, "x2": 5, "y2": 5, "stroke": "ink", "fill": "none", "stroke_width": 1.25}, {"kind": "path", "d": "M 5 -7.5 L 9 -7.5 L 13.5 0 L 9 7.5 L 5 7.5 Z", "stroke": "ink", "fill": "paper", "stroke_width": 1.75}, {"kind": "path", "d": "M 12 -7.5 L 16.5 0 L 12 7.5", "stroke": "ink", "fill": "none", "stroke_width": 1.5}, {"kind": "path", "d": "M 15.5 -6 L 20 0 L 15.5 6", "stroke": "ink", "fill": "none", "stroke_width": 1.5}, {"kind": "line", "x1": -20, "y1": 0, "x2": -18, "y2": 0, "stroke": "ink", "fill": "none", "stroke_width": 1.75}]},
   "reducing_hex_nipple_npt": {"size_cells": [1, 1], "ports": {"inlet": {"pos": [-20, 0], "dir": "W"}, "outlet": {"pos": [20, 0], "dir": "E"}}, "primitives": [{"kind": "rect", "x": -18, "y": -8, "width": 12, "height": 16, "stroke": "ink", "fill": "paper", "stroke_width": 1.5}, {"kind": "rect", "x": -6, "y": -12, "width": 12, "height": 24, "stroke": "ink", "fill": "paper", "stroke_width": 1.75}, {"kind": "rect", "x": 6, "y": -4.5, "width": 12, "height": 9, "stroke": "ink", "fill": "paper", "stroke_width": 1.5}, {"kind": "line", "x1": -20, "y1": 0, "x2": -18, "y2": 0, "stroke": "ink", "fill": "none", "stroke_width": 1.75}, {"kind": "line", "x1": 18, "y1": 0, "x2": 20, "y2": 0, "stroke": "ink", "fill": "none", "stroke_width": 1.75}]},
   "reducing_bushing_npt": {"size_cells": [1, 1], "ports": {"inlet": {"pos": [-20, 0], "dir": "W"}, "outlet": {"pos": [20, 0], "dir": "E"}}, "primitives": [{"kind": "path", "d": "M -18 -10 L 6 -10 L 6 -13 L 16 -13 L 16 -5 L 4 -5 L 4 5 L 16 5 L 16 13 L 6 13 L 6 10 L -18 10 Z", "stroke": "ink", "fill": "paper", "stroke_width": 1.75}, {"kind": "line", "x1": 6, "y1": -10, "x2": 6, "y2": 10, "stroke": "ink", "fill": "none", "stroke_width": 1.25}, {"kind": "line", "x1": -20, "y1": 0, "x2": -18, "y2": 0, "stroke": "ink", "fill": "none", "stroke_width": 1.75}, {"kind": "line", "x1": 16, "y1": 0, "x2": 20, "y2": 0, "stroke": "ink", "fill": "none", "stroke_width": 1.75}]},
   "filter_wye": {"size_cells": [1, 1], "ports": {"inlet": {"pos": [-20, 0], "dir": "W"}, "outlet": {"pos": [20, 0], "dir": "E"}, "blowdown": {"pos": [10, 20], "dir": "S", "optional": true}}, "primitives": [{"kind": "rect", "x": -16, "y": -6, "width": 32, "height": 12, "stroke": "ink", "fill": "paper", "stroke_width": 1.75}, {"kind": "polygon", "points": [[-4, 6], [6, 6], [14, 18], [4, 18]], "stroke": "ink", "fill": "paper", "stroke_width": 1.75}, {"kind": "line", "x1": -20, "y1": 0, "x2": -16, "y2": 0, "stroke": "ink", "fill": "none", "stroke_width": 1.75}, {"kind": "line", "x1": 16, "y1": 0, "x2": 20, "y2": 0, "stroke": "ink", "fill": "none", "stroke_width": 1.75}]},
@@ -981,7 +981,8 @@ html, body {
         const items = Array.isArray(rule.items) ? rule.items.filter((i) => comps[i]) : [];
         if (items.length === 0) { continue; }
         const connectStyle = rule.connect_style || null;
-        const gap = Math.max(0.5, rule.gap !== undefined ? Number(rule.gap) : (connectStyle ? 1.0 : 2.0));
+        const minGap = (connectStyle === "THREAD_GAP" || connectStyle === "THREAD_JOINT") ? 0.0 : 0.5;
+        const gap = Math.max(minGap, rule.gap !== undefined ? Number(rule.gap) : (connectStyle ? 1.0 : 2.0));
         let ax = 0;
         let ay = 0;
         if (Array.isArray(rule.at) && rule.at.length === 2) {

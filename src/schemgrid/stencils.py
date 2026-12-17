@@ -29,9 +29,13 @@ _VALID_ROTS: frozenset[int] = frozenset((0, 90, 180, 270))
 _VALID_PRIM_KINDS: frozenset[str] = frozenset(
     ("path", "rect", "circle", "ellipse", "line", "polyline", "polygon")
 )
+_FLARE_LEADOUT_KINDS: frozenset[str] = frozenset(("SAE45_M", "SAE45_SWIVEL", "HOSE_END"))
 
 _SPACE_RE = re.compile(r"\s+")
-_INCH_SUFFIX_RE = re.compile(r'(?:\s*(?:"|\'\')|(?:\s+|(?<=\d))(?:inches?|in\.?))+$', re.IGNORECASE)
+_INCH_SUFFIX_RE = re.compile(
+    r'(?:\s*(?:"|\'\')|(?:\s+|(?<=\d))(?:inch(?:es)?|in\.?))+$',
+    re.IGNORECASE,
+)
 _REDUCER_SPLIT_RE = re.compile(r"\s*[xX\u00d7]\s*")
 
 
@@ -941,19 +945,25 @@ def resolve_component_geometry(
         raw_x = _clean_zero(cx + scale * x2)
         raw_y = _clean_zero(cy + scale * y2)
         pdir = _transform_dir(pdef.dir, flip_x, flip_y, rot)
+        # Why not unscaled 20 px: scale < 1.0 fittings must preserve miniaturized sub-grid stubs (e.g. scale=0.5 -> 10 px).
+        lead_px = (
+            max(track, 2.0 * track * min(scale, 1.0))
+            if pdef.mate_kind in _FLARE_LEADOUT_KINDS
+            else track
+        )
 
         if pdir == "E":
-            ux = math.ceil((max(xmax, raw_x) + track - 1e-9) / track)
+            ux = math.ceil((max(xmax, raw_x) + lead_px - 1e-9) / track)
             uy = int(round(raw_y / track))
         elif pdir == "W":
-            ux = math.floor((min(xmin, raw_x) - track + 1e-9) / track)
+            ux = math.floor((min(xmin, raw_x) - lead_px + 1e-9) / track)
             uy = int(round(raw_y / track))
         elif pdir == "S":
             ux = int(round(raw_x / track))
-            uy = math.ceil((max(ymax, raw_y) + track - 1e-9) / track)
+            uy = math.ceil((max(ymax, raw_y) + lead_px - 1e-9) / track)
         else:
             ux = int(round(raw_x / track))
-            uy = math.floor((min(ymin, raw_y) - track + 1e-9) / track)
+            uy = math.floor((min(ymin, raw_y) - lead_px + 1e-9) / track)
 
         stub_px = (_clean_zero(ux * track), _clean_zero(uy * track))
 

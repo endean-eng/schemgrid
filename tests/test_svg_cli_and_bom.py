@@ -984,6 +984,7 @@ class TestSubprocessCliEntryAndExitCodes(unittest.TestCase):
 
             coll_spec = {
                 "schema_version": "0.1",
+                "title": "Collision Lint Test",
                 "components": {
                     "A": {"stencil": "fuse", "pos": [0.0, 0.0], "nc_ports": ["in", "out"]},
                     "B": {"stencil": "fuse", "pos": [0.0, 0.0], "nc_ports": ["in", "out"]},
@@ -999,6 +1000,7 @@ class TestSubprocessCliEntryAndExitCodes(unittest.TestCase):
 
             mate_spec = {
                 "schema_version": "0.1",
+                "title": "Mating Lint Test",
                 "components": {
                     "V1": {
                         "stencil": "ball_valve",
@@ -1061,6 +1063,21 @@ class TestSubprocessCliEntryAndExitCodes(unittest.TestCase):
                 main(["compile", str(clean_path), "--stencil-dir", str(tmp_dir / "missing_dir")]),
                 2,
             )
+
+    def test_root_shim_ignores_repo_root_pythonpath_shadowing(self) -> None:
+        env = os.environ.copy()
+        env["PYTHONPATH"] = f"{_REPO_ROOT}{os.pathsep}{_SRC_DIR}"
+        proc = subprocess.run(
+            [sys.executable, str(_REPO_ROOT / "schemgrid.py"), "catalog", "--json"],
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            env=env,
+            check=False,
+        )
+        self.assertEqual(proc.returncode, 0, proc.stderr)
+        payload = json.loads(proc.stdout)
+        self.assertIn("stencils", payload)
 
 
 if __name__ == "__main__":

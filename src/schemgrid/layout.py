@@ -319,17 +319,18 @@ def resolve_layout(
                 continue
 
             connect_style = rule.get("connect_style")
+            min_gap = 0.0 if connect_style in ("THREAD_GAP", "THREAD_JOINT") else 0.5
             gap = float(rule["gap"]) if "gap" in rule else (1.0 if connect_style else 2.0)
-            if gap < 0.5:
+            if gap < min_gap:
                 diags.append(
                     Diagnostic(
                         code="SCHEMA_INVALID",
                         severity="ERROR",
-                        message=f"Zone '{zone_id}' arrange gap {gap} is < 0.5; clamped to 0.5.",
+                        message=f"Zone '{zone_id}' arrange gap {gap} is < {min_gap}; clamped to {min_gap}.",
                         target_id=zone_id,
                     )
                 )
-                gap = 0.5
+                gap = min_gap
 
             if _has_pair(rule.get("at")):
                 ax, ay = snap_coord(rule["at"][0]), snap_coord(rule["at"][1])

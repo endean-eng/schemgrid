@@ -266,9 +266,9 @@
         {"kind": "rect", "x": -6.0, "y": -11.0, "width": 11.0, "height": 22.0, "stroke": "ink", "fill": "paper", "stroke_width": 1.75, "dasharray": null, "non_scaling_stroke": true},
         {"kind": "line", "x1": -6.0, "y1": -5.0, "x2": 5.0, "y2": -5.0, "stroke": "ink", "fill": "none", "stroke_width": 1.25, "dasharray": null, "non_scaling_stroke": true},
         {"kind": "line", "x1": -6.0, "y1": 5.0, "x2": 5.0, "y2": 5.0, "stroke": "ink", "fill": "none", "stroke_width": 1.25, "dasharray": null, "non_scaling_stroke": true},
-        {"kind": "path", "d": "M 5 -8 L 14 -6 L 20 0 L 14 6 L 5 8 Z", "stroke": "ink", "fill": "paper", "stroke_width": 1.75, "dasharray": null, "non_scaling_stroke": true},
-        {"kind": "path", "d": "M 8 -5 L 15 0 L 8 5", "stroke": "ink", "fill": "none", "stroke_width": 1.5, "dasharray": null, "non_scaling_stroke": true},
-        {"kind": "path", "d": "M 12 -4 L 18 0 L 12 4", "stroke": "ink", "fill": "none", "stroke_width": 1.5, "dasharray": null, "non_scaling_stroke": true},
+        {"kind": "path", "d": "M 5 -7.5 L 9 -7.5 L 13.5 0 L 9 7.5 L 5 7.5 Z", "stroke": "ink", "fill": "paper", "stroke_width": 1.75, "dasharray": null, "non_scaling_stroke": true},
+        {"kind": "path", "d": "M 12 -7.5 L 16.5 0 L 12 7.5", "stroke": "ink", "fill": "none", "stroke_width": 1.5, "dasharray": null, "non_scaling_stroke": true},
+        {"kind": "path", "d": "M 15.5 -6 L 20 0 L 15.5 6", "stroke": "ink", "fill": "none", "stroke_width": 1.5, "dasharray": null, "non_scaling_stroke": true},
         {"kind": "line", "x1": -20.0, "y1": 0.0, "x2": -18.0, "y2": 0.0, "stroke": "ink", "fill": "none", "stroke_width": 1.75, "dasharray": null, "non_scaling_stroke": true}
       ]
     },
