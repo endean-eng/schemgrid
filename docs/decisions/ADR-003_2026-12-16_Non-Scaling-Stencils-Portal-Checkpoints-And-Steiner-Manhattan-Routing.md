@@ -1,6 +1,6 @@
 # ADR-003: Non-Scaling Proportional Stencils, Portal Routing Checkpoints, and Sub-Grid Steiner Manhattan Routing
 
-* **Status:** Proposed
+* **Status:** Implemented
 * **Date:** 2026-12-16
 * **Author:** Elijah N. Dean, BSME (`endean-eng` / Dean Innovative Design LLC)
 * **Target Specification:** Declarative Technical Schematic Compiler (`v0.1.0` Stencil Geometry & Router Engine)

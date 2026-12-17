@@ -1,18 +1,17 @@
 # TOKENME_VERSION: 2.2
-# STATE_ROOT: e55cfd81
+# STATE_ROOT: 0618367c
 # ADR_COUNT: 8
 
 # === [PURPOSE] ===
 SYSTEM: schemgrid declarative technical schematic compiler, Manhattan router, and SVG linter.
-BOUNDARY: Package root (pyproject.toml, LICENSE, NOTICE), ADRs (ADR-001..ADR-008), src/schemgrid/ schema/expand/layout, and tests/.
-RUNTIME: Python >= 3.11 (Standard Library Only) [#sig:4e7310]
+BOUNDARY: Package root (pyproject.toml, LICENSE, NOTICE), ADRs (ADR-001..ADR-008), src/schemgrid/ schema/expand/layout/stencils/router/linter, and tests/.
+RUNTIME: Python >= 3.11 (Standard Library Only) [#sig:b8f649]
 
 # === [TOPOLOGY] ===
-# [SIG_DRIFT: Structural signature shifted (f3ae0b -> a24de0). Verify edge accuracy, then run `--ack` or delete [#sig:old] to re-lock.]
 pyproject.toml::project -> src/schemgrid/__init__.py::* : PEP 621 zero-dependency package root and CLI entry [#sig:3add8d]
 AGENTS.md::* -> .gitignore::* : Epistemic governance and repo ignore exclusions [#sig:7feea5]
 .gitignore::* -> .git::gitdir : Local ignore rules scoped to worktree gitdir [#sig:6520db]
-README.md::* -> AGENTS.md::* : Human architecture overview and dual-track governance entrypoint [#sig:f3ae0b]
+README.md::* -> AGENTS.md::* : Human architecture overview and dual-track governance entrypoint [#sig:ac68cb]
 src/schemgrid/schema.py::save_spec_atomic -> src/schemgrid/errors.py::SchemgridError : Atomic UTF-8 No-BOM I/O and validation diagnostics [#sig:fe62dd]
 src/schemgrid/expand.py::expand_templates -> src/schemgrid/errors.py::Diagnostic : Pre-layout template expansion and export alias errors [#sig:1f7959]
 src/schemgrid/layout.py::resolve_layout -> src/schemgrid/expand.py::expand_templates : Lazy template expansion before two-stage DAG layout [#sig:8c4181]
@@ -24,18 +23,21 @@ src/schemgrid/stencils.py::StencilRegistry -> src/schemgrid/svg_ingest.py::inges
 src/schemgrid/stencils.py::resolve_component_geometry -> src/schemgrid/layout.py::resolve_layout : Bidirectional flip_x/flip_y + rot + scale port stubs and upright glyphs [#sig:2e96d5]
 src/schemgrid/stencils.py::load_theme -> src/schemgrid/data/themes/default.json::* : Dual print/dark palettes and 0.0-default corner_radius_px line styles [#sig:22fa1d]
 tests/test_stencils_ingest_and_provenance.py::* -> src/schemgrid/stencils.py::resolve_component_geometry : Stdlib unittest verification of provenance, mirroring, parametric pins, and SVG ingest [#sig:8169dd]
+src/schemgrid/router.py::route_schematic -> src/schemgrid/stencils.py::resolve_component_geometry : Obstacle reservation, THREAD_GAP check, and Steiner Manhattan A* [#sig:9a4138]
+src/schemgrid/linter.py::place_labels_and_lint -> src/schemgrid/router.py::RoutingResult : Two-axis MATING_MISMATCH, spatial hash occlusion, and [N] badge fallback [#sig:55fdad]
+tests/test_router_mating_and_linter.py::* -> src/schemgrid/linter.py::place_labels_and_lint : Stdlib unittest verification of router, mating, and rotated labels [#sig:1d656f]
 
 # === [SHARDS] ===
 | Scope | Shard Mount Path | Trigger Reason | Files | Est. Tokens | Child `STATE_ROOT` |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| `src/` | `./src/TOKENME.src.txt` | `SYMBOL_COUNT(111)` | 16 | ~1481t | `68a0f7a7` |
+| `src/` | `./src/TOKENME.src.txt` | `SYMBOL_COUNT(159)` | 18 | ~2240t | `0a273712` |
 
 # === [ADRS] ===
 | Record ID | Date | Status & Supersession | Leaf Hash | Decision Artifact (`[RecordID]_[ISODate]_[TitleSlug].md`) |
 | :--- | :--- | :--- | :--- | :--- |
 | `ADR-001` | 2026-12-16 | Proposed | `3d3935` | `docs/decisions/ADR-001_2026-12-16_Zero-Dependency-Stdlib-Schematic-Compiler-And-Dual-Surface-Canvas.md` `[L1-L119]` |
 | `ADR-002` | 2026-12-16 | Implemented | `52a1da` | `docs/decisions/ADR-002_2026-12-16_Canonical-JSON-Schema-Zone-Relative-Coordinates-And-Live-Reflow.md` `[L1-L67]` |
-| `ADR-003` | 2026-12-16 | Proposed | `b378fa` | `docs/decisions/ADR-003_2026-12-16_Non-Scaling-Stencils-Portal-Checkpoints-And-Steiner-Manhattan-Routing.md` `[L1-L68]` |
+| `ADR-003` | 2026-12-16 | Implemented | `11942d` | `docs/decisions/ADR-003_2026-12-16_Non-Scaling-Stencils-Portal-Checkpoints-And-Steiner-Manhattan-Routing.md` `[L1-L68]` |
 | `ADR-004` | 2026-12-16 | Proposed | `d948ee` | `docs/decisions/ADR-004_2026-12-16_Schemgrid-Dual-CLI-Packaging-Subcommand-Surface-And-Color-Modes.md` `[L1-L134]` |
 | `ADR-005` | 2026-12-16 | Implemented | `a078fe` | `docs/decisions/ADR-005_2026-12-16_Multi-Domain-Scope-Parametric-Stencils-And-Apache-Output-Exception.md` `[L1-L70]` |
 | `ADR-006` | 2026-12-16 | Proposed | `2380bd` | `docs/decisions/ADR-006_2026-12-16_Virtual-Rail-Flags-Subassembly-Templates-Title-Blocks-And-BOM-Export.md` `[L1-L65]` |
@@ -50,7 +52,8 @@ tests/test_stencils_ingest_and_provenance.py::* -> src/schemgrid/stencils.py::re
 | `AGENTS.md` `[L1-L8]` | `GOVERNANCE` (<=78 B) | `3be030c6:fe92ec` | `secs=AGENTS.md — Agentic Governan, Epistemic State & Declarativ` | TOKENME v2.2 epistemic routing, triage, and sig-drift governance rules |
 | `LICENSE` `[L1-L209]` | `GOVERNANCE` (<=152 B) | `d7c33433:573180` | `license=[Apache License]` | Apache-2.0 license with Generated Diagram Output Clarification appendix |
 | `NOTICE` `[L1-L34]` | `GOVERNANCE` (<=78 B) | `cd61f09e:46d5b3` | `license=[schemgrid]` | Copyright notice, output clarification, and upstream stencil attributions |
-| `README.md` `[L1-L126]` | `SPEC_DOC` (<=130 B) | `1d5b6b66:715870` | `secs=schemgrid, Compiler Architecture & Pipe, Core Design Invariants, Repository Structure, Quickstart & Verification...` | [SIG_DRIFT: d8fb59->715870] Human architecture, pipeline Mermaid topology, CLI surface, and setup |
+| `README.md` `[L1-L129]` | `SPEC_DOC` (<=130 B) | `9a9e5fe1:35991d` | `secs=schemgrid, Compiler Architecture & Pipe, Core Design Invariants, Repository Structure, Quickstart & Verification...` | [SIG_DRIFT: 715870->35991d] Human architecture, pipeline Mermaid topology, CLI surface, and setup |
 | `pyproject.toml` `[L1-L24]` | `BUILD_CONFIG` (<=53 B) | `3379e0e7:7599d0` | `keys=[build-system, project, tool.setuptools]` | Zero-dep PEP 621 setuptools config; schemgrid CLI entry; stdlib only |
+| `tests/test_router_mating_and_linter.py` `[L1-L784]` | `TEST_SUITE` (<=187 B) | `c404acff:ee5929` | `classes=TestSteinerJunctionsAndCrossings(.test_steiner_t_dot_and_four_way_staggered_dual_t/0,.test_distinct_net_perpendicular_crossing_bridge_and_...` | [BOOTSTRAP_REQUIRED] |
 | `tests/test_schema_and_layout.py` `[L1-L664]` | `TEST_SUITE` (<=179 B) | `269c680a:dd07c1` | `classes=TestSchemaAndQuantization(.test_package_constants_and_quantization/0,.test_diagnostic_and_error_contract/0,.test_schema_validation_b...` | Stdlib unittest suite for schema, templates, docking, THREAD_GAP, ASCII |
-| `tests/test_stencils_ingest_and_provenance.py` `[L1-L623]` | `TEST_SUITE` (<=175 B) | `7ca870a4:527413` | `classes=TestThemesAndProvenance(.test_bundled_theme_palettes_metrics_and_opt_in_radii/0,.test_partial_theme_override_and_bom_rejection/0,...` | [BOOTSTRAP_REQUIRED] |
+| `tests/test_stencils_ingest_and_provenance.py` `[L1-L623]` | `TEST_SUITE` (<=175 B) | `7ca870a4:527413` | `classes=TestThemesAndProvenance(.test_bundled_theme_palettes_metrics_and_opt_in_radii/0,.test_partial_theme_override_and_bom_rejection/0,...` | Stdlib unittest suite for themes, provenance firewall, parametric pins, SVG ingest |

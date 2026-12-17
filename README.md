@@ -84,12 +84,15 @@ schemgrid/
 │       ├── stencils.py             # StencilRegistry, theme loader, mirroring & catalog
 │       ├── parametric.py           # Sub-grid 1..48-pin parametric stencil generators
 │       ├── svg_ingest.py           # Private .svg & .ports.json ingestion with XXE gate
+│       ├── router.py               # Corridor-first Steiner Manhattan A*, portals & rails
+│       ├── linter.py               # Two-axis MATING_MISMATCH & rotated label AABB linter
 │       └── data/
 │           ├── themes/default.json # Print/dark palettes & 0.0-default line presets
 │           └── stencils/           # Bundled 6-pack JSON stencils + PROVENANCE.json
 └── tests/
     ├── test_schema_and_layout.py               # Schema, template & layout unittest suite
-    └── test_stencils_ingest_and_provenance.py  # Provenance, mirroring, parametric & SVG tests
+    ├── test_stencils_ingest_and_provenance.py  # Provenance, mirroring, parametric & SVG tests
+    └── test_router_mating_and_linter.py        # Router, portal, mating & rotated-label tests
 ```
 
 ---

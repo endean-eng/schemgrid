@@ -1,15 +1,20 @@
 # TOKENME_VERSION: 2.2
-# STATE_ROOT: 68a0f7a7
+# STATE_ROOT: 0a273712
 # ADR_COUNT: 8
 
 # === [PURPOSE] ===
-# [BOOTSTRAP_REQUIRED: POPULATE_PURPOSE | SCOPE=src/ | MAX_BYTES=270 | Write 3 lines: SYSTEM:, BOUNDARY:, RUNTIME: then run `python tokenme-sync.py` to lock [#sig] and self-consume this prompt]
-SYSTEM: [BOOTSTRAP_REQUIRED]
-BOUNDARY: [BOOTSTRAP_REQUIRED]
-RUNTIME: Python (pyproject)
+SYSTEM: schemgrid core compiler, stencil/theme registry, parametric/SVG normalizer, router, and linter.
+BOUNDARY: src/schemgrid/*.py modules and bundled src/schemgrid/data/{stencils,themes}/*.json assets.
+RUNTIME: Python >= 3.11 (Standard Library Only) [#sig:906105]
 
 # === [TOPOLOGY] ===
-# [BOOTSTRAP_REQUIRED: POPULATE_TOPOLOGY | SCOPE=src/ | TARGET_EDGES=2..6 | MAX_BYTES=504 | Format: `<src_file>::<anchor> -> <dst_file>::<anchor> : <mechanism>`]
+src/schemgrid/layout.py::resolve_layout -> src/schemgrid/expand.py::expand_templates : Template expansion [#sig:8c4181]
+src/schemgrid/stencils.py::StencilRegistry -> src/schemgrid/parametric.py::build_parametric_stencil : 1..48-pin synthesis [#sig:52bbf1]
+src/schemgrid/stencils.py::StencilRegistry -> src/schemgrid/svg_ingest.py::ingest_custom_svg : Custom .svg ingest [#sig:25c933]
+src/schemgrid/stencils.py::load_theme -> src/schemgrid/data/themes/default.json::* : Theme and line presets [#sig:22fa1d]
+src/schemgrid/router.py::route_schematic -> src/schemgrid/layout.py::ResolvedLayout : Pre-indexed wall penalties and Steiner Manhattan A* [#sig:d925f5]
+src/schemgrid/linter.py::place_labels_and_lint -> src/schemgrid/router.py::partition_net_pins : Spatial hash grid, sweep-line zones, and two-axis mating [#sig:bf6f0d]
+src/schemgrid/linter.py::check_port_mating -> src/schemgrid/stencils.py::normalize_mate_size : Mating kind and nominal size compatibility [#sig:62880c]
 
 # === [FILES] ===
 | Path & Span | Archetype & Budget | Hash (`content:struct`) | Deterministic AST / Structural Signature | Declarative Role & Invariants |
@@ -18,15 +23,17 @@ RUNTIME: Python (pyproject)
 | `src/schemgrid/errors.py` `[L1-L51]` | `DOMAIN_CODE` (<=88 B) | `e2cd2718:cc05f7` | `classes=Diagnostic(.to_dict/0), SchemgridError(.__init__/4)` | Structured Diagnostic dataclass (exit 1) and SchemgridError (exit 2) |
 | `src/schemgrid/expand.py` `[L1-L272]` | `DOMAIN_CODE` (<=210 B) | `0894d4a8:ab4fcc` | `defs=expand_templates/1:100-272` | Pre-layout template expander with param substitution, overrides, exports |
 | `src/schemgrid/layout.py` `[L1-L904]` | `DOMAIN_CODE` (<=313 B) | `663d2fd9:176071` | `classes=ResolvedZone(.global_bounds/0), ResolvedLayout:49-59 ; defs=resolve_layout/3:226-753, apply_baked_coords/2:756-781, render_cropped_ascii/1:838-904` | 2-stage DAG layout, THREAD_GAP chaining, 524288.0 buckets, clean --bake |
-| `src/schemgrid/parametric.py` `[L1-L376]` | `DOMAIN_CODE` (<=243 B) | `a183f5c2:c45143` | `defs=is_parametric_stencil/1:44-46, build_parametric_stencil/2:279-376` | [BOOTSTRAP_REQUIRED] |
+| `src/schemgrid/linter.py` `[L1-L995]` | `DOMAIN_CODE` (<=323 B) | `15539625:d34ef7` | `classes=PlacedLabel:28-41, LegendEntry:45-52, LintReport(.ok/0,.error_count/0) ; defs=measure_rotated_text_box/5:233-252, check_port_mating/7:255-451, place_labels_and_lint/7:480-995` | [BOOTSTRAP_REQUIRED] |
+| `src/schemgrid/parametric.py` `[L1-L376]` | `DOMAIN_CODE` (<=243 B) | `a183f5c2:c45143` | `defs=is_parametric_stencil/1:44-46, build_parametric_stencil/2:279-376` | 1..48-pin 20px-pitch sub-grid parametric stencil builders across 6 families |
+| `src/schemgrid/router.py` `[L1-L1565]` | `DOMAIN_CODE` (<=358 B) | `d9ef3dd4:63fb5b` | `classes=ReservedBox:55-62, RoutedSegment(.length_px/0,.bbox_px/0), CrossingBridge:95-103, JunctionDot:107-114, RoutedNet:118-135, RoutingResult:139-148 ; defs=resolve_pin_ref/2:218-246, partition_net_pins/5:249-336, resolve_all_geometries/2:339-348, compute_chrome_boxes/4:392-524, r...` | [BOOTSTRAP_REQUIRED] |
 | `src/schemgrid/schema.py` `[L1-L1017]` | `DATA_SCHEMA` (<=274 B) | `db690687:20473a` | `defs=coord_to_subgrid/1:180-188, snap_coord/1:191-197, load_spec/1:200-229, validate_spec/1:496-813, dumps_canonical_spec/1:933-979, save_spec_atomic/2:982-1017` | Schema validator, 0.25 sub-grid snap (excl bool), LF wb+fsync atomic save |
-| `src/schemgrid/stencils.py` `[L1-L1141]` | `DOMAIN_CODE` (<=330 B) | `f57832a5:ffff61` | `classes=PortDef:39-47, UprightGlyph:51-56, ResolvedUprightGlyph:60-67, ResolvedPort:71-81, StencilDef:85-101, ResolvedComponentGeometry:105-119, LineStyleDef:123-134, ThemeDef:138-150, StencilRegistry[5m] ; defs=read_json_no_bom/3:199-207, normalize_mate_size/1...` | [BOOTSTRAP_REQUIRED] |
-| `src/schemgrid/svg_ingest.py` `[L1-L965]` | `DOMAIN_CODE` (<=315 B) | `1fab1d0d:0ba5d8` | `defs=ingest_custom_svg/2:718-965` | [BOOTSTRAP_REQUIRED] |
-| `src/schemgrid/data/stencils/PROVENANCE.json` `[L1-L15]` | `BUILD_CONFIG` (<=53 B) | `436dd1fb:713801` | `json_keys=[allowed_provenance, banned_substrings, external_private_tag]` | [BOOTSTRAP_REQUIRED] |
-| `src/schemgrid/data/stencils/control.json` `[L1-L72]` | `BUILD_CONFIG` (<=68 B) | `70517e58:4a816e` | `json_keys=[domain, provenance, stencils]` | [BOOTSTRAP_REQUIRED] |
-| `src/schemgrid/data/stencils/electrical.json` `[L1-L234]` | `BUILD_CONFIG` (<=113 B) | `8681cacd:924b61` | `json_keys=[domain, provenance, stencils]` | [BOOTSTRAP_REQUIRED] |
-| `src/schemgrid/data/stencils/hydraulics.json` `[L1-L209]` | `BUILD_CONFIG` (<=109 B) | `489bb4c7:bd94b6` | `json_keys=[domain, provenance, stencils]` | [BOOTSTRAP_REQUIRED] |
-| `src/schemgrid/data/stencils/plumbing.json` `[L1-L469]` | `BUILD_CONFIG` (<=140 B) | `4b8f4453:78ff28` | `json_keys=[domain, provenance, stencils]` | [BOOTSTRAP_REQUIRED] |
-| `src/schemgrid/data/stencils/portals.json` `[L1-L80]` | `BUILD_CONFIG` (<=70 B) | `08d20dd6:13b54f` | `json_keys=[domain, provenance, stencils]` | [BOOTSTRAP_REQUIRED] |
-| `src/schemgrid/data/stencils/rails.json` `[L1-L93]` | `BUILD_CONFIG` (<=78 B) | `edea6e6b:ab3418` | `json_keys=[domain, provenance, stencils]` | [BOOTSTRAP_REQUIRED] |
-| `src/schemgrid/data/themes/default.json` `[L1-L194]` | `BUILD_CONFIG` (<=105 B) | `44641f5d:747c5e` | `json_keys=[theme_id, palettes, metrics, line_styles]` | [BOOTSTRAP_REQUIRED] |
+| `src/schemgrid/stencils.py` `[L1-L1141]` | `DOMAIN_CODE` (<=330 B) | `f57832a5:ffff61` | `classes=PortDef:39-47, UprightGlyph:51-56, ResolvedUprightGlyph:60-67, ResolvedPort:71-81, StencilDef:85-101, ResolvedComponentGeometry:105-119, LineStyleDef:123-134, ThemeDef:138-150, StencilRegistry[5m] ; defs=read_json_no_bom/3:199-207, normalize_mate_size/1...` | StencilRegistry, provenance gate, theme loader, flip/rot/scale stubs, upright glyphs, catalog |
+| `src/schemgrid/svg_ingest.py` `[L1-L965]` | `DOMAIN_CODE` (<=315 B) | `1fab1d0d:0ba5d8` | `defs=ingest_custom_svg/2:718-965` | Stdlib ElementTree custom .svg normalizer with XXE/script gate, port:* markers, .ports.json |
+| `src/schemgrid/data/stencils/PROVENANCE.json` `[L1-L15]` | `BUILD_CONFIG` (<=53 B) | `436dd1fb:713801` | `json_keys=[allowed_provenance, banned_substrings, external_private_tag]` | Allowed provenance tags and banned-source policy |
+| `src/schemgrid/data/stencils/control.json` `[L1-L72]` | `BUILD_CONFIG` (<=68 B) | `70517e58:4a816e` | `json_keys=[domain, provenance, stencils]` | Bundled CAN bus termination, tee, shield, and sensor pack |
+| `src/schemgrid/data/stencils/electrical.json` `[L1-L234]` | `BUILD_CONFIG` (<=113 B) | `8681cacd:924b61` | `json_keys=[domain, provenance, stencils]` | Bundled IEC/IEEE DC source, switch, fuse, breaker, relay, solenoid, and load stencils |
+| `src/schemgrid/data/stencils/hydraulics.json` `[L1-L209]` | `BUILD_CONFIG` (<=109 B) | `489bb4c7:bd94b6` | `json_keys=[domain, provenance, stencils]` | Bundled ISO 1219 pump, reservoir, cylinder, motor, and 4/3 directional valve stencils |
+| `src/schemgrid/data/stencils/plumbing.json` `[L1-L469]` | `BUILD_CONFIG` (<=140 B) | `4b8f4453:78ff28` | `json_keys=[domain, provenance, stencils]` | Bundled monochrome valves, NPT/SAE-45 hex nipples, stepped reducers, tees, crosses, and gauges |
+| `src/schemgrid/data/stencils/portals.json` `[L1-L80]` | `BUILD_CONFIG` (<=70 B) | `08d20dd6:13b54f` | `json_keys=[domain, provenance, stencils]` | Bundled 4-slot grommet, bulkhead, conduit, and manifold portals |
+| `src/schemgrid/data/stencils/rails.json` `[L1-L93]` | `BUILD_CONFIG` (<=78 B) | `edea6e6b:ab3418` | `json_keys=[domain, provenance, stencils]` | Bundled chassis/earth ground, power, tank-drop, and off-page rail flags |
+| `src/schemgrid/data/themes/default.json` `[L1-L194]` | `BUILD_CONFIG` (<=105 B) | `44641f5d:747c5e` | `json_keys=[theme_id, palettes, metrics, line_styles]` | Default print/dark palettes, monospace metrics, and 16 named 0.0-radius line styles |
