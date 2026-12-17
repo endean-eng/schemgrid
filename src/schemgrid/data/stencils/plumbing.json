@@ -1,0 +1,469 @@
+{
+  "domain": "plumbing",
+  "provenance": "clean-room",
+  "stencils": {
+    "tank_vessel": {
+      "display_name": "Pressure Tank Vessel",
+      "domain": "plumbing",
+      "provenance": "clean-room",
+      "size_cells": [1.5, 2.0],
+      "ports": {
+        "outlet": {"pos": [0.0, -40.0], "dir": "N", "mate_kind": "NPT_F", "mate_size": null, "optional": false},
+        "fill": {"pos": [-30.0, -20.0], "dir": "W", "mate_kind": "NPT_F", "mate_size": null, "optional": true},
+        "drain": {"pos": [0.0, 40.0], "dir": "S", "mate_kind": "NPT_F", "mate_size": null, "optional": true}
+      },
+      "primitives": [
+        {"kind": "path", "d": "M -22 -24 A 22 12 0 0 1 22 -24 L 22 24 A 22 12 0 0 1 -22 24 Z", "stroke": "ink", "fill": "paper", "stroke_width": 2.0, "dasharray": null, "non_scaling_stroke": true},
+        {"kind": "line", "x1": 0.0, "y1": -40.0, "x2": 0.0, "y2": -36.0, "stroke": "ink", "fill": "none", "stroke_width": 2.0, "dasharray": null, "non_scaling_stroke": true},
+        {"kind": "line", "x1": -30.0, "y1": -20.0, "x2": -22.0, "y2": -20.0, "stroke": "ink", "fill": "none", "stroke_width": 1.75, "dasharray": null, "non_scaling_stroke": true},
+        {"kind": "line", "x1": 0.0, "y1": 36.0, "x2": 0.0, "y2": 40.0, "stroke": "ink", "fill": "none", "stroke_width": 1.75, "dasharray": null, "non_scaling_stroke": true},
+        {"kind": "line", "x1": -22.0, "y1": 0.0, "x2": 22.0, "y2": 0.0, "stroke": "ink", "fill": "none", "stroke_width": 1.25, "dasharray": "4,3", "non_scaling_stroke": true}
+      ]
+    },
+    "ball_valve": {
+      "display_name": "Ball Valve",
+      "domain": "plumbing",
+      "provenance": "clean-room",
+      "size_cells": [1.0, 1.0],
+      "ports": {
+        "inlet": {"pos": [-20.0, 0.0], "dir": "W", "mate_kind": "NPT_F", "mate_size": null, "optional": false},
+        "outlet": {"pos": [20.0, 0.0], "dir": "E", "mate_kind": "NPT_F", "mate_size": null, "optional": false}
+      },
+      "primitives": [
+        {"kind": "polygon", "points": [[-16.0, -10.0], [-16.0, 10.0], [0.0, 0.0]], "stroke": "ink", "fill": "paper", "stroke_width": 1.75, "dasharray": null, "non_scaling_stroke": true},
+        {"kind": "polygon", "points": [[16.0, -10.0], [16.0, 10.0], [0.0, 0.0]], "stroke": "ink", "fill": "paper", "stroke_width": 1.75, "dasharray": null, "non_scaling_stroke": true},
+        {"kind": "circle", "cx": 0.0, "cy": 0.0, "r": 5.0, "stroke": "ink", "fill": "paper", "stroke_width": 1.75, "dasharray": null, "non_scaling_stroke": true},
+        {"kind": "line", "x1": 0.0, "y1": -5.0, "x2": 0.0, "y2": -15.0, "stroke": "ink", "fill": "none", "stroke_width": 1.75, "dasharray": null, "non_scaling_stroke": true},
+        {"kind": "line", "x1": -8.0, "y1": -15.0, "x2": 8.0, "y2": -15.0, "stroke": "ink", "fill": "none", "stroke_width": 2.0, "dasharray": null, "non_scaling_stroke": true},
+        {"kind": "line", "x1": -20.0, "y1": 0.0, "x2": -16.0, "y2": 0.0, "stroke": "ink", "fill": "none", "stroke_width": 1.75, "dasharray": null, "non_scaling_stroke": true},
+        {"kind": "line", "x1": 16.0, "y1": 0.0, "x2": 20.0, "y2": 0.0, "stroke": "ink", "fill": "none", "stroke_width": 1.75, "dasharray": null, "non_scaling_stroke": true}
+      ]
+    },
+    "needle_valve": {
+      "display_name": "Needle Valve",
+      "domain": "plumbing",
+      "provenance": "clean-room",
+      "size_cells": [1.0, 1.0],
+      "ports": {
+        "inlet": {"pos": [-20.0, 0.0], "dir": "W", "mate_kind": "NPT_F", "mate_size": null, "optional": false},
+        "outlet": {"pos": [20.0, 0.0], "dir": "E", "mate_kind": "NPT_F", "mate_size": null, "optional": false}
+      },
+      "primitives": [
+        {"kind": "polygon", "points": [[-16.0, -9.0], [-16.0, 9.0], [0.0, 0.0]], "stroke": "ink", "fill": "paper", "stroke_width": 1.75, "dasharray": null, "non_scaling_stroke": true},
+        {"kind": "polygon", "points": [[16.0, -9.0], [16.0, 9.0], [0.0, 0.0]], "stroke": "ink", "fill": "paper", "stroke_width": 1.75, "dasharray": null, "non_scaling_stroke": true},
+        {"kind": "line", "x1": 0.0, "y1": -17.0, "x2": 0.0, "y2": -1.0, "stroke": "ink", "fill": "none", "stroke_width": 1.75, "dasharray": null, "non_scaling_stroke": true},
+        {"kind": "polygon", "points": [[-3.5, -10.0], [3.5, -10.0], [0.0, -1.0]], "stroke": "ink", "fill": "ink", "stroke_width": 1.25, "dasharray": null, "non_scaling_stroke": true},
+        {"kind": "line", "x1": -6.0, "y1": -17.0, "x2": 6.0, "y2": -17.0, "stroke": "ink", "fill": "none", "stroke_width": 1.75, "dasharray": null, "non_scaling_stroke": true},
+        {"kind": "line", "x1": -20.0, "y1": 0.0, "x2": -16.0, "y2": 0.0, "stroke": "ink", "fill": "none", "stroke_width": 1.75, "dasharray": null, "non_scaling_stroke": true},
+        {"kind": "line", "x1": 16.0, "y1": 0.0, "x2": 20.0, "y2": 0.0, "stroke": "ink", "fill": "none", "stroke_width": 1.75, "dasharray": null, "non_scaling_stroke": true}
+      ]
+    },
+    "globe_valve": {
+      "display_name": "Globe Valve",
+      "domain": "plumbing",
+      "provenance": "clean-room",
+      "size_cells": [1.0, 1.0],
+      "ports": {
+        "inlet": {"pos": [-20.0, 0.0], "dir": "W", "mate_kind": "NPT_F", "mate_size": null, "optional": false},
+        "outlet": {"pos": [20.0, 0.0], "dir": "E", "mate_kind": "NPT_F", "mate_size": null, "optional": false}
+      },
+      "primitives": [
+        {"kind": "polygon", "points": [[-16.0, -10.0], [-16.0, 10.0], [0.0, 0.0]], "stroke": "ink", "fill": "paper", "stroke_width": 1.75, "dasharray": null, "non_scaling_stroke": true},
+        {"kind": "polygon", "points": [[16.0, -10.0], [16.0, 10.0], [0.0, 0.0]], "stroke": "ink", "fill": "paper", "stroke_width": 1.75, "dasharray": null, "non_scaling_stroke": true},
+        {"kind": "circle", "cx": 0.0, "cy": 0.0, "r": 4.0, "stroke": "ink", "fill": "ink", "stroke_width": 1.5, "dasharray": null, "non_scaling_stroke": true},
+        {"kind": "line", "x1": 0.0, "y1": -4.0, "x2": 0.0, "y2": -15.0, "stroke": "ink", "fill": "none", "stroke_width": 1.75, "dasharray": null, "non_scaling_stroke": true},
+        {"kind": "line", "x1": -9.0, "y1": -15.0, "x2": 9.0, "y2": -15.0, "stroke": "ink", "fill": "none", "stroke_width": 2.0, "dasharray": null, "non_scaling_stroke": true},
+        {"kind": "line", "x1": -20.0, "y1": 0.0, "x2": -16.0, "y2": 0.0, "stroke": "ink", "fill": "none", "stroke_width": 1.75, "dasharray": null, "non_scaling_stroke": true},
+        {"kind": "line", "x1": 16.0, "y1": 0.0, "x2": 20.0, "y2": 0.0, "stroke": "ink", "fill": "none", "stroke_width": 1.75, "dasharray": null, "non_scaling_stroke": true}
+      ]
+    },
+    "check_valve": {
+      "display_name": "Check Valve",
+      "domain": "plumbing",
+      "provenance": "clean-room",
+      "size_cells": [1.0, 1.0],
+      "ports": {
+        "inlet": {"pos": [-20.0, 0.0], "dir": "W", "mate_kind": "NPT_F", "mate_size": null, "optional": false},
+        "outlet": {"pos": [20.0, 0.0], "dir": "E", "mate_kind": "NPT_F", "mate_size": null, "optional": false}
+      },
+      "primitives": [
+        {"kind": "line", "x1": -20.0, "y1": 0.0, "x2": -9.0, "y2": 0.0, "stroke": "ink", "fill": "none", "stroke_width": 1.75, "dasharray": null, "non_scaling_stroke": true},
+        {"kind": "polyline", "points": [[4.0, -11.0], [-9.0, 0.0], [4.0, 11.0]], "stroke": "ink", "fill": "none", "stroke_width": 2.0, "dasharray": null, "non_scaling_stroke": true},
+        {"kind": "circle", "cx": 4.0, "cy": 0.0, "r": 5.0, "stroke": "ink", "fill": "paper", "stroke_width": 1.75, "dasharray": null, "non_scaling_stroke": true},
+        {"kind": "line", "x1": 9.0, "y1": 0.0, "x2": 20.0, "y2": 0.0, "stroke": "ink", "fill": "none", "stroke_width": 1.75, "dasharray": null, "non_scaling_stroke": true}
+      ]
+    },
+    "excess_flow_valve": {
+      "display_name": "Excess Flow Check Valve",
+      "domain": "plumbing",
+      "provenance": "clean-room",
+      "size_cells": [1.0, 1.0],
+      "ports": {
+        "inlet": {"pos": [-20.0, 0.0], "dir": "W", "mate_kind": "NPT_M", "mate_size": null, "optional": false},
+        "outlet": {"pos": [20.0, 0.0], "dir": "E", "mate_kind": "NPT_F", "mate_size": null, "optional": false}
+      },
+      "primitives": [
+        {"kind": "rect", "x": -15.0, "y": -10.0, "width": 30.0, "height": 20.0, "stroke": "ink", "fill": "paper", "stroke_width": 1.75, "dasharray": null, "non_scaling_stroke": true},
+        {"kind": "line", "x1": -20.0, "y1": 0.0, "x2": -15.0, "y2": 0.0, "stroke": "ink", "fill": "none", "stroke_width": 1.75, "dasharray": null, "non_scaling_stroke": true},
+        {"kind": "line", "x1": 15.0, "y1": 0.0, "x2": 20.0, "y2": 0.0, "stroke": "ink", "fill": "none", "stroke_width": 1.75, "dasharray": null, "non_scaling_stroke": true},
+        {"kind": "polyline", "points": [[-11.0, -5.0], [-8.0, 5.0], [-5.0, -5.0], [-2.0, 5.0], [1.0, 0.0]], "stroke": "ink", "fill": "none", "stroke_width": 1.4, "dasharray": null, "non_scaling_stroke": true},
+        {"kind": "polygon", "points": [[1.0, -6.0], [1.0, 6.0], [9.0, 0.0]], "stroke": "ink", "fill": "paper", "stroke_width": 1.5, "dasharray": null, "non_scaling_stroke": true},
+        {"kind": "line", "x1": 9.0, "y1": -7.0, "x2": 9.0, "y2": 7.0, "stroke": "ink", "fill": "none", "stroke_width": 1.75, "dasharray": null, "non_scaling_stroke": true},
+        {"kind": "line", "x1": 4.0, "y1": -7.0, "x2": 13.0, "y2": -7.0, "stroke": "ink", "fill": "none", "stroke_width": 1.25, "dasharray": "2,2", "non_scaling_stroke": true}
+      ]
+    },
+    "relief_valve": {
+      "display_name": "Pressure Relief Valve",
+      "domain": "plumbing",
+      "provenance": "clean-room",
+      "size_cells": [1.0, 1.0],
+      "ports": {
+        "inlet": {"pos": [0.0, 20.0], "dir": "S", "mate_kind": "NPT_M", "mate_size": null, "optional": false},
+        "vent": {"pos": [20.0, 0.0], "dir": "E", "mate_kind": "NPT_F", "mate_size": null, "optional": true}
+      },
+      "primitives": [
+        {"kind": "polygon", "points": [[-8.0, 16.0], [8.0, 16.0], [0.0, 0.0]], "stroke": "ink", "fill": "paper", "stroke_width": 1.75, "dasharray": null, "non_scaling_stroke": true},
+        {"kind": "polygon", "points": [[16.0, -8.0], [16.0, 8.0], [0.0, 0.0]], "stroke": "ink", "fill": "paper", "stroke_width": 1.75, "dasharray": null, "non_scaling_stroke": true},
+        {"kind": "polyline", "points": [[0.0, 0.0], [-4.0, -4.0], [4.0, -8.0], [-4.0, -12.0], [4.0, -16.0], [0.0, -18.0]], "stroke": "ink", "fill": "none", "stroke_width": 1.5, "dasharray": null, "non_scaling_stroke": true},
+        {"kind": "line", "x1": 0.0, "y1": 16.0, "x2": 0.0, "y2": 20.0, "stroke": "ink", "fill": "none", "stroke_width": 1.75, "dasharray": null, "non_scaling_stroke": true},
+        {"kind": "line", "x1": 16.0, "y1": 0.0, "x2": 20.0, "y2": 0.0, "stroke": "ink", "fill": "none", "stroke_width": 1.75, "dasharray": null, "non_scaling_stroke": true}
+      ]
+    },
+    "pressure_regulator": {
+      "display_name": "ISO Pressure Regulator",
+      "domain": "plumbing",
+      "provenance": "clean-room",
+      "size_cells": [1.0, 1.0],
+      "ports": {
+        "inlet": {"pos": [-20.0, 0.0], "dir": "W", "mate_kind": "NPT_F", "mate_size": null, "optional": false},
+        "outlet": {"pos": [20.0, 0.0], "dir": "E", "mate_kind": "NPT_F", "mate_size": null, "optional": false},
+        "sense": {"pos": [0.0, -20.0], "dir": "N", "mate_kind": "NPT_F", "mate_size": null, "optional": true}
+      },
+      "primitives": [
+        {"kind": "polygon", "points": [[-16.0, -8.0], [-16.0, 8.0], [0.0, 0.0]], "stroke": "ink", "fill": "paper", "stroke_width": 1.75, "dasharray": null, "non_scaling_stroke": true},
+        {"kind": "polygon", "points": [[16.0, -8.0], [16.0, 8.0], [0.0, 0.0]], "stroke": "ink", "fill": "paper", "stroke_width": 1.75, "dasharray": null, "non_scaling_stroke": true},
+        {"kind": "path", "d": "M -10 -10 A 10 10 0 0 1 10 -10 Z", "stroke": "ink", "fill": "paper", "stroke_width": 1.75, "dasharray": null, "non_scaling_stroke": true},
+        {"kind": "line", "x1": 0.0, "y1": 0.0, "x2": 0.0, "y2": -10.0, "stroke": "ink", "fill": "none", "stroke_width": 1.5, "dasharray": null, "non_scaling_stroke": true},
+        {"kind": "polyline", "points": [[0.0, 2.0], [-3.0, 6.0], [3.0, 10.0], [-3.0, 14.0], [0.0, 17.0]], "stroke": "ink", "fill": "none", "stroke_width": 1.4, "dasharray": null, "non_scaling_stroke": true},
+        {"kind": "line", "x1": -20.0, "y1": 0.0, "x2": -16.0, "y2": 0.0, "stroke": "ink", "fill": "none", "stroke_width": 1.75, "dasharray": null, "non_scaling_stroke": true},
+        {"kind": "line", "x1": 16.0, "y1": 0.0, "x2": 20.0, "y2": 0.0, "stroke": "ink", "fill": "none", "stroke_width": 1.75, "dasharray": null, "non_scaling_stroke": true}
+      ]
+    },
+    "regulator_assy": {
+      "display_name": "Regulator Assembly Silhouette",
+      "domain": "plumbing",
+      "provenance": "clean-room",
+      "size_cells": [1.0, 1.0],
+      "upright_glyphs": [
+        {"text": "R", "at": [0.0, 0.0], "font_size_px": 11.0}
+      ],
+      "ports": {
+        "inlet": {"pos": [-20.0, 0.0], "dir": "W", "mate_kind": "NPT_F", "mate_size": null, "optional": false},
+        "outlet": {"pos": [20.0, 0.0], "dir": "E", "mate_kind": "NPT_F", "mate_size": null, "optional": false},
+        "gauge": {"pos": [0.0, -20.0], "dir": "N", "mate_kind": "NPT_F", "mate_size": null, "optional": true}
+      },
+      "primitives": [
+        {"kind": "rect", "x": -14.0, "y": -14.0, "width": 28.0, "height": 28.0, "stroke": "ink", "fill": "paper", "stroke_width": 1.75, "dasharray": null, "non_scaling_stroke": true},
+        {"kind": "circle", "cx": 0.0, "cy": 0.0, "r": 10.5, "stroke": "ink", "fill": "none", "stroke_width": 1.5, "dasharray": null, "non_scaling_stroke": true},
+        {"kind": "line", "x1": -20.0, "y1": 0.0, "x2": -14.0, "y2": 0.0, "stroke": "ink", "fill": "none", "stroke_width": 2.0, "dasharray": null, "non_scaling_stroke": true},
+        {"kind": "line", "x1": 14.0, "y1": 0.0, "x2": 20.0, "y2": 0.0, "stroke": "ink", "fill": "none", "stroke_width": 2.0, "dasharray": null, "non_scaling_stroke": true},
+        {"kind": "line", "x1": 0.0, "y1": -20.0, "x2": 0.0, "y2": -14.0, "stroke": "ink", "fill": "none", "stroke_width": 1.75, "dasharray": null, "non_scaling_stroke": true}
+      ]
+    },
+    "solenoid_valve_nc": {
+      "display_name": "Solenoid Valve (Normally Closed)",
+      "domain": "plumbing",
+      "provenance": "clean-room",
+      "size_cells": [1.0, 1.0],
+      "ports": {
+        "inlet": {"pos": [-20.0, 0.0], "dir": "W", "mate_kind": "NPT_F", "mate_size": null, "optional": false},
+        "outlet": {"pos": [20.0, 0.0], "dir": "E", "mate_kind": "NPT_F", "mate_size": null, "optional": false},
+        "coil": {"pos": [0.0, -20.0], "dir": "N", "mate_kind": "ELEC_PIN", "mate_size": null, "optional": true}
+      },
+      "primitives": [
+        {"kind": "polygon", "points": [[-16.0, -8.0], [-16.0, 8.0], [0.0, 0.0]], "stroke": "ink", "fill": "ink", "stroke_width": 1.5, "dasharray": null, "non_scaling_stroke": true},
+        {"kind": "polygon", "points": [[16.0, -8.0], [16.0, 8.0], [0.0, 0.0]], "stroke": "ink", "fill": "paper", "stroke_width": 1.75, "dasharray": null, "non_scaling_stroke": true},
+        {"kind": "rect", "x": -9.0, "y": -18.0, "width": 18.0, "height": 10.0, "stroke": "ink", "fill": "paper", "stroke_width": 1.5, "dasharray": null, "non_scaling_stroke": true},
+        {"kind": "line", "x1": -9.0, "y1": -8.0, "x2": 9.0, "y2": -18.0, "stroke": "ink", "fill": "none", "stroke_width": 1.25, "dasharray": null, "non_scaling_stroke": true},
+        {"kind": "line", "x1": 0.0, "y1": -8.0, "x2": 0.0, "y2": 0.0, "stroke": "ink", "fill": "none", "stroke_width": 1.5, "dasharray": null, "non_scaling_stroke": true},
+        {"kind": "polyline", "points": [[0.0, 2.0], [-3.0, 6.0], [3.0, 10.0], [-3.0, 14.0], [0.0, 17.0]], "stroke": "ink", "fill": "none", "stroke_width": 1.4, "dasharray": null, "non_scaling_stroke": true},
+        {"kind": "line", "x1": -20.0, "y1": 0.0, "x2": -16.0, "y2": 0.0, "stroke": "ink", "fill": "none", "stroke_width": 1.75, "dasharray": null, "non_scaling_stroke": true},
+        {"kind": "line", "x1": 16.0, "y1": 0.0, "x2": 20.0, "y2": 0.0, "stroke": "ink", "fill": "none", "stroke_width": 1.75, "dasharray": null, "non_scaling_stroke": true}
+      ]
+    },
+    "solenoid_valve_no": {
+      "display_name": "Solenoid Valve (Normally Open)",
+      "domain": "plumbing",
+      "provenance": "clean-room",
+      "size_cells": [1.0, 1.0],
+      "ports": {
+        "inlet": {"pos": [-20.0, 0.0], "dir": "W", "mate_kind": "NPT_F", "mate_size": null, "optional": false},
+        "outlet": {"pos": [20.0, 0.0], "dir": "E", "mate_kind": "NPT_F", "mate_size": null, "optional": false},
+        "coil": {"pos": [0.0, -20.0], "dir": "N", "mate_kind": "ELEC_PIN", "mate_size": null, "optional": true}
+      },
+      "primitives": [
+        {"kind": "polygon", "points": [[-16.0, -8.0], [-16.0, 8.0], [0.0, 0.0]], "stroke": "ink", "fill": "paper", "stroke_width": 1.75, "dasharray": null, "non_scaling_stroke": true},
+        {"kind": "polygon", "points": [[16.0, -8.0], [16.0, 8.0], [0.0, 0.0]], "stroke": "ink", "fill": "paper", "stroke_width": 1.75, "dasharray": null, "non_scaling_stroke": true},
+        {"kind": "rect", "x": -9.0, "y": -18.0, "width": 18.0, "height": 10.0, "stroke": "ink", "fill": "paper", "stroke_width": 1.5, "dasharray": null, "non_scaling_stroke": true},
+        {"kind": "line", "x1": -9.0, "y1": -8.0, "x2": 9.0, "y2": -18.0, "stroke": "ink", "fill": "none", "stroke_width": 1.25, "dasharray": null, "non_scaling_stroke": true},
+        {"kind": "line", "x1": 0.0, "y1": -8.0, "x2": 0.0, "y2": 0.0, "stroke": "ink", "fill": "none", "stroke_width": 1.5, "dasharray": null, "non_scaling_stroke": true},
+        {"kind": "line", "x1": -20.0, "y1": 0.0, "x2": -16.0, "y2": 0.0, "stroke": "ink", "fill": "none", "stroke_width": 1.75, "dasharray": null, "non_scaling_stroke": true},
+        {"kind": "line", "x1": 16.0, "y1": 0.0, "x2": 20.0, "y2": 0.0, "stroke": "ink", "fill": "none", "stroke_width": 1.75, "dasharray": null, "non_scaling_stroke": true}
+      ]
+    },
+    "solenoid_assy": {
+      "display_name": "Solenoid Valve Assembly Silhouette",
+      "domain": "plumbing",
+      "provenance": "clean-room",
+      "size_cells": [1.0, 1.0],
+      "upright_glyphs": [
+        {"text": "S", "at": [0.0, 2.0], "font_size_px": 11.0}
+      ],
+      "ports": {
+        "inlet": {"pos": [-20.0, 0.0], "dir": "W", "mate_kind": "NPT_F", "mate_size": null, "optional": false},
+        "outlet": {"pos": [20.0, 0.0], "dir": "E", "mate_kind": "NPT_F", "mate_size": null, "optional": false},
+        "coil": {"pos": [0.0, -20.0], "dir": "N", "mate_kind": "ELEC_PIN", "mate_size": null, "optional": true}
+      },
+      "primitives": [
+        {"kind": "rect", "x": -14.0, "y": -8.0, "width": 28.0, "height": 20.0, "stroke": "ink", "fill": "paper", "stroke_width": 1.75, "dasharray": null, "non_scaling_stroke": true},
+        {"kind": "rect", "x": -10.0, "y": -18.0, "width": 20.0, "height": 10.0, "stroke": "ink", "fill": "paper", "stroke_width": 1.75, "dasharray": null, "non_scaling_stroke": true},
+        {"kind": "line", "x1": -20.0, "y1": 0.0, "x2": -14.0, "y2": 0.0, "stroke": "ink", "fill": "none", "stroke_width": 2.0, "dasharray": null, "non_scaling_stroke": true},
+        {"kind": "line", "x1": 14.0, "y1": 0.0, "x2": 20.0, "y2": 0.0, "stroke": "ink", "fill": "none", "stroke_width": 2.0, "dasharray": null, "non_scaling_stroke": true},
+        {"kind": "line", "x1": 0.0, "y1": -20.0, "x2": 0.0, "y2": -18.0, "stroke": "ink", "fill": "none", "stroke_width": 1.5, "dasharray": null, "non_scaling_stroke": true}
+      ]
+    },
+    "hex_nipple_npt": {
+      "display_name": "Hex Nipple (NPT x NPT)",
+      "domain": "plumbing",
+      "provenance": "clean-room",
+      "size_cells": [1.0, 1.0],
+      "ports": {
+        "west": {"pos": [-20.0, 0.0], "dir": "W", "mate_kind": "NPT_M", "mate_size": null, "optional": false},
+        "east": {"pos": [20.0, 0.0], "dir": "E", "mate_kind": "NPT_M", "mate_size": null, "optional": false}
+      },
+      "primitives": [
+        {"kind": "rect", "x": -18.0, "y": -6.0, "width": 12.0, "height": 12.0, "stroke": "ink", "fill": "paper", "stroke_width": 1.5, "dasharray": null, "non_scaling_stroke": true},
+        {"kind": "rect", "x": 6.0, "y": -6.0, "width": 12.0, "height": 12.0, "stroke": "ink", "fill": "paper", "stroke_width": 1.5, "dasharray": null, "non_scaling_stroke": true},
+        {"kind": "rect", "x": -6.0, "y": -11.0, "width": 12.0, "height": 22.0, "stroke": "ink", "fill": "paper", "stroke_width": 1.75, "dasharray": null, "non_scaling_stroke": true},
+        {"kind": "line", "x1": -6.0, "y1": -5.0, "x2": 6.0, "y2": -5.0, "stroke": "ink", "fill": "none", "stroke_width": 1.25, "dasharray": null, "non_scaling_stroke": true},
+        {"kind": "line", "x1": -6.0, "y1": 5.0, "x2": 6.0, "y2": 5.0, "stroke": "ink", "fill": "none", "stroke_width": 1.25, "dasharray": null, "non_scaling_stroke": true},
+        {"kind": "line", "x1": -20.0, "y1": 0.0, "x2": -18.0, "y2": 0.0, "stroke": "ink", "fill": "none", "stroke_width": 1.75, "dasharray": null, "non_scaling_stroke": true},
+        {"kind": "line", "x1": 18.0, "y1": 0.0, "x2": 20.0, "y2": 0.0, "stroke": "ink", "fill": "none", "stroke_width": 1.75, "dasharray": null, "non_scaling_stroke": true}
+      ]
+    },
+    "hex_nipple_npt_sae45": {
+      "display_name": "Hex Nipple (NPT Male x SAE 45 Flare)",
+      "domain": "plumbing",
+      "provenance": "clean-room",
+      "size_cells": [1.0, 1.0],
+      "is_reducer": true,
+      "ports": {
+        "inlet": {"pos": [-20.0, 0.0], "dir": "W", "mate_kind": "NPT_M", "mate_size": null, "optional": false},
+        "outlet": {"pos": [20.0, 0.0], "dir": "E", "mate_kind": "SAE45_M", "mate_size": null, "optional": false}
+      },
+      "primitives": [
+        {"kind": "rect", "x": -18.0, "y": -6.0, "width": 12.0, "height": 12.0, "stroke": "ink", "fill": "paper", "stroke_width": 1.5, "dasharray": null, "non_scaling_stroke": true},
+        {"kind": "rect", "x": -6.0, "y": -11.0, "width": 11.0, "height": 22.0, "stroke": "ink", "fill": "paper", "stroke_width": 1.75, "dasharray": null, "non_scaling_stroke": true},
+        {"kind": "line", "x1": -6.0, "y1": -5.0, "x2": 5.0, "y2": -5.0, "stroke": "ink", "fill": "none", "stroke_width": 1.25, "dasharray": null, "non_scaling_stroke": true},
+        {"kind": "line", "x1": -6.0, "y1": 5.0, "x2": 5.0, "y2": 5.0, "stroke": "ink", "fill": "none", "stroke_width": 1.25, "dasharray": null, "non_scaling_stroke": true},
+        {"kind": "path", "d": "M 5 -8 L 14 -6 L 20 0 L 14 6 L 5 8 Z", "stroke": "ink", "fill": "paper", "stroke_width": 1.75, "dasharray": null, "non_scaling_stroke": true},
+        {"kind": "path", "d": "M 8 -5 L 15 0 L 8 5", "stroke": "ink", "fill": "none", "stroke_width": 1.5, "dasharray": null, "non_scaling_stroke": true},
+        {"kind": "path", "d": "M 12 -4 L 18 0 L 12 4", "stroke": "ink", "fill": "none", "stroke_width": 1.5, "dasharray": null, "non_scaling_stroke": true},
+        {"kind": "line", "x1": -20.0, "y1": 0.0, "x2": -18.0, "y2": 0.0, "stroke": "ink", "fill": "none", "stroke_width": 1.75, "dasharray": null, "non_scaling_stroke": true}
+      ]
+    },
+    "reducing_hex_nipple_npt": {
+      "display_name": "Reducing Hex Nipple (NPT)",
+      "domain": "plumbing",
+      "provenance": "clean-room",
+      "size_cells": [1.0, 1.0],
+      "is_reducer": true,
+      "ports": {
+        "inlet": {"pos": [-20.0, 0.0], "dir": "W", "mate_kind": "NPT_M", "mate_size": null, "optional": false},
+        "outlet": {"pos": [20.0, 0.0], "dir": "E", "mate_kind": "NPT_M", "mate_size": null, "optional": false}
+      },
+      "primitives": [
+        {"kind": "rect", "x": -18.0, "y": -8.0, "width": 12.0, "height": 16.0, "stroke": "ink", "fill": "paper", "stroke_width": 1.5, "dasharray": null, "non_scaling_stroke": true},
+        {"kind": "rect", "x": -6.0, "y": -12.0, "width": 12.0, "height": 24.0, "stroke": "ink", "fill": "paper", "stroke_width": 1.75, "dasharray": null, "non_scaling_stroke": true},
+        {"kind": "rect", "x": 6.0, "y": -4.5, "width": 12.0, "height": 9.0, "stroke": "ink", "fill": "paper", "stroke_width": 1.5, "dasharray": null, "non_scaling_stroke": true},
+        {"kind": "line", "x1": -6.0, "y1": -6.0, "x2": 6.0, "y2": -6.0, "stroke": "ink", "fill": "none", "stroke_width": 1.25, "dasharray": null, "non_scaling_stroke": true},
+        {"kind": "line", "x1": -6.0, "y1": 6.0, "x2": 6.0, "y2": 6.0, "stroke": "ink", "fill": "none", "stroke_width": 1.25, "dasharray": null, "non_scaling_stroke": true},
+        {"kind": "line", "x1": -20.0, "y1": 0.0, "x2": -18.0, "y2": 0.0, "stroke": "ink", "fill": "none", "stroke_width": 1.75, "dasharray": null, "non_scaling_stroke": true},
+        {"kind": "line", "x1": 18.0, "y1": 0.0, "x2": 20.0, "y2": 0.0, "stroke": "ink", "fill": "none", "stroke_width": 1.75, "dasharray": null, "non_scaling_stroke": true}
+      ]
+    },
+    "reducing_bushing_npt": {
+      "display_name": "Reducing Hex Bushing (NPT)",
+      "domain": "plumbing",
+      "provenance": "clean-room",
+      "size_cells": [1.0, 1.0],
+      "is_reducer": true,
+      "ports": {
+        "inlet": {"pos": [-20.0, 0.0], "dir": "W", "mate_kind": "NPT_M", "mate_size": null, "optional": false},
+        "outlet": {"pos": [20.0, 0.0], "dir": "E", "mate_kind": "NPT_F", "mate_size": null, "optional": false}
+      },
+      "primitives": [
+        {"kind": "path", "d": "M -18 -10 L 6 -10 L 6 -13 L 16 -13 L 16 -5 L 4 -5 L 4 5 L 16 5 L 16 13 L 6 13 L 6 10 L -18 10 Z", "stroke": "ink", "fill": "paper", "stroke_width": 1.75, "dasharray": null, "non_scaling_stroke": true},
+        {"kind": "line", "x1": 6.0, "y1": -10.0, "x2": 6.0, "y2": 10.0, "stroke": "ink", "fill": "none", "stroke_width": 1.25, "dasharray": null, "non_scaling_stroke": true},
+        {"kind": "line", "x1": -20.0, "y1": 0.0, "x2": -18.0, "y2": 0.0, "stroke": "ink", "fill": "none", "stroke_width": 1.75, "dasharray": null, "non_scaling_stroke": true},
+        {"kind": "line", "x1": 16.0, "y1": 0.0, "x2": 20.0, "y2": 0.0, "stroke": "ink", "fill": "none", "stroke_width": 1.75, "dasharray": null, "non_scaling_stroke": true}
+      ]
+    },
+    "filter_wye": {
+      "display_name": "Wye Strainer Filter",
+      "domain": "plumbing",
+      "provenance": "clean-room",
+      "size_cells": [1.0, 1.0],
+      "ports": {
+        "inlet": {"pos": [-20.0, 0.0], "dir": "W", "mate_kind": "NPT_F", "mate_size": null, "optional": false},
+        "outlet": {"pos": [20.0, 0.0], "dir": "E", "mate_kind": "NPT_F", "mate_size": null, "optional": false},
+        "blowdown": {"pos": [10.0, 20.0], "dir": "S", "mate_kind": "NPT_F", "mate_size": null, "optional": true}
+      },
+      "primitives": [
+        {"kind": "rect", "x": -16.0, "y": -6.0, "width": 32.0, "height": 12.0, "stroke": "ink", "fill": "paper", "stroke_width": 1.75, "dasharray": null, "non_scaling_stroke": true},
+        {"kind": "polygon", "points": [[-4.0, 6.0], [6.0, 6.0], [14.0, 18.0], [4.0, 18.0]], "stroke": "ink", "fill": "paper", "stroke_width": 1.75, "dasharray": null, "non_scaling_stroke": true},
+        {"kind": "line", "x1": 0.0, "y1": 6.0, "x2": 9.0, "y2": 18.0, "stroke": "ink", "fill": "none", "stroke_width": 1.5, "dasharray": "3,2", "non_scaling_stroke": true},
+        {"kind": "line", "x1": -20.0, "y1": 0.0, "x2": -16.0, "y2": 0.0, "stroke": "ink", "fill": "none", "stroke_width": 1.75, "dasharray": null, "non_scaling_stroke": true},
+        {"kind": "line", "x1": 16.0, "y1": 0.0, "x2": 20.0, "y2": 0.0, "stroke": "ink", "fill": "none", "stroke_width": 1.75, "dasharray": null, "non_scaling_stroke": true},
+        {"kind": "line", "x1": 10.0, "y1": 18.0, "x2": 10.0, "y2": 20.0, "stroke": "ink", "fill": "none", "stroke_width": 1.75, "dasharray": null, "non_scaling_stroke": true}
+      ]
+    },
+    "tee_fitting": {
+      "display_name": "Pipe Tee Fitting",
+      "domain": "plumbing",
+      "provenance": "clean-room",
+      "size_cells": [1.0, 1.0],
+      "has_body_text": true,
+      "ports": {
+        "west": {"pos": [-20.0, 0.0], "dir": "W", "mate_kind": "NPT_F", "mate_size": null, "optional": false},
+        "east": {"pos": [20.0, 0.0], "dir": "E", "mate_kind": "NPT_F", "mate_size": null, "optional": false},
+        "branch": {"pos": [0.0, 20.0], "dir": "S", "mate_kind": "NPT_F", "mate_size": null, "optional": false}
+      },
+      "primitives": [
+        {"kind": "path", "d": "M -18 -8 L 18 -8 L 18 8 L 8 8 L 8 18 L -8 18 L -8 8 L -18 8 Z", "stroke": "ink", "fill": "paper", "stroke_width": 1.75, "dasharray": null, "non_scaling_stroke": true},
+        {"kind": "line", "x1": -20.0, "y1": 0.0, "x2": -18.0, "y2": 0.0, "stroke": "ink", "fill": "none", "stroke_width": 1.75, "dasharray": null, "non_scaling_stroke": true},
+        {"kind": "line", "x1": 18.0, "y1": 0.0, "x2": 20.0, "y2": 0.0, "stroke": "ink", "fill": "none", "stroke_width": 1.75, "dasharray": null, "non_scaling_stroke": true},
+        {"kind": "line", "x1": 0.0, "y1": 18.0, "x2": 0.0, "y2": 20.0, "stroke": "ink", "fill": "none", "stroke_width": 1.75, "dasharray": null, "non_scaling_stroke": true}
+      ]
+    },
+    "elbow_fitting": {
+      "display_name": "90-Degree Pipe Elbow",
+      "domain": "plumbing",
+      "provenance": "clean-room",
+      "size_cells": [1.0, 1.0],
+      "ports": {
+        "inlet": {"pos": [-20.0, 0.0], "dir": "W", "mate_kind": "NPT_F", "mate_size": null, "optional": false},
+        "outlet": {"pos": [0.0, 20.0], "dir": "S", "mate_kind": "NPT_F", "mate_size": null, "optional": false}
+      },
+      "primitives": [
+        {"kind": "path", "d": "M -18 -8 L 0 -8 A 8 8 0 0 1 8 0 L 8 18 L -8 18 L -8 8 L -18 8 Z", "stroke": "ink", "fill": "paper", "stroke_width": 1.75, "dasharray": null, "non_scaling_stroke": true},
+        {"kind": "line", "x1": -20.0, "y1": 0.0, "x2": -18.0, "y2": 0.0, "stroke": "ink", "fill": "none", "stroke_width": 1.75, "dasharray": null, "non_scaling_stroke": true},
+        {"kind": "line", "x1": 0.0, "y1": 18.0, "x2": 0.0, "y2": 20.0, "stroke": "ink", "fill": "none", "stroke_width": 1.75, "dasharray": null, "non_scaling_stroke": true}
+      ]
+    },
+    "cross_fitting": {
+      "display_name": "4-Way Pipe Cross",
+      "domain": "plumbing",
+      "provenance": "clean-room",
+      "size_cells": [1.0, 1.0],
+      "has_body_text": true,
+      "ports": {
+        "north": {"pos": [0.0, -20.0], "dir": "N", "mate_kind": "NPT_F", "mate_size": null, "optional": false},
+        "south": {"pos": [0.0, 20.0], "dir": "S", "mate_kind": "NPT_F", "mate_size": null, "optional": false},
+        "west": {"pos": [-20.0, 0.0], "dir": "W", "mate_kind": "NPT_F", "mate_size": null, "optional": false},
+        "east": {"pos": [20.0, 0.0], "dir": "E", "mate_kind": "NPT_F", "mate_size": null, "optional": false}
+      },
+      "primitives": [
+        {"kind": "path", "d": "M -8 -18 L 8 -18 L 8 -8 L 18 -8 L 18 8 L 8 8 L 8 18 L -8 18 L -8 8 L -18 8 L -18 -8 L -8 -8 Z", "stroke": "ink", "fill": "paper", "stroke_width": 1.75, "dasharray": null, "non_scaling_stroke": true},
+        {"kind": "line", "x1": 0.0, "y1": -20.0, "x2": 0.0, "y2": -18.0, "stroke": "ink", "fill": "none", "stroke_width": 1.75, "dasharray": null, "non_scaling_stroke": true},
+        {"kind": "line", "x1": 0.0, "y1": 18.0, "x2": 0.0, "y2": 20.0, "stroke": "ink", "fill": "none", "stroke_width": 1.75, "dasharray": null, "non_scaling_stroke": true},
+        {"kind": "line", "x1": -20.0, "y1": 0.0, "x2": -18.0, "y2": 0.0, "stroke": "ink", "fill": "none", "stroke_width": 1.75, "dasharray": null, "non_scaling_stroke": true},
+        {"kind": "line", "x1": 18.0, "y1": 0.0, "x2": 20.0, "y2": 0.0, "stroke": "ink", "fill": "none", "stroke_width": 1.75, "dasharray": null, "non_scaling_stroke": true}
+      ]
+    },
+    "npt_union": {
+      "display_name": "NPT Pipe Union",
+      "domain": "plumbing",
+      "provenance": "clean-room",
+      "size_cells": [1.0, 1.0],
+      "ports": {
+        "inlet": {"pos": [-20.0, 0.0], "dir": "W", "mate_kind": "NPT_F", "mate_size": null, "optional": false},
+        "outlet": {"pos": [20.0, 0.0], "dir": "E", "mate_kind": "NPT_F", "mate_size": null, "optional": false}
+      },
+      "primitives": [
+        {"kind": "rect", "x": -16.0, "y": -6.0, "width": 32.0, "height": 12.0, "stroke": "ink", "fill": "paper", "stroke_width": 1.5, "dasharray": null, "non_scaling_stroke": true},
+        {"kind": "line", "x1": -6.0, "y1": -13.0, "x2": -6.0, "y2": 13.0, "stroke": "ink", "fill": "none", "stroke_width": 2.0, "dasharray": null, "non_scaling_stroke": true},
+        {"kind": "line", "x1": 0.0, "y1": -15.0, "x2": 0.0, "y2": 15.0, "stroke": "ink", "fill": "none", "stroke_width": 2.5, "dasharray": null, "non_scaling_stroke": true},
+        {"kind": "line", "x1": 6.0, "y1": -13.0, "x2": 6.0, "y2": 13.0, "stroke": "ink", "fill": "none", "stroke_width": 2.0, "dasharray": null, "non_scaling_stroke": true},
+        {"kind": "line", "x1": -20.0, "y1": 0.0, "x2": -16.0, "y2": 0.0, "stroke": "ink", "fill": "none", "stroke_width": 1.75, "dasharray": null, "non_scaling_stroke": true},
+        {"kind": "line", "x1": 16.0, "y1": 0.0, "x2": 20.0, "y2": 0.0, "stroke": "ink", "fill": "none", "stroke_width": 1.75, "dasharray": null, "non_scaling_stroke": true}
+      ]
+    },
+    "dial_gauge": {
+      "display_name": "Dial Pressure Gauge",
+      "domain": "plumbing",
+      "provenance": "clean-room",
+      "size_cells": [1.0, 1.0],
+      "ports": {
+        "inlet": {"pos": [0.0, 20.0], "dir": "S", "mate_kind": "NPT_M", "mate_size": null, "optional": false}
+      },
+      "primitives": [
+        {"kind": "circle", "cx": 0.0, "cy": -4.0, "r": 13.0, "stroke": "ink", "fill": "paper", "stroke_width": 1.75, "dasharray": null, "non_scaling_stroke": true},
+        {"kind": "line", "x1": -5.0, "y1": 1.0, "x2": 6.0, "y2": -10.0, "stroke": "ink", "fill": "none", "stroke_width": 1.75, "dasharray": null, "non_scaling_stroke": true},
+        {"kind": "polygon", "points": [[6.0, -10.0], [1.5, -9.0], [5.0, -5.5]], "stroke": "ink", "fill": "ink", "stroke_width": 1.0, "dasharray": null, "non_scaling_stroke": true},
+        {"kind": "line", "x1": 0.0, "y1": 9.0, "x2": 0.0, "y2": 20.0, "stroke": "ink", "fill": "none", "stroke_width": 2.0, "dasharray": null, "non_scaling_stroke": true}
+      ]
+    },
+    "stemmed_gauge": {
+      "display_name": "Stemmed Pressure Gauge",
+      "domain": "plumbing",
+      "provenance": "clean-room",
+      "size_cells": [1.0, 1.0],
+      "upright_glyphs": [
+        {"text": "G", "at": [0.0, -3.0], "font_size_px": 11.0}
+      ],
+      "ports": {
+        "stem": {"pos": [0.0, 20.0], "dir": "S", "mate_kind": "NPT_M", "mate_size": null, "optional": false}
+      },
+      "primitives": [
+        {"kind": "circle", "cx": 0.0, "cy": -3.0, "r": 13.0, "stroke": "ink", "fill": "paper", "stroke_width": 1.75, "dasharray": null, "non_scaling_stroke": true},
+        {"kind": "circle", "cx": 0.0, "cy": -3.0, "r": 10.0, "stroke": "ink", "fill": "none", "stroke_width": 1.25, "dasharray": null, "non_scaling_stroke": true},
+        {"kind": "rect", "x": -4.0, "y": 10.0, "width": 8.0, "height": 5.0, "stroke": "ink", "fill": "paper", "stroke_width": 1.5, "dasharray": null, "non_scaling_stroke": true},
+        {"kind": "line", "x1": 0.0, "y1": 15.0, "x2": 0.0, "y2": 20.0, "stroke": "ink", "fill": "none", "stroke_width": 2.0, "dasharray": null, "non_scaling_stroke": true}
+      ]
+    },
+    "strainer_filter": {
+      "display_name": "Inline Strainer Filter",
+      "domain": "plumbing",
+      "provenance": "clean-room",
+      "size_cells": [1.0, 1.0],
+      "ports": {
+        "inlet": {"pos": [-20.0, 0.0], "dir": "W", "mate_kind": "NPT_F", "mate_size": null, "optional": false},
+        "outlet": {"pos": [20.0, 0.0], "dir": "E", "mate_kind": "NPT_F", "mate_size": null, "optional": false}
+      },
+      "primitives": [
+        {"kind": "polygon", "points": [[-16.0, 0.0], [0.0, -13.0], [16.0, 0.0], [0.0, 13.0]], "stroke": "ink", "fill": "paper", "stroke_width": 1.75, "dasharray": null, "non_scaling_stroke": true},
+        {"kind": "line", "x1": 0.0, "y1": -13.0, "x2": 0.0, "y2": 13.0, "stroke": "ink", "fill": "none", "stroke_width": 1.5, "dasharray": "3,2", "non_scaling_stroke": true},
+        {"kind": "line", "x1": -20.0, "y1": 0.0, "x2": -16.0, "y2": 0.0, "stroke": "ink", "fill": "none", "stroke_width": 1.75, "dasharray": null, "non_scaling_stroke": true},
+        {"kind": "line", "x1": 16.0, "y1": 0.0, "x2": 20.0, "y2": 0.0, "stroke": "ink", "fill": "none", "stroke_width": 1.75, "dasharray": null, "non_scaling_stroke": true}
+      ]
+    },
+    "spray_burner_nozzle": {
+      "display_name": "Spray / Burner Nozzle",
+      "domain": "plumbing",
+      "provenance": "clean-room",
+      "size_cells": [1.0, 1.0],
+      "ports": {
+        "inlet": {"pos": [-20.0, 0.0], "dir": "W", "mate_kind": "NPT_M", "mate_size": null, "optional": false},
+        "spray": {"pos": [20.0, 0.0], "dir": "E", "mate_kind": null, "mate_size": null, "optional": true}
+      },
+      "primitives": [
+        {"kind": "polygon", "points": [[-16.0, -8.0], [4.0, -3.0], [4.0, 3.0], [-16.0, 8.0]], "stroke": "ink", "fill": "paper", "stroke_width": 1.75, "dasharray": null, "non_scaling_stroke": true},
+        {"kind": "line", "x1": -20.0, "y1": 0.0, "x2": -16.0, "y2": 0.0, "stroke": "ink", "fill": "none", "stroke_width": 1.75, "dasharray": null, "non_scaling_stroke": true},
+        {"kind": "line", "x1": 7.0, "y1": -3.0, "x2": 18.0, "y2": -10.0, "stroke": "ink", "fill": "none", "stroke_width": 1.5, "dasharray": "3,2", "non_scaling_stroke": true},
+        {"kind": "line", "x1": 7.0, "y1": 0.0, "x2": 20.0, "y2": 0.0, "stroke": "ink", "fill": "none", "stroke_width": 1.5, "dasharray": "3,2", "non_scaling_stroke": true},
+        {"kind": "line", "x1": 7.0, "y1": 3.0, "x2": 18.0, "y2": 10.0, "stroke": "ink", "fill": "none", "stroke_width": 1.5, "dasharray": "3,2", "non_scaling_stroke": true}
+      ]
+    }
+  }
+}

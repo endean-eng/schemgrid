@@ -1,6 +1,6 @@
 # ADR-005: Multi-Domain `v0.1` Discipline Scope, Parametric $N$-Pin Stencils, and Apache-2.0 Stencil Provenance & Output Exception
 
-* **Status:** Proposed
+* **Status:** Implemented
 * **Date:** 2026-12-16
 * **Author:** Elijah N. Dean, BSME (`endean-eng` / Dean Innovative Design LLC)
 * **Target Specification:** `schemgrid` Declarative Technical Schematic Compiler (`v0.1.0` Stencil Library & Licensing Governance)

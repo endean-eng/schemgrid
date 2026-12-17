@@ -80,9 +80,16 @@ schemgrid/
 │       ├── errors.py               # Structured Diagnostic records & SchemgridError
 │       ├── schema.py               # .schematic.json validation, quantization & atomic I/O
 │       ├── expand.py               # Pre-layout sub-assembly template expansion
-│       └── layout.py               # Two-stage DAG layout, THREAD_GAP chaining & ASCII maps
+│       ├── layout.py               # Two-stage DAG layout, THREAD_GAP chaining & ASCII maps
+│       ├── stencils.py             # StencilRegistry, theme loader, mirroring & catalog
+│       ├── parametric.py           # Sub-grid 1..48-pin parametric stencil generators
+│       ├── svg_ingest.py           # Private .svg & .ports.json ingestion with XXE gate
+│       └── data/
+│           ├── themes/default.json # Print/dark palettes & 0.0-default line presets
+│           └── stencils/           # Bundled 6-pack JSON stencils + PROVENANCE.json
 └── tests/
-    └── test_schema_and_layout.py   # Stdlib unittest verification suite
+    ├── test_schema_and_layout.py               # Schema, template & layout unittest suite
+    └── test_stencils_ingest_and_provenance.py  # Provenance, mirroring, parametric & SVG tests
 ```
 
 ---

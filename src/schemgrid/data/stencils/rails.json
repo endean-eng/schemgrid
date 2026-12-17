@@ -1,0 +1,93 @@
+{
+  "domain": "rails",
+  "provenance": "clean-room",
+  "stencils": {
+    "gnd_chassis": {
+      "display_name": "Chassis Ground Flag",
+      "domain": "rails",
+      "provenance": "clean-room",
+      "size_cells": [0.5, 0.5],
+      "is_rail_flag": true,
+      "ports": {
+        "pin": {"pos": [0.0, -10.0], "dir": "N", "mate_kind": "ELEC_PIN", "mate_size": null, "optional": false}
+      },
+      "primitives": [
+        {"kind": "line", "x1": 0.0, "y1": -10.0, "x2": 0.0, "y2": 2.0, "stroke": "ink", "fill": "none", "stroke_width": 1.75, "dasharray": null, "non_scaling_stroke": true},
+        {"kind": "line", "x1": -8.0, "y1": 2.0, "x2": 8.0, "y2": 2.0, "stroke": "ink", "fill": "none", "stroke_width": 2.0, "dasharray": null, "non_scaling_stroke": true},
+        {"kind": "line", "x1": -7.0, "y1": 2.0, "x2": -10.0, "y2": 9.0, "stroke": "ink", "fill": "none", "stroke_width": 1.5, "dasharray": null, "non_scaling_stroke": true},
+        {"kind": "line", "x1": 0.0, "y1": 2.0, "x2": -3.0, "y2": 9.0, "stroke": "ink", "fill": "none", "stroke_width": 1.5, "dasharray": null, "non_scaling_stroke": true},
+        {"kind": "line", "x1": 7.0, "y1": 2.0, "x2": 4.0, "y2": 9.0, "stroke": "ink", "fill": "none", "stroke_width": 1.5, "dasharray": null, "non_scaling_stroke": true}
+      ]
+    },
+    "gnd_earth": {
+      "display_name": "Earth Ground Flag",
+      "domain": "rails",
+      "provenance": "clean-room",
+      "size_cells": [0.5, 0.5],
+      "is_rail_flag": true,
+      "ports": {
+        "pin": {"pos": [0.0, -10.0], "dir": "N", "mate_kind": "ELEC_PIN", "mate_size": null, "optional": false}
+      },
+      "primitives": [
+        {"kind": "line", "x1": 0.0, "y1": -10.0, "x2": 0.0, "y2": 0.0, "stroke": "ink", "fill": "none", "stroke_width": 1.75, "dasharray": null, "non_scaling_stroke": true},
+        {"kind": "line", "x1": -9.0, "y1": 0.0, "x2": 9.0, "y2": 0.0, "stroke": "ink", "fill": "none", "stroke_width": 2.0, "dasharray": null, "non_scaling_stroke": true},
+        {"kind": "line", "x1": -6.0, "y1": 4.5, "x2": 6.0, "y2": 4.5, "stroke": "ink", "fill": "none", "stroke_width": 1.75, "dasharray": null, "non_scaling_stroke": true},
+        {"kind": "line", "x1": -3.0, "y1": 9.0, "x2": 3.0, "y2": 9.0, "stroke": "ink", "fill": "none", "stroke_width": 1.5, "dasharray": null, "non_scaling_stroke": true}
+      ]
+    },
+    "pwr_rail_flag": {
+      "display_name": "Power Rail Flag",
+      "domain": "rails",
+      "provenance": "clean-room",
+      "size_cells": [0.5, 0.5],
+      "is_rail_flag": true,
+      "ports": {
+        "pin": {"pos": [0.0, 10.0], "dir": "S", "mate_kind": "ELEC_PIN", "mate_size": null, "optional": false}
+      },
+      "primitives": [
+        {"kind": "line", "x1": 0.0, "y1": 10.0, "x2": 0.0, "y2": -2.0, "stroke": "ink", "fill": "none", "stroke_width": 1.75, "dasharray": null, "non_scaling_stroke": true},
+        {"kind": "polygon", "points": [[0.0, -9.0], [-7.0, -1.0], [7.0, -1.0]], "stroke": "ink", "fill": "paper", "stroke_width": 1.75, "dasharray": null, "non_scaling_stroke": true}
+      ]
+    },
+    "hyd_tank_drop": {
+      "display_name": "Hydraulic Tank Drop Flag",
+      "domain": "rails",
+      "provenance": "clean-room",
+      "size_cells": [0.5, 0.5],
+      "is_rail_flag": true,
+      "ports": {
+        "pin": {"pos": [0.0, -10.0], "dir": "N", "mate_kind": "HYD_PORT", "mate_size": null, "optional": false}
+      },
+      "primitives": [
+        {"kind": "line", "x1": 0.0, "y1": -10.0, "x2": 0.0, "y2": 4.0, "stroke": "ink", "fill": "none", "stroke_width": 1.75, "dasharray": null, "non_scaling_stroke": true},
+        {"kind": "polyline", "points": [[-8.0, 0.0], [-8.0, 8.0], [8.0, 8.0], [8.0, 0.0]], "stroke": "ink", "fill": "none", "stroke_width": 1.75, "dasharray": null, "non_scaling_stroke": true}
+      ]
+    },
+    "offpage_in": {
+      "display_name": "Off-Page Incoming Flag",
+      "domain": "rails",
+      "provenance": "clean-room",
+      "size_cells": [1.0, 0.5],
+      "is_rail_flag": true,
+      "ports": {
+        "pin": {"pos": [20.0, 0.0], "dir": "E", "mate_kind": null, "mate_size": null, "optional": false}
+      },
+      "primitives": [
+        {"kind": "polygon", "points": [[-18.0, -8.0], [8.0, -8.0], [20.0, 0.0], [8.0, 8.0], [-18.0, 8.0]], "stroke": "ink", "fill": "paper", "stroke_width": 1.75, "dasharray": null, "non_scaling_stroke": true}
+      ]
+    },
+    "offpage_out": {
+      "display_name": "Off-Page Outgoing Flag",
+      "domain": "rails",
+      "provenance": "clean-room",
+      "size_cells": [1.0, 0.5],
+      "is_rail_flag": true,
+      "ports": {
+        "pin": {"pos": [-20.0, 0.0], "dir": "W", "mate_kind": null, "mate_size": null, "optional": false}
+      },
+      "primitives": [
+        {"kind": "polygon", "points": [[18.0, -8.0], [-8.0, -8.0], [-20.0, 0.0], [-8.0, 8.0], [18.0, 8.0]], "stroke": "ink", "fill": "paper", "stroke_width": 1.75, "dasharray": null, "non_scaling_stroke": true}
+      ]
+    }
+  }
+}

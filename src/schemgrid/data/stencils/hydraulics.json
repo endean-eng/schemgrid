@@ -1,0 +1,209 @@
+{
+  "domain": "hydraulics",
+  "provenance": "clean-room",
+  "stencils": {
+    "hyd_pump_fixed": {
+      "display_name": "Fixed Displacement Hydraulic Pump",
+      "domain": "hydraulics",
+      "provenance": "clean-room",
+      "size_cells": [1.0, 1.0],
+      "ports": {
+        "suction": {"pos": [0.0, 20.0], "dir": "S", "mate_kind": "HYD_PORT", "mate_size": null, "optional": false},
+        "pressure": {"pos": [0.0, -20.0], "dir": "N", "mate_kind": "HYD_PORT", "mate_size": null, "optional": false},
+        "shaft": {"pos": [-20.0, 0.0], "dir": "W", "mate_kind": "HYD_PORT", "mate_size": null, "optional": true}
+      },
+      "primitives": [
+        {"kind": "circle", "cx": 0.0, "cy": 0.0, "r": 14.0, "stroke": "ink", "fill": "paper", "stroke_width": 1.75, "dasharray": null, "non_scaling_stroke": true},
+        {"kind": "polygon", "points": [[0.0, -13.0], [-5.0, -5.0], [5.0, -5.0]], "stroke": "ink", "fill": "ink", "stroke_width": 1.25, "dasharray": null, "non_scaling_stroke": true},
+        {"kind": "line", "x1": 0.0, "y1": -20.0, "x2": 0.0, "y2": -14.0, "stroke": "ink", "fill": "none", "stroke_width": 1.75, "dasharray": null, "non_scaling_stroke": true},
+        {"kind": "line", "x1": 0.0, "y1": 14.0, "x2": 0.0, "y2": 20.0, "stroke": "ink", "fill": "none", "stroke_width": 1.75, "dasharray": null, "non_scaling_stroke": true},
+        {"kind": "line", "x1": -20.0, "y1": -2.5, "x2": -13.5, "y2": -2.5, "stroke": "ink", "fill": "none", "stroke_width": 1.5, "dasharray": null, "non_scaling_stroke": true},
+        {"kind": "line", "x1": -20.0, "y1": 2.5, "x2": -13.5, "y2": 2.5, "stroke": "ink", "fill": "none", "stroke_width": 1.5, "dasharray": null, "non_scaling_stroke": true}
+      ]
+    },
+    "hyd_pump_var": {
+      "display_name": "Variable Displacement Hydraulic Pump",
+      "domain": "hydraulics",
+      "provenance": "clean-room",
+      "size_cells": [1.0, 1.0],
+      "ports": {
+        "suction": {"pos": [0.0, 20.0], "dir": "S", "mate_kind": "HYD_PORT", "mate_size": null, "optional": false},
+        "pressure": {"pos": [0.0, -20.0], "dir": "N", "mate_kind": "HYD_PORT", "mate_size": null, "optional": false},
+        "drain": {"pos": [20.0, 0.0], "dir": "E", "mate_kind": "HYD_PORT", "mate_size": null, "optional": true}
+      },
+      "primitives": [
+        {"kind": "circle", "cx": 0.0, "cy": 0.0, "r": 14.0, "stroke": "ink", "fill": "paper", "stroke_width": 1.75, "dasharray": null, "non_scaling_stroke": true},
+        {"kind": "polygon", "points": [[0.0, -13.0], [-5.0, -5.0], [5.0, -5.0]], "stroke": "ink", "fill": "ink", "stroke_width": 1.25, "dasharray": null, "non_scaling_stroke": true},
+        {"kind": "line", "x1": -14.0, "y1": 14.0, "x2": 14.0, "y2": -14.0, "stroke": "ink", "fill": "none", "stroke_width": 1.5, "dasharray": null, "non_scaling_stroke": true},
+        {"kind": "polygon", "points": [[15.0, -15.0], [9.5, -14.0], [14.0, -9.5]], "stroke": "ink", "fill": "ink", "stroke_width": 1.0, "dasharray": null, "non_scaling_stroke": true},
+        {"kind": "line", "x1": 0.0, "y1": -20.0, "x2": 0.0, "y2": -14.0, "stroke": "ink", "fill": "none", "stroke_width": 1.75, "dasharray": null, "non_scaling_stroke": true},
+        {"kind": "line", "x1": 0.0, "y1": 14.0, "x2": 0.0, "y2": 20.0, "stroke": "ink", "fill": "none", "stroke_width": 1.75, "dasharray": null, "non_scaling_stroke": true},
+        {"kind": "line", "x1": 14.0, "y1": 0.0, "x2": 20.0, "y2": 0.0, "stroke": "ink", "fill": "none", "stroke_width": 1.5, "dasharray": "3,2", "non_scaling_stroke": true}
+      ]
+    },
+    "hyd_reservoir": {
+      "display_name": "Hydraulic Reservoir",
+      "domain": "hydraulics",
+      "provenance": "clean-room",
+      "size_cells": [1.5, 1.0],
+      "ports": {
+        "return": {"pos": [-10.0, -20.0], "dir": "N", "mate_kind": "HYD_PORT", "mate_size": null, "optional": false},
+        "suction": {"pos": [10.0, -20.0], "dir": "N", "mate_kind": "HYD_PORT", "mate_size": null, "optional": false},
+        "drain": {"pos": [0.0, 20.0], "dir": "S", "mate_kind": "HYD_PORT", "mate_size": null, "optional": true}
+      },
+      "primitives": [
+        {"kind": "polyline", "points": [[-24.0, -12.0], [-24.0, 14.0], [24.0, 14.0], [24.0, -12.0]], "stroke": "ink", "fill": "none", "stroke_width": 2.0, "dasharray": null, "non_scaling_stroke": true},
+        {"kind": "line", "x1": -22.0, "y1": -4.0, "x2": 22.0, "y2": -4.0, "stroke": "ink", "fill": "none", "stroke_width": 1.25, "dasharray": "4,3", "non_scaling_stroke": true},
+        {"kind": "line", "x1": -10.0, "y1": -20.0, "x2": -10.0, "y2": 6.0, "stroke": "ink", "fill": "none", "stroke_width": 1.75, "dasharray": null, "non_scaling_stroke": true},
+        {"kind": "line", "x1": 10.0, "y1": -20.0, "x2": 10.0, "y2": 10.0, "stroke": "ink", "fill": "none", "stroke_width": 1.75, "dasharray": null, "non_scaling_stroke": true},
+        {"kind": "line", "x1": 0.0, "y1": 14.0, "x2": 0.0, "y2": 20.0, "stroke": "ink", "fill": "none", "stroke_width": 1.5, "dasharray": null, "non_scaling_stroke": true}
+      ]
+    },
+    "double_acting_cylinder": {
+      "display_name": "Double-Acting Hydraulic Cylinder",
+      "domain": "hydraulics",
+      "provenance": "clean-room",
+      "size_cells": [2.0, 1.0],
+      "ports": {
+        "cap": {"pos": [-30.0, 20.0], "dir": "S", "mate_kind": "HYD_PORT", "mate_size": null, "optional": false},
+        "rod": {"pos": [20.0, 20.0], "dir": "S", "mate_kind": "HYD_PORT", "mate_size": null, "optional": false}
+      },
+      "primitives": [
+        {"kind": "rect", "x": -36.0, "y": -12.0, "width": 62.0, "height": 24.0, "stroke": "ink", "fill": "paper", "stroke_width": 2.0, "dasharray": null, "non_scaling_stroke": true},
+        {"kind": "rect", "x": -10.0, "y": -11.0, "width": 8.0, "height": 22.0, "stroke": "ink", "fill": "ink", "stroke_width": 1.25, "dasharray": null, "non_scaling_stroke": true},
+        {"kind": "rect", "x": -2.0, "y": -3.5, "width": 40.0, "height": 7.0, "stroke": "ink", "fill": "paper", "stroke_width": 1.75, "dasharray": null, "non_scaling_stroke": true},
+        {"kind": "line", "x1": -30.0, "y1": 12.0, "x2": -30.0, "y2": 20.0, "stroke": "ink", "fill": "none", "stroke_width": 1.75, "dasharray": null, "non_scaling_stroke": true},
+        {"kind": "line", "x1": 20.0, "y1": 12.0, "x2": 20.0, "y2": 20.0, "stroke": "ink", "fill": "none", "stroke_width": 1.75, "dasharray": null, "non_scaling_stroke": true}
+      ]
+    },
+    "hyd_motor_bidir": {
+      "display_name": "Bidirectional Hydraulic Motor",
+      "domain": "hydraulics",
+      "provenance": "clean-room",
+      "size_cells": [1.0, 1.0],
+      "ports": {
+        "a": {"pos": [0.0, -20.0], "dir": "N", "mate_kind": "HYD_PORT", "mate_size": null, "optional": false},
+        "b": {"pos": [0.0, 20.0], "dir": "S", "mate_kind": "HYD_PORT", "mate_size": null, "optional": false},
+        "drain": {"pos": [20.0, 0.0], "dir": "E", "mate_kind": "HYD_PORT", "mate_size": null, "optional": true}
+      },
+      "primitives": [
+        {"kind": "circle", "cx": 0.0, "cy": 0.0, "r": 14.0, "stroke": "ink", "fill": "paper", "stroke_width": 1.75, "dasharray": null, "non_scaling_stroke": true},
+        {"kind": "polygon", "points": [[0.0, -5.0], [-5.0, -13.0], [5.0, -13.0]], "stroke": "ink", "fill": "ink", "stroke_width": 1.25, "dasharray": null, "non_scaling_stroke": true},
+        {"kind": "polygon", "points": [[0.0, 5.0], [-5.0, 13.0], [5.0, 13.0]], "stroke": "ink", "fill": "ink", "stroke_width": 1.25, "dasharray": null, "non_scaling_stroke": true},
+        {"kind": "line", "x1": 0.0, "y1": -20.0, "x2": 0.0, "y2": -14.0, "stroke": "ink", "fill": "none", "stroke_width": 1.75, "dasharray": null, "non_scaling_stroke": true},
+        {"kind": "line", "x1": 0.0, "y1": 14.0, "x2": 0.0, "y2": 20.0, "stroke": "ink", "fill": "none", "stroke_width": 1.75, "dasharray": null, "non_scaling_stroke": true},
+        {"kind": "line", "x1": 14.0, "y1": 0.0, "x2": 20.0, "y2": 0.0, "stroke": "ink", "fill": "none", "stroke_width": 1.5, "dasharray": "3,2", "non_scaling_stroke": true}
+      ]
+    },
+    "spool_valve_4_3": {
+      "display_name": "4/3-Way Directional Spool Valve",
+      "domain": "hydraulics",
+      "provenance": "clean-room",
+      "size_cells": [3.0, 1.5],
+      "ports": {
+        "p": {"pos": [-10.0, 30.0], "dir": "S", "mate_kind": "HYD_PORT", "mate_size": null, "optional": false},
+        "t": {"pos": [10.0, 30.0], "dir": "S", "mate_kind": "HYD_PORT", "mate_size": null, "optional": false},
+        "a": {"pos": [-10.0, -30.0], "dir": "N", "mate_kind": "HYD_PORT", "mate_size": null, "optional": false},
+        "b": {"pos": [10.0, -30.0], "dir": "N", "mate_kind": "HYD_PORT", "mate_size": null, "optional": false},
+        "pilot_a": {"pos": [-60.0, 0.0], "dir": "W", "mate_kind": "HYD_PORT", "mate_size": null, "optional": true},
+        "pilot_b": {"pos": [60.0, 0.0], "dir": "E", "mate_kind": "HYD_PORT", "mate_size": null, "optional": true}
+      },
+      "primitives": [
+        {"kind": "rect", "x": -54.0, "y": -20.0, "width": 36.0, "height": 40.0, "stroke": "ink", "fill": "paper", "stroke_width": 1.75, "dasharray": null, "non_scaling_stroke": true},
+        {"kind": "rect", "x": -18.0, "y": -20.0, "width": 36.0, "height": 40.0, "stroke": "ink", "fill": "paper", "stroke_width": 1.75, "dasharray": null, "non_scaling_stroke": true},
+        {"kind": "rect", "x": 18.0, "y": -20.0, "width": 36.0, "height": 40.0, "stroke": "ink", "fill": "paper", "stroke_width": 1.75, "dasharray": null, "non_scaling_stroke": true},
+        {"kind": "line", "x1": -44.0, "y1": 16.0, "x2": -44.0, "y2": -16.0, "stroke": "ink", "fill": "none", "stroke_width": 1.5, "dasharray": null, "non_scaling_stroke": true},
+        {"kind": "line", "x1": -28.0, "y1": -16.0, "x2": -28.0, "y2": 16.0, "stroke": "ink", "fill": "none", "stroke_width": 1.5, "dasharray": null, "non_scaling_stroke": true},
+        {"kind": "line", "x1": -10.0, "y1": 20.0, "x2": -10.0, "y2": 10.0, "stroke": "ink", "fill": "none", "stroke_width": 1.5, "dasharray": null, "non_scaling_stroke": true},
+        {"kind": "line", "x1": -14.0, "y1": 10.0, "x2": -6.0, "y2": 10.0, "stroke": "ink", "fill": "none", "stroke_width": 1.75, "dasharray": null, "non_scaling_stroke": true},
+        {"kind": "line", "x1": 10.0, "y1": 20.0, "x2": 10.0, "y2": 10.0, "stroke": "ink", "fill": "none", "stroke_width": 1.5, "dasharray": null, "non_scaling_stroke": true},
+        {"kind": "line", "x1": 6.0, "y1": 10.0, "x2": 14.0, "y2": 10.0, "stroke": "ink", "fill": "none", "stroke_width": 1.75, "dasharray": null, "non_scaling_stroke": true},
+        {"kind": "line", "x1": -10.0, "y1": -20.0, "x2": -10.0, "y2": -10.0, "stroke": "ink", "fill": "none", "stroke_width": 1.5, "dasharray": null, "non_scaling_stroke": true},
+        {"kind": "line", "x1": -14.0, "y1": -10.0, "x2": -6.0, "y2": -10.0, "stroke": "ink", "fill": "none", "stroke_width": 1.75, "dasharray": null, "non_scaling_stroke": true},
+        {"kind": "line", "x1": 10.0, "y1": -20.0, "x2": 10.0, "y2": -10.0, "stroke": "ink", "fill": "none", "stroke_width": 1.5, "dasharray": null, "non_scaling_stroke": true},
+        {"kind": "line", "x1": 6.0, "y1": -10.0, "x2": 14.0, "y2": -10.0, "stroke": "ink", "fill": "none", "stroke_width": 1.75, "dasharray": null, "non_scaling_stroke": true},
+        {"kind": "line", "x1": 28.0, "y1": 16.0, "x2": 44.0, "y2": -16.0, "stroke": "ink", "fill": "none", "stroke_width": 1.5, "dasharray": null, "non_scaling_stroke": true},
+        {"kind": "line", "x1": 28.0, "y1": -16.0, "x2": 44.0, "y2": 16.0, "stroke": "ink", "fill": "none", "stroke_width": 1.5, "dasharray": null, "non_scaling_stroke": true},
+        {"kind": "line", "x1": -10.0, "y1": 20.0, "x2": -10.0, "y2": 30.0, "stroke": "ink", "fill": "none", "stroke_width": 1.75, "dasharray": null, "non_scaling_stroke": true},
+        {"kind": "line", "x1": 10.0, "y1": 20.0, "x2": 10.0, "y2": 30.0, "stroke": "ink", "fill": "none", "stroke_width": 1.75, "dasharray": null, "non_scaling_stroke": true},
+        {"kind": "line", "x1": -10.0, "y1": -30.0, "x2": -10.0, "y2": -20.0, "stroke": "ink", "fill": "none", "stroke_width": 1.75, "dasharray": null, "non_scaling_stroke": true},
+        {"kind": "line", "x1": 10.0, "y1": -30.0, "x2": 10.0, "y2": -20.0, "stroke": "ink", "fill": "none", "stroke_width": 1.75, "dasharray": null, "non_scaling_stroke": true},
+        {"kind": "line", "x1": -60.0, "y1": 0.0, "x2": -54.0, "y2": 0.0, "stroke": "ink", "fill": "none", "stroke_width": 1.5, "dasharray": "3,2", "non_scaling_stroke": true},
+        {"kind": "line", "x1": 54.0, "y1": 0.0, "x2": 60.0, "y2": 0.0, "stroke": "ink", "fill": "none", "stroke_width": 1.5, "dasharray": "3,2", "non_scaling_stroke": true}
+      ]
+    },
+    "spool_valve_4_2": {
+      "display_name": "4/2-Way Directional Spool Valve",
+      "domain": "hydraulics",
+      "provenance": "clean-room",
+      "size_cells": [2.0, 1.5],
+      "ports": {
+        "p": {"pos": [-10.0, 30.0], "dir": "S", "mate_kind": "HYD_PORT", "mate_size": null, "optional": false},
+        "t": {"pos": [10.0, 30.0], "dir": "S", "mate_kind": "HYD_PORT", "mate_size": null, "optional": false},
+        "a": {"pos": [-10.0, -30.0], "dir": "N", "mate_kind": "HYD_PORT", "mate_size": null, "optional": false},
+        "b": {"pos": [10.0, -30.0], "dir": "N", "mate_kind": "HYD_PORT", "mate_size": null, "optional": false},
+        "pilot": {"pos": [-40.0, 0.0], "dir": "W", "mate_kind": "HYD_PORT", "mate_size": null, "optional": true}
+      },
+      "primitives": [
+        {"kind": "rect", "x": -34.0, "y": -20.0, "width": 34.0, "height": 40.0, "stroke": "ink", "fill": "paper", "stroke_width": 1.75, "dasharray": null, "non_scaling_stroke": true},
+        {"kind": "rect", "x": 0.0, "y": -20.0, "width": 34.0, "height": 40.0, "stroke": "ink", "fill": "paper", "stroke_width": 1.75, "dasharray": null, "non_scaling_stroke": true},
+        {"kind": "line", "x1": -25.0, "y1": 16.0, "x2": -25.0, "y2": -16.0, "stroke": "ink", "fill": "none", "stroke_width": 1.5, "dasharray": null, "non_scaling_stroke": true},
+        {"kind": "line", "x1": -9.0, "y1": -16.0, "x2": -9.0, "y2": 16.0, "stroke": "ink", "fill": "none", "stroke_width": 1.5, "dasharray": null, "non_scaling_stroke": true},
+        {"kind": "line", "x1": 9.0, "y1": 16.0, "x2": 25.0, "y2": -16.0, "stroke": "ink", "fill": "none", "stroke_width": 1.5, "dasharray": null, "non_scaling_stroke": true},
+        {"kind": "line", "x1": 9.0, "y1": -16.0, "x2": 25.0, "y2": 16.0, "stroke": "ink", "fill": "none", "stroke_width": 1.5, "dasharray": null, "non_scaling_stroke": true},
+        {"kind": "line", "x1": -10.0, "y1": 20.0, "x2": -10.0, "y2": 30.0, "stroke": "ink", "fill": "none", "stroke_width": 1.75, "dasharray": null, "non_scaling_stroke": true},
+        {"kind": "line", "x1": 10.0, "y1": 20.0, "x2": 10.0, "y2": 30.0, "stroke": "ink", "fill": "none", "stroke_width": 1.75, "dasharray": null, "non_scaling_stroke": true},
+        {"kind": "line", "x1": -10.0, "y1": -30.0, "x2": -10.0, "y2": -20.0, "stroke": "ink", "fill": "none", "stroke_width": 1.75, "dasharray": null, "non_scaling_stroke": true},
+        {"kind": "line", "x1": 10.0, "y1": -30.0, "x2": 10.0, "y2": -20.0, "stroke": "ink", "fill": "none", "stroke_width": 1.75, "dasharray": null, "non_scaling_stroke": true},
+        {"kind": "line", "x1": -40.0, "y1": 0.0, "x2": -34.0, "y2": 0.0, "stroke": "ink", "fill": "none", "stroke_width": 1.5, "dasharray": "3,2", "non_scaling_stroke": true}
+      ]
+    },
+    "orifice_restrictor": {
+      "display_name": "Fixed Orifice Restrictor",
+      "domain": "hydraulics",
+      "provenance": "clean-room",
+      "size_cells": [1.0, 1.0],
+      "ports": {
+        "inlet": {"pos": [-20.0, 0.0], "dir": "W", "mate_kind": "HYD_PORT", "mate_size": null, "optional": false},
+        "outlet": {"pos": [20.0, 0.0], "dir": "E", "mate_kind": "HYD_PORT", "mate_size": null, "optional": false}
+      },
+      "primitives": [
+        {"kind": "line", "x1": -20.0, "y1": 0.0, "x2": 20.0, "y2": 0.0, "stroke": "ink", "fill": "none", "stroke_width": 1.75, "dasharray": null, "non_scaling_stroke": true},
+        {"kind": "path", "d": "M -10 -12 Q 0 -3 10 -12", "stroke": "ink", "fill": "none", "stroke_width": 2.0, "dasharray": null, "non_scaling_stroke": true},
+        {"kind": "path", "d": "M -10 12 Q 0 3 10 12", "stroke": "ink", "fill": "none", "stroke_width": 2.0, "dasharray": null, "non_scaling_stroke": true}
+      ]
+    },
+    "hyd_accumulator": {
+      "display_name": "Gas-Charged Hydraulic Accumulator",
+      "domain": "hydraulics",
+      "provenance": "clean-room",
+      "size_cells": [1.0, 1.5],
+      "ports": {
+        "port": {"pos": [0.0, 30.0], "dir": "S", "mate_kind": "HYD_PORT", "mate_size": null, "optional": false}
+      },
+      "primitives": [
+        {"kind": "path", "d": "M -12 -14 A 12 12 0 0 1 12 -14 L 12 12 A 12 12 0 0 1 -12 12 Z", "stroke": "ink", "fill": "paper", "stroke_width": 1.75, "dasharray": null, "non_scaling_stroke": true},
+        {"kind": "line", "x1": -12.0, "y1": 0.0, "x2": 12.0, "y2": 0.0, "stroke": "ink", "fill": "none", "stroke_width": 1.5, "dasharray": null, "non_scaling_stroke": true},
+        {"kind": "polygon", "points": [[0.0, -14.0], [-4.0, -7.0], [4.0, -7.0]], "stroke": "ink", "fill": "none", "stroke_width": 1.25, "dasharray": null, "non_scaling_stroke": true},
+        {"kind": "line", "x1": 0.0, "y1": 24.0, "x2": 0.0, "y2": 30.0, "stroke": "ink", "fill": "none", "stroke_width": 1.75, "dasharray": null, "non_scaling_stroke": true}
+      ]
+    },
+    "qd_coupler": {
+      "display_name": "Quick-Disconnect Hydraulic Coupler",
+      "domain": "hydraulics",
+      "provenance": "clean-room",
+      "size_cells": [1.0, 1.0],
+      "ports": {
+        "inlet": {"pos": [-20.0, 0.0], "dir": "W", "mate_kind": "HYD_PORT", "mate_size": null, "optional": false},
+        "outlet": {"pos": [20.0, 0.0], "dir": "E", "mate_kind": "HYD_PORT", "mate_size": null, "optional": false}
+      },
+      "primitives": [
+        {"kind": "line", "x1": -20.0, "y1": 0.0, "x2": -9.0, "y2": 0.0, "stroke": "ink", "fill": "none", "stroke_width": 1.75, "dasharray": null, "non_scaling_stroke": true},
+        {"kind": "polyline", "points": [[-11.0, -9.0], [-4.0, 0.0], [-11.0, 9.0]], "stroke": "ink", "fill": "none", "stroke_width": 1.75, "dasharray": null, "non_scaling_stroke": true},
+        {"kind": "line", "x1": 0.0, "y1": -11.0, "x2": 0.0, "y2": 11.0, "stroke": "ink", "fill": "none", "stroke_width": 1.5, "dasharray": "2,2", "non_scaling_stroke": true},
+        {"kind": "polyline", "points": [[11.0, -9.0], [4.0, 0.0], [11.0, 9.0]], "stroke": "ink", "fill": "none", "stroke_width": 1.75, "dasharray": null, "non_scaling_stroke": true},
+        {"kind": "line", "x1": 9.0, "y1": 0.0, "x2": 20.0, "y2": 0.0, "stroke": "ink", "fill": "none", "stroke_width": 1.75, "dasharray": null, "non_scaling_stroke": true}
+      ]
+    }
+  }
+}

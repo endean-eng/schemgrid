@@ -1,0 +1,72 @@
+{
+  "domain": "control",
+  "provenance": "clean-room",
+  "stencils": {
+    "term_resistor_120": {
+      "display_name": "120-Ohm Termination Resistor",
+      "domain": "control",
+      "provenance": "clean-room",
+      "size_cells": [1.0, 1.0],
+      "ports": {
+        "can_h": {"pos": [0.0, -20.0], "dir": "N", "mate_kind": "ELEC_PIN", "mate_size": null, "optional": false},
+        "can_l": {"pos": [0.0, 20.0], "dir": "S", "mate_kind": "ELEC_PIN", "mate_size": null, "optional": false}
+      },
+      "primitives": [
+        {"kind": "line", "x1": 0.0, "y1": -20.0, "x2": 0.0, "y2": -12.0, "stroke": "ink", "fill": "none", "stroke_width": 1.75, "dasharray": null, "non_scaling_stroke": true},
+        {"kind": "polyline", "points": [[0.0, -12.0], [6.0, -9.0], [-6.0, -4.5], [6.0, 0.0], [-6.0, 4.5], [6.0, 9.0], [0.0, 12.0]], "stroke": "ink", "fill": "none", "stroke_width": 1.75, "dasharray": null, "non_scaling_stroke": true},
+        {"kind": "line", "x1": 0.0, "y1": 12.0, "x2": 0.0, "y2": 20.0, "stroke": "ink", "fill": "none", "stroke_width": 1.75, "dasharray": null, "non_scaling_stroke": true}
+      ]
+    },
+    "can_tee_tap": {
+      "display_name": "CAN Bus Tee Tap",
+      "domain": "control",
+      "provenance": "clean-room",
+      "size_cells": [1.0, 1.0],
+      "ports": {
+        "bus_in": {"pos": [-20.0, 0.0], "dir": "W", "mate_kind": "ELEC_PIN", "mate_size": null, "optional": false},
+        "bus_out": {"pos": [20.0, 0.0], "dir": "E", "mate_kind": "ELEC_PIN", "mate_size": null, "optional": false},
+        "drop": {"pos": [0.0, 20.0], "dir": "S", "mate_kind": "ELEC_PIN", "mate_size": null, "optional": false}
+      },
+      "primitives": [
+        {"kind": "rect", "x": -14.0, "y": -8.0, "width": 28.0, "height": 16.0, "stroke": "ink", "fill": "paper", "stroke_width": 1.75, "dasharray": null, "non_scaling_stroke": true},
+        {"kind": "line", "x1": -20.0, "y1": 0.0, "x2": 20.0, "y2": 0.0, "stroke": "ink", "fill": "none", "stroke_width": 1.75, "dasharray": null, "non_scaling_stroke": true},
+        {"kind": "line", "x1": 0.0, "y1": 0.0, "x2": 0.0, "y2": 20.0, "stroke": "ink", "fill": "none", "stroke_width": 1.75, "dasharray": null, "non_scaling_stroke": true},
+        {"kind": "circle", "cx": 0.0, "cy": 0.0, "r": 3.0, "stroke": "ink", "fill": "ink", "stroke_width": 1.5, "dasharray": null, "non_scaling_stroke": true}
+      ]
+    },
+    "shield_ground_clamp": {
+      "display_name": "Shield Ground Clamp",
+      "domain": "control",
+      "provenance": "clean-room",
+      "size_cells": [1.0, 1.0],
+      "ports": {
+        "thru_w": {"pos": [-20.0, 0.0], "dir": "W", "mate_kind": "ELEC_PIN", "mate_size": null, "optional": true},
+        "thru_e": {"pos": [20.0, 0.0], "dir": "E", "mate_kind": "ELEC_PIN", "mate_size": null, "optional": true},
+        "drain": {"pos": [0.0, 20.0], "dir": "S", "mate_kind": "ELEC_PIN", "mate_size": null, "optional": false}
+      },
+      "primitives": [
+        {"kind": "ellipse", "cx": 0.0, "cy": 0.0, "rx": 6.0, "ry": 12.0, "stroke": "ink", "fill": "none", "stroke_width": 1.75, "dasharray": "3,2", "non_scaling_stroke": true},
+        {"kind": "line", "x1": -20.0, "y1": 0.0, "x2": 20.0, "y2": 0.0, "stroke": "ink", "fill": "none", "stroke_width": 1.5, "dasharray": null, "non_scaling_stroke": true},
+        {"kind": "line", "x1": 0.0, "y1": 12.0, "x2": 0.0, "y2": 20.0, "stroke": "ink", "fill": "none", "stroke_width": 1.75, "dasharray": null, "non_scaling_stroke": true}
+      ]
+    },
+    "sensor_3wire": {
+      "display_name": "3-Wire Sensor",
+      "domain": "control",
+      "provenance": "clean-room",
+      "size_cells": [1.5, 1.5],
+      "ports": {
+        "v_plus": {"pos": [30.0, -20.0], "dir": "E", "mate_kind": "ELEC_PIN", "mate_size": null, "optional": false},
+        "sig": {"pos": [30.0, 0.0], "dir": "E", "mate_kind": "ELEC_PIN", "mate_size": null, "optional": false},
+        "gnd": {"pos": [30.0, 20.0], "dir": "E", "mate_kind": "ELEC_PIN", "mate_size": null, "optional": false}
+      },
+      "primitives": [
+        {"kind": "rect", "x": -22.0, "y": -26.0, "width": 40.0, "height": 52.0, "stroke": "ink", "fill": "paper", "stroke_width": 1.75, "dasharray": null, "non_scaling_stroke": true},
+        {"kind": "polygon", "points": [[-14.0, 0.0], [-2.0, -12.0], [10.0, 0.0], [-2.0, 12.0]], "stroke": "ink", "fill": "none", "stroke_width": 1.5, "dasharray": null, "non_scaling_stroke": true},
+        {"kind": "line", "x1": 18.0, "y1": -20.0, "x2": 30.0, "y2": -20.0, "stroke": "ink", "fill": "none", "stroke_width": 1.75, "dasharray": null, "non_scaling_stroke": true},
+        {"kind": "line", "x1": 18.0, "y1": 0.0, "x2": 30.0, "y2": 0.0, "stroke": "ink", "fill": "none", "stroke_width": 1.75, "dasharray": null, "non_scaling_stroke": true},
+        {"kind": "line", "x1": 18.0, "y1": 20.0, "x2": 30.0, "y2": 20.0, "stroke": "ink", "fill": "none", "stroke_width": 1.75, "dasharray": null, "non_scaling_stroke": true}
+      ]
+    }
+  }
+}

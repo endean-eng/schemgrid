@@ -1,0 +1,15 @@
+{
+  "allowed_provenance": [
+    "clean-room",
+    "diagrams.net-apache-2.0",
+    "schemdraw-mit"
+  ],
+  "banned_substrings": [
+    "gpl",
+    "lgpl",
+    "agpl",
+    "cc-by-sa",
+    "qelectrotech"
+  ],
+  "external_private_tag": "private"
+}

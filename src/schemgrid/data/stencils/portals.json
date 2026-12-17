@@ -1,0 +1,80 @@
+{
+  "domain": "portals",
+  "provenance": "clean-room",
+  "stencils": {
+    "grommet": {
+      "display_name": "Pass-Through Grommet",
+      "domain": "portals",
+      "provenance": "clean-room",
+      "size_cells": [0.5, 1.0],
+      "is_portal": true,
+      "slots": 4,
+      "ports": {
+        "west": {"pos": [-10.0, 0.0], "dir": "W", "mate_kind": null, "mate_size": null, "optional": false},
+        "east": {"pos": [10.0, 0.0], "dir": "E", "mate_kind": null, "mate_size": null, "optional": false},
+        "north": {"pos": [0.0, -20.0], "dir": "N", "mate_kind": null, "mate_size": null, "optional": true},
+        "south": {"pos": [0.0, 20.0], "dir": "S", "mate_kind": null, "mate_size": null, "optional": true}
+      },
+      "primitives": [
+        {"kind": "ellipse", "cx": 0.0, "cy": 0.0, "rx": 8.0, "ry": 14.0, "stroke": "ink", "fill": "paper", "stroke_width": 2.0, "dasharray": null, "non_scaling_stroke": true},
+        {"kind": "ellipse", "cx": 0.0, "cy": 0.0, "rx": 4.0, "ry": 8.0, "stroke": "ink", "fill": "none", "stroke_width": 1.5, "dasharray": null, "non_scaling_stroke": true}
+      ]
+    },
+    "bulkhead_pass": {
+      "display_name": "Bulkhead Pass-Through",
+      "domain": "portals",
+      "provenance": "clean-room",
+      "size_cells": [0.5, 1.0],
+      "is_portal": true,
+      "slots": 4,
+      "ports": {
+        "west": {"pos": [-10.0, 0.0], "dir": "W", "mate_kind": null, "mate_size": null, "optional": false},
+        "east": {"pos": [10.0, 0.0], "dir": "E", "mate_kind": null, "mate_size": null, "optional": false},
+        "north": {"pos": [0.0, -20.0], "dir": "N", "mate_kind": null, "mate_size": null, "optional": true},
+        "south": {"pos": [0.0, 20.0], "dir": "S", "mate_kind": null, "mate_size": null, "optional": true}
+      },
+      "primitives": [
+        {"kind": "rect", "x": -8.0, "y": -16.0, "width": 16.0, "height": 32.0, "stroke": "ink", "fill": "paper", "stroke_width": 1.75, "dasharray": null, "non_scaling_stroke": true},
+        {"kind": "line", "x1": -3.0, "y1": -18.0, "x2": -3.0, "y2": 18.0, "stroke": "ink", "fill": "none", "stroke_width": 2.0, "dasharray": null, "non_scaling_stroke": true},
+        {"kind": "line", "x1": 3.0, "y1": -18.0, "x2": 3.0, "y2": 18.0, "stroke": "ink", "fill": "none", "stroke_width": 2.0, "dasharray": null, "non_scaling_stroke": true}
+      ]
+    },
+    "conduit_collar": {
+      "display_name": "Conduit Collar",
+      "domain": "portals",
+      "provenance": "clean-room",
+      "size_cells": [0.5, 1.0],
+      "is_portal": true,
+      "slots": 4,
+      "ports": {
+        "west": {"pos": [-10.0, 0.0], "dir": "W", "mate_kind": null, "mate_size": null, "optional": false},
+        "east": {"pos": [10.0, 0.0], "dir": "E", "mate_kind": null, "mate_size": null, "optional": false},
+        "north": {"pos": [0.0, -20.0], "dir": "N", "mate_kind": null, "mate_size": null, "optional": true},
+        "south": {"pos": [0.0, 20.0], "dir": "S", "mate_kind": null, "mate_size": null, "optional": true}
+      },
+      "primitives": [
+        {"kind": "rect", "x": -9.0, "y": -12.0, "width": 18.0, "height": 24.0, "stroke": "ink", "fill": "paper", "stroke_width": 1.75, "dasharray": null, "non_scaling_stroke": true},
+        {"kind": "line", "x1": -9.0, "y1": -6.0, "x2": 9.0, "y2": -6.0, "stroke": "ink", "fill": "none", "stroke_width": 1.25, "dasharray": null, "non_scaling_stroke": true},
+        {"kind": "line", "x1": -9.0, "y1": 6.0, "x2": 9.0, "y2": 6.0, "stroke": "ink", "fill": "none", "stroke_width": 1.25, "dasharray": null, "non_scaling_stroke": true}
+      ]
+    },
+    "manifold_port": {
+      "display_name": "Manifold Bulkhead Port",
+      "domain": "portals",
+      "provenance": "clean-room",
+      "size_cells": [0.5, 1.0],
+      "is_portal": true,
+      "slots": 4,
+      "ports": {
+        "west": {"pos": [-10.0, 0.0], "dir": "W", "mate_kind": null, "mate_size": null, "optional": false},
+        "east": {"pos": [10.0, 0.0], "dir": "E", "mate_kind": null, "mate_size": null, "optional": false},
+        "north": {"pos": [0.0, -20.0], "dir": "N", "mate_kind": null, "mate_size": null, "optional": true},
+        "south": {"pos": [0.0, 20.0], "dir": "S", "mate_kind": null, "mate_size": null, "optional": true}
+      },
+      "primitives": [
+        {"kind": "polygon", "points": [[-8.0, -14.0], [8.0, -14.0], [10.0, 0.0], [8.0, 14.0], [-8.0, 14.0], [-10.0, 0.0]], "stroke": "ink", "fill": "paper", "stroke_width": 1.75, "dasharray": null, "non_scaling_stroke": true},
+        {"kind": "circle", "cx": 0.0, "cy": 0.0, "r": 5.0, "stroke": "ink", "fill": "none", "stroke_width": 1.5, "dasharray": null, "non_scaling_stroke": true}
+      ]
+    }
+  }
+}
