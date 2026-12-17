@@ -124,11 +124,11 @@ flowchart TD
 | `schema.py`, `expand.py` | Intake | UTF-8 No-BOM JSON validation, `0.25`-cell quantization, template expansion |
 | `stencils.py`, `parametric.py`, `svg_ingest.py` | Library | 5-tier registry, 6 parametric `1..48`-pin families, XXE-gated private `.svg` ingest |
 | `layout.py` | Layout | Two-stage DAG solver (`arrange`, `place`, `dock`, `pinned`), `THREAD_GAP`, `--ascii` maps |
-| `router.py` | Routing | Corridor-first Steiner A* (`12`-track pad, port-axis turn costs `10`/`25`/`140`/`75`), T-dots, jump bridges |
+| `router.py` | Routing | Corridor-first Steiner A* (`12`-track pad, `2..6`-track portal aprons, turn costs `10`/`25`/`140`/`75`), T-dots, bridges |
 | `linter.py` | Verification | Two-axis `MATING_MISMATCH`, `_SpatialHashGrid` + near-tip 2D OBB SAT, `hide_label`, `[N]` badge fallback |
 | `cache.py`, `svg_emit.py`, `bom.py`, `sync_svg.py` | Output | `0.01 px` SVG, `512 B` SHA-256 cache, `print`/`dark`/`auto`, BOM, Inkscape sync |
 
-The router runs two-phase corridor-first Steiner Manhattan A* (`CORRIDOR_PAD_TRACKS = 12` sub-tracks = `3` coarse cells, with full-canvas fallback), enforces degree-3 T-junction dots (`JUNCTION_RADIUS_PX = 3.0`), prohibits 4-way shared-net crossings via staggered dual-T geometry, and draws crossing jump bridges (`BRIDGE_RADIUS_PX = 5.0`) on perpendicular distinct-net crossings.
+The router runs two-phase corridor-first Steiner Manhattan A* (`CORRIDOR_PAD_TRACKS = 12` sub-tracks = `3` coarse cells, with full-canvas fallback), protects multi-slot portal approach/exit runways via perpendicular-only aprons (`2..6` sub-tracks, with unconstrained Pass-3 fallback), enforces degree-3 T-junction dots (`JUNCTION_RADIUS_PX = 3.0`), prohibits 4-way shared-net crossings via staggered dual-T geometry, and draws crossing jump bridges (`BRIDGE_RADIUS_PX = 5.0`) on perpendicular distinct-net crossings.
 
 ### Compact `.schematic.json` Example
 
@@ -251,7 +251,7 @@ pipx install .
 # uv tool install .
 # python -m pip install -e .
 
-# Run the 5-module stdlib unittest suite (56+ tests)
+# Run the 5-module stdlib unittest suite (62+ tests)
 python -m unittest discover -s tests -v
 ```
 

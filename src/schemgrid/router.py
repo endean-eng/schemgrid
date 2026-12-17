@@ -23,6 +23,8 @@ C_CROSS: int = 140
 # Why not C_ZONE_WALL = 40: port-axis departure+arrival turns cost 4*25+2*10=120 on a 4-bend detour, so 2*75=150 > 120 preserves zone-wall avoidance.
 C_ZONE_WALL: int = 75
 CORRIDOR_PAD_TRACKS: int = 12
+PORTAL_APRON_MIN_TRACKS: int = 2
+PORTAL_APRON_MAX_TRACKS: int = 6
 JUNCTION_RADIUS_PX: float = 3.0
 BRIDGE_RADIUS_PX: float = 5.0
 LEGEND_ROW_HEIGHT_PX: float = 28.0
@@ -178,6 +180,8 @@ class _PortalPassInfo:
     slot_in: tuple[int, int]
     slot_out: tuple[int, int]
     orientation: str
+    in_dir_idx: int
+    out_dir_idx: int
 
 
 def _is_finite_num(val: Any) -> bool:
@@ -651,12 +655,13 @@ def _astar_manhattan(
     *,
     start_dir_idx: int = -1,
     target_port_entry_dirs: dict[tuple[int, int], int] | None = None,
+    portal_lane_locks: dict[tuple[int, int], tuple[tuple[str, str], ...]] | None = None,
 ) -> list[tuple[int, int]] | None:
     """Run heapq Manhattan A* on the 10 px sub-grid within bounded search limits.
 
     Prohibits collinear distinct-net overlap, enforces straight-through traversal
-    at perpendicular crossings, and rejects degree-4 shared-net goal taps to force
-    staggered dual-T junctions.
+    at perpendicular crossings and foreign portal_lane_locks aprons, and rejects
+    degree-4 shared-net goal taps to force staggered dual-T junctions.
     """
     if src in goal_set:
         return [src]
@@ -700,6 +705,13 @@ def _astar_manhattan(
                     if o != nid:
                         p1_foreign = True
                         break
+            if not p1_foreign and portal_lane_locks:
+                locks1 = portal_lane_locks.get(p1)
+                if locks1:
+                    for owner_nid, _ in locks1:
+                        if owner_nid != nid:
+                            p1_foreign = True
+                            break
 
         for d_idx, (du, dv, out_bit, in_bit) in enumerate(_DIRS):
             if p1_foreign and d_idx != prev_dir:
@@ -729,6 +741,19 @@ def _astar_manhattan(
                         break
                 if has_foreign_stub:
                     continue
+
+            if portal_lane_locks:
+                locks2 = portal_lane_locks.get(p2)
+                if locks2:
+                    step_orient = "V" if d_idx in (0, 2) else "H"
+                    blocked_by_apron = False
+                    # Why not exempt is_goal from portal_lane_locks: foreign Steiner T-junction taps mutate net_mask away from orthogonal and block owner straight entry.
+                    for owner_nid, req_orient in locks2:
+                        if owner_nid != nid and (is_goal or step_orient != req_orient):
+                            blocked_by_apron = True
+                            break
+                    if blocked_by_apron:
+                        continue
 
             ekey = (p1, p2) if p1 < p2 else (p2, p1)
             if ekey in edge_owner:
@@ -910,7 +935,9 @@ def route_schematic(
 
     Handles THREAD_GAP as zero-stroke exploded joints (emitting THREAD_GAP_MISALIGNED
     when not collinearly facing), partitions bind_net rail flags locally, sorts via
-    portal slots by transverse coordinate, and runs two-phase corridor-first A*.
+    portal slots by transverse coordinate, protects portal approaches with
+    perpendicular-only runway aprons and axis-aligned turn guidance, and runs
+    two-phase corridor-first A* with an unconstrained Pass 3 fallback.
     """
     active_theme = theme if theme is not None else load_theme()
     diagnostics: list[Diagnostic] = []
@@ -1097,14 +1124,18 @@ def route_schematic(
                 v_slot = t_base + slot_idx
                 if abs(src_u - u_west) <= abs(src_u - u_east):
                     s_in, s_out = (u_west, v_slot), (u_east, v_slot)
+                    in_dir_idx, out_dir_idx = 1, 1
                 else:
                     s_in, s_out = (u_east, v_slot), (u_west, v_slot)
+                    in_dir_idx, out_dir_idx = 3, 3
                 portal_assignments[(net_id, g_idx, pid)] = _PortalPassInfo(
                     portal_id=pid,
                     slot_idx=slot_idx,
                     slot_in=s_in,
                     slot_out=s_out,
                     orientation="H",
+                    in_dir_idx=in_dir_idx,
+                    out_dir_idx=out_dir_idx,
                 )
         else:
             t_center = int(round(pgeom.center_px[0] / track))
@@ -1115,14 +1146,18 @@ def route_schematic(
                 u_slot = t_base + slot_idx
                 if abs(src_v - v_north) <= abs(src_v - v_south):
                     s_in, s_out = (u_slot, v_north), (u_slot, v_south)
+                    in_dir_idx, out_dir_idx = 2, 2
                 else:
                     s_in, s_out = (u_slot, v_south), (u_slot, v_north)
+                    in_dir_idx, out_dir_idx = 0, 0
                 portal_assignments[(net_id, g_idx, pid)] = _PortalPassInfo(
                     portal_id=pid,
                     slot_idx=slot_idx,
                     slot_in=s_in,
                     slot_out=s_out,
                     orientation="V",
+                    in_dir_idx=in_dir_idx,
+                    out_dir_idx=out_dir_idx,
                 )
 
     reserved_stubs: dict[tuple[int, int], set[str]] = {}
@@ -1213,6 +1248,34 @@ def route_schematic(
                     if wv > scene_v_max:
                         scene_v_max = wv
 
+    # Why not extend reserved_stubs outward: hard-blocking approach vertices shifts the corner bottleneck outward and blocks perpendicular CrossingBridge intersections.
+    raw_portal_lane_locks: dict[tuple[int, int], list[tuple[str, str]]] = {}
+    for (net_id, _, pid), pinfo in portal_assignments.items():
+        depth = min(
+            PORTAL_APRON_MAX_TRACKS,
+            max(PORTAL_APRON_MIN_TRACKS, len(portal_requests.get(pid, ()))),
+        )
+        req_foreign_orient = "V" if pinfo.orientation == "H" else "H"
+        du_in, dv_in = -_DIRS[pinfo.in_dir_idx][0], -_DIRS[pinfo.in_dir_idx][1]
+        du_out, dv_out = _DIRS[pinfo.out_dir_idx][0], _DIRS[pinfo.out_dir_idx][1]
+        lock_entry = (net_id, req_foreign_orient)
+        for base_pt, du, dv in (
+            (pinfo.slot_in, du_in, dv_in),
+            (pinfo.slot_out, du_out, dv_out),
+        ):
+            for k in range(1, depth + 1):
+                ap_pt = (base_pt[0] + k * du, base_pt[1] + k * dv)
+                if ap_pt in blocked_vertices or ap_pt in reserved_stubs:
+                    break
+                bucket = raw_portal_lane_locks.setdefault(ap_pt, [])
+                if lock_entry not in bucket:
+                    bucket.append(lock_entry)
+    portal_lane_locks: dict[tuple[int, int], tuple[tuple[str, str], ...]] | None = (
+        {pt: tuple(entries) for pt, entries in raw_portal_lane_locks.items()}
+        if raw_portal_lane_locks
+        else None
+    )
+
     canvas_bounds = (
         scene_u_min - _CANVAS_PAD_TRACKS,
         scene_v_min - _CANVAS_PAD_TRACKS,
@@ -1269,8 +1332,27 @@ def route_schematic(
             wall_edge_penalty,
             start_dir_idx=start_dir_idx,
             target_port_entry_dirs=target_port_entry_dirs,
+            portal_lane_locks=portal_lane_locks,
         )
         if found is not None:
+            return found
+        found = _astar_manhattan(
+            src_pt,
+            goal_set,
+            goal_boxes,
+            canvas_bounds,
+            nid,
+            blocked_vertices,
+            reserved_stubs,
+            edge_owner,
+            vertex_nets,
+            net_mask,
+            wall_edge_penalty,
+            start_dir_idx=start_dir_idx,
+            target_port_entry_dirs=target_port_entry_dirs,
+            portal_lane_locks=portal_lane_locks,
+        )
+        if found is not None or portal_lane_locks is None:
             return found
         return _astar_manhattan(
             src_pt,
@@ -1286,6 +1368,7 @@ def route_schematic(
             wall_edge_penalty,
             start_dir_idx=start_dir_idx,
             target_port_entry_dirs=target_port_entry_dirs,
+            portal_lane_locks=None,
         )
 
     pending_routed_meta: dict[str, dict[str, Any]] = {}
@@ -1367,7 +1450,7 @@ def route_schematic(
                     [(pinfo.slot_in[0], pinfo.slot_in[1], pinfo.slot_in[0], pinfo.slot_in[1])],
                     net_id,
                     start_dir_idx=cur_dir_idx,
-                    target_port_entry_dirs=None,
+                    target_port_entry_dirs={pinfo.slot_in: pinfo.in_dir_idx},
                 )
                 if hop is None:
                     diagnostics.append(
@@ -1408,7 +1491,7 @@ def route_schematic(
                         (pinfo.slot_out[0], pinfo.slot_out[1], pinfo.slot_out[0], pinfo.slot_out[1])
                     )
                 cur_pt = pinfo.slot_out
-                cur_dir_idx = -1
+                cur_dir_idx = pinfo.out_dir_idx
                 branch_idx += 1
 
             for wp_pt in waypoints_sg:

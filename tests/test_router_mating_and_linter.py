@@ -282,6 +282,89 @@ class TestPortalsZonesAndVirtualRails(unittest.TestCase):
         self.assertEqual(routing.nets["N_BOT"].portal_slots["BULK_1"], 2)
         self.assertEqual(len(routing.crossing_bridges), 0)
 
+    def test_portal_apron_prevents_middle_slot_corner_blockade_and_allows_perpendicular_cross(
+        self,
+    ) -> None:
+        """Verify multi-slot portal aprons block foreign corners while allowing perpendicular bridges."""
+        spec_h = {
+            "schema_version": "0.1",
+            "components": {
+                "J_SRC": {
+                    "stencil": "plug_connector",
+                    "pos": [0.0, 4.0],
+                    "pins": ["1", "2", "3", "4"],
+                    "sides": "single",
+                },
+                "GROM": {"stencil": "grommet", "pos": [6.0, 3.25]},
+                "J_DST": {
+                    "stencil": "receptacle_connector",
+                    "pos": [12.0, 4.0],
+                    "pins": ["1", "2", "3", "4"],
+                    "sides": "single",
+                },
+                "V_TOP": {"stencil": "dc_source", "pos": [5.0, 0.0], "nc_ports": ["pos"]},
+                "V_BOT": {"stencil": "dc_source", "pos": [5.0, 8.0], "nc_ports": ["neg"]},
+            },
+            "nets": [
+                {"id": "X_VERT", "from": "V_TOP.neg", "to": "V_BOT.pos", "style": "WIRE_GND"},
+                *[
+                    {
+                        "id": f"N{i}",
+                        "from": f"J_SRC.{i}",
+                        "to": f"J_DST.{i}",
+                        "style": "WIRE_SIG",
+                        "via": ["GROM"],
+                    }
+                    for i in range(1, 5)
+                ],
+            ],
+        }
+        _, _, routing_h, route_diags_h, report_h = _compile_pipeline(spec_h, max_crossings=6)
+        self.assertEqual(route_diags_h, [])
+        self.assertEqual(report_h.error_count, 0)
+        self.assertEqual(
+            [routing_h.nets[f"N{i}"].portal_slots["GROM"] for i in range(1, 5)],
+            [0, 1, 2, 3],
+        )
+        self.assertEqual(len(routing_h.crossing_bridges), 4)
+        for bridge in routing_h.crossing_bridges:
+            self.assertEqual(bridge.vertical_net_id, "X_VERT")
+            self.assertEqual(bridge.subgrid[0], 20)
+        for owners in _expand_unit_edges(routing_h).values():
+            self.assertEqual(len(set(owners)), 1)
+
+        spec_v = {
+            "schema_version": "0.1",
+            "components": {
+                "SRC_0": {"stencil": "dc_source", "pos": [3.0, 0.0], "nc_ports": ["pos"]},
+                "SRC_1": {"stencil": "dc_source", "pos": [5.0, 0.0], "nc_ports": ["pos"]},
+                "SRC_2": {"stencil": "dc_source", "pos": [7.0, 0.0], "nc_ports": ["pos"]},
+                "BULK_V": {"stencil": "bulkhead_pass", "pos": [3.0, 5.0], "rot": 90},
+                "DST_0": {"stencil": "dc_source", "pos": [2.0, 10.0], "nc_ports": ["neg"]},
+                "DST_1": {"stencil": "dc_source", "pos": [4.0, 10.0], "nc_ports": ["neg"]},
+                "DST_2": {"stencil": "dc_source", "pos": [6.0, 10.0], "nc_ports": ["neg"]},
+            },
+            "nets": [
+                {
+                    "id": f"V_NET_{i}",
+                    "from": f"SRC_{i}.neg",
+                    "to": f"DST_{i}.pos",
+                    "style": "WIRE_SIG",
+                    "via": ["BULK_V"],
+                }
+                for i in range(3)
+            ],
+        }
+        _, _, routing_v, route_diags_v, report_v = _compile_pipeline(spec_v)
+        self.assertEqual(route_diags_v, [])
+        self.assertEqual(report_v.error_count, 0)
+        self.assertEqual(
+            [routing_v.nets[f"V_NET_{i}"].portal_slots["BULK_V"] for i in range(3)],
+            [0, 1, 2],
+        )
+        for owners in _expand_unit_edges(routing_v).values():
+            self.assertEqual(len(set(owners)), 1)
+
     def test_zone_wall_penalty_versus_border_none(self) -> None:
         def _build_wall_spec(border_mode: str) -> dict:
             return {
