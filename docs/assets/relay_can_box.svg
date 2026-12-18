@@ -1,0 +1,261 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="schemgrid-root" data-color-mode="auto" viewBox="-60 -96 1170 846" width="1170" height="846">
+<!-- schemgrid-spec-sha256: b541d0cff1655bd2a5a3f65823ecf8e8f450be96f500b3160ee0d98d5480543d -->
+<style>.schemgrid-root{--sg-bg:#FFFFFF;--sg-paper:#FFFFFF;--sg-surface:#FFFFFF;--sg-ink:#000000;--sg-ink-muted:#0F172A;--sg-accent:#0F172A;--sg-zone-border:#475569;--sg-label-bg:#FFFFFF;}
+@media (prefers-color-scheme: dark){.schemgrid-root{--sg-bg:#0F172A;--sg-paper:#0F172A;--sg-surface:#0F172A;--sg-ink:#F8FAFC;--sg-ink-muted:#CBD5E1;--sg-accent:#38BDF8;--sg-zone-border:#38BDF8;--sg-label-bg:#0F172A;}}
+.sg-bg{fill:var(--sg-bg);}
+.sg-stroke-ink{stroke:var(--sg-ink);}
+.sg-stroke-ink-muted{stroke:var(--sg-ink-muted);}
+.sg-stroke-accent{stroke:var(--sg-accent);}
+.sg-stroke-paper{stroke:var(--sg-paper);}
+.sg-stroke-zone-border{stroke:var(--sg-zone-border);}
+.sg-fill-ink{fill:var(--sg-ink);}
+.sg-fill-ink-muted{fill:var(--sg-ink-muted);}
+.sg-fill-accent{fill:var(--sg-accent);}
+.sg-fill-paper{fill:var(--sg-paper);}
+.sg-fill-surface{fill:var(--sg-surface);}
+.sg-fill-label-bg{fill:var(--sg-label-bg);}
+.sg-fill-bg{fill:var(--sg-bg);}
+.sg-text{font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;}</style>
+<rect class="sg-bg" x="-60" y="-96" width="1170" height="846" fill="#FFFFFF"/>
+<rect class="sg-sheet-border sg-stroke-ink" x="-48" y="-84" width="1146" height="822" fill="none" stroke="#000000" stroke-width="1.5"/>
+<g id="layer-zones">
+<g id="zone:RELAY_BOX" class="sg-zone" data-border="solid">
+<rect class="sg-zone-rect sg-stroke-zone-border" x="-20" y="-40" width="520" height="530" fill="none" stroke="#475569" stroke-width="1.25"/>
+<text class="sg-text sg-zone-label sg-fill-ink-muted" x="-12" y="-46" fill="#0F172A" font-size="10" text-anchor="start" dominant-baseline="auto">Relay &amp; Power Enclosure</text>
+</g>
+<g id="zone:FIELD_HARNESS" class="sg-zone" data-border="dashed">
+<rect class="sg-zone-rect sg-stroke-zone-border" x="620" y="210" width="450" height="280" fill="none" stroke="#475569" stroke-width="1.25" stroke-dasharray="6,4"/>
+<text class="sg-text sg-zone-label sg-fill-ink-muted" x="628" y="204" fill="#0F172A" font-size="10" text-anchor="start" dominant-baseline="auto">Field CAN &amp; Load Harness</text>
+</g>
+</g>
+<g id="layer-nets">
+<g id="net:VBAT_RAW" class="sg-net" data-style="WIRE_PWR">
+<path class="sg-net-path sg-stroke-ink" d="M 60 60 L 60 50 M 140 40 L 130 40 M 60 50 L 60 40 L 130 40" fill="none" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g id="net:VBAT_FUSED" class="sg-net" data-style="WIRE_PWR">
+<path class="sg-net-path sg-stroke-ink" d="M 180 40 L 190 40 M 240 110 L 230 110 M 410 110 L 420 110 M 190 40 L 230 40 L 230 110 M 420 110 L 420 80 L 230 80" fill="none" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle class="sg-junction-dot sg-fill-ink" cx="230" cy="80" r="3" fill="#000000" stroke="none"/>
+</g>
+<g id="net:IGN_COIL" class="sg-net" data-style="WIRE_SIG">
+<path class="sg-net-path sg-stroke-ink" d="M 280 110 L 290 110 M 350 110 L 340 110 M 290 110 L 340 110" fill="none" stroke="#000000" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g id="net:WORK_FEED" class="sg-net" data-style="WIRE_PWR">
+<path class="sg-net-path sg-stroke-ink" d="M 100 290 L 110 290 M 740 270 L 730 270 M 920 420 L 930 420 M 410 130 L 420 130 M 110 290 L 440 290 L 440 280 L 480 280 M 480 280 L 520 280 M 520 280 L 730 280 L 730 270 M 930 420 L 930 300 L 730 300 L 730 280 M 420 130 L 420 290" fill="none" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle class="sg-junction-dot sg-fill-ink" cx="420" cy="290" r="3" fill="#000000" stroke="none"/>
+<circle class="sg-junction-dot sg-fill-ink" cx="730" cy="280" r="3" fill="#000000" stroke="none"/>
+</g>
+<g id="net:CAN_H_TERM" class="sg-net" data-style="CAN_TWISTED_PAIR">
+<path class="sg-net-path sg-net-outer sg-stroke-ink" d="M 100 330 L 110 330 M 200 330 L 190 330 M 110 330 L 190 330" fill="none" stroke="#000000" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5,3"/>
+<path class="sg-net-core sg-stroke-paper" d="M 100 330 L 110 330 M 200 330 L 190 330 M 110 330 L 190 330" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g id="net:CAN_L_TERM" class="sg-net" data-style="CAN_TWISTED_PAIR">
+<path class="sg-net-path sg-net-outer sg-stroke-ink" d="M 100 350 L 110 350 M 200 410 L 190 410 M 110 350 L 190 350 L 190 410" fill="none" stroke="#000000" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5,3"/>
+<path class="sg-net-core sg-stroke-paper" d="M 100 350 L 110 350 M 200 410 L 190 410 M 110 350 L 190 350 L 190 410" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g id="net:CAN_H" class="sg-net" data-style="CAN_TWISTED_PAIR">
+<path class="sg-net-path sg-net-outer sg-stroke-ink" d="M 240 330 L 250 330 M 840 420 L 830 420 M 420 350 L 420 340 M 680 410 L 680 400 M 250 330 L 470 330 L 470 290 L 480 290 M 480 290 L 520 290 M 520 290 L 720 290 L 720 420 L 830 420 M 420 340 L 420 330 M 680 400 L 720 400" fill="none" stroke="#000000" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5,3"/>
+<path class="sg-net-core sg-stroke-paper" d="M 240 330 L 250 330 M 840 420 L 830 420 M 420 350 L 420 340 M 680 410 L 680 400 M 250 330 L 470 330 L 470 290 L 480 290 M 480 290 L 520 290 M 520 290 L 720 290 L 720 420 L 830 420 M 420 340 L 420 330 M 680 400 L 720 400" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<circle class="sg-junction-dot sg-fill-ink" cx="420" cy="330" r="3" fill="#000000" stroke="none"/>
+<circle class="sg-junction-dot sg-fill-ink" cx="720" cy="400" r="3" fill="#000000" stroke="none"/>
+</g>
+<g id="net:CAN_L" class="sg-net" data-style="CAN_TWISTED_PAIR">
+<path class="sg-net-path sg-net-outer sg-stroke-ink" d="M 240 410 L 250 410 M 840 440 L 830 440 M 420 390 L 420 400 M 680 450 L 680 460 M 250 410 L 480 410 L 480 300 M 480 300 L 520 300 M 520 300 L 650 300 L 650 470 L 830 470 L 830 440 M 420 400 L 420 410 M 680 460 L 680 470" fill="none" stroke="#000000" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5,3"/>
+<path class="sg-net-core sg-stroke-paper" d="M 240 410 L 250 410 M 840 440 L 830 440 M 420 390 L 420 400 M 680 450 L 680 460 M 250 410 L 480 410 L 480 300 M 480 300 L 520 300 M 520 300 L 650 300 L 650 470 L 830 470 L 830 440 M 420 400 L 420 410 M 680 460 L 680 470" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<circle class="sg-junction-dot sg-fill-ink" cx="420" cy="410" r="3" fill="#000000" stroke="none"/>
+<circle class="sg-junction-dot sg-fill-ink" cx="680" cy="470" r="3" fill="#000000" stroke="none"/>
+</g>
+<g id="net:GND_CHASSIS" class="sg-net" data-style="WIRE_GND">
+<path class="sg-net-path sg-stroke-ink" d="M 60 170 L 60 160 M 60 100 L 60 110 M 350 130 L 340 130 M 1020 430 L 1020 420 M 920 440 L 930 440 M 780 270 L 790 270 M 60 160 L 60 110 M 340 130 L 290 130 L 290 140 L 60 140 M 1020 420 L 940 420 L 940 440 L 930 440 M 790 270 L 940 270 L 940 420" fill="none" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6,3"/>
+<circle class="sg-junction-dot sg-fill-ink" cx="60" cy="140" r="3" fill="#000000" stroke="none"/>
+<circle class="sg-junction-dot sg-fill-ink" cx="940" cy="420" r="3" fill="#000000" stroke="none"/>
+</g>
+</g>
+<g id="layer-components">
+<g id="comp:BAT1" class="sg-component" data-stencil="dc_source" transform="translate(60,80)">
+<g class="sg-symbol">
+<line class="sg-prim sg-stroke-ink" x1="0" y1="-20" x2="0" y2="-6" stroke="#000000" fill="none" stroke-width="1.75" vector-effect="non-scaling-stroke"/>
+<line class="sg-prim sg-stroke-ink" x1="-14" y1="-6" x2="14" y2="-6" stroke="#000000" fill="none" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<line class="sg-prim sg-stroke-ink" x1="-8" y1="0" x2="8" y2="0" stroke="#000000" fill="none" stroke-width="2.5" vector-effect="non-scaling-stroke"/>
+<line class="sg-prim sg-stroke-ink" x1="-14" y1="6" x2="14" y2="6" stroke="#000000" fill="none" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<line class="sg-prim sg-stroke-ink" x1="-8" y1="12" x2="8" y2="12" stroke="#000000" fill="none" stroke-width="2.5" vector-effect="non-scaling-stroke"/>
+<line class="sg-prim sg-stroke-ink" x1="0" y1="12" x2="0" y2="20" stroke="#000000" fill="none" stroke-width="1.75" vector-effect="non-scaling-stroke"/>
+<line class="sg-prim sg-stroke-ink" x1="9" y1="-14" x2="15" y2="-14" stroke="#000000" fill="none" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
+<line class="sg-prim sg-stroke-ink" x1="12" y1="-17" x2="12" y2="-11" stroke="#000000" fill="none" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
+</g>
+<text class="sg-text sg-comp-label sg-fill-ink" transform="translate(53.2,0)" fill="#000000" font-size="12" text-anchor="middle" dominant-baseline="central">12V BAT</text>
+</g>
+<g id="comp:F1" class="sg-component" data-stencil="fuse" transform="translate(160,40)">
+<g class="sg-symbol">
+<line class="sg-prim sg-stroke-ink" x1="-20" y1="0" x2="-12" y2="0" stroke="#000000" fill="none" stroke-width="1.75" vector-effect="non-scaling-stroke"/>
+<rect class="sg-prim sg-stroke-ink sg-fill-paper" x="-12" y="-6" width="24" height="12" stroke="#000000" fill="#FFFFFF" stroke-width="1.75" vector-effect="non-scaling-stroke"/>
+<path class="sg-prim sg-stroke-ink" d="M -12 0 Q -6 -7 0 0 Q 6 7 12 0" stroke="#000000" fill="none" stroke-width="1.75" vector-effect="non-scaling-stroke"/>
+<line class="sg-prim sg-stroke-ink" x1="12" y1="0" x2="20" y2="0" stroke="#000000" fill="none" stroke-width="1.75" vector-effect="non-scaling-stroke"/>
+</g>
+<text class="sg-text sg-comp-label sg-fill-ink" transform="translate(0,-43)" fill="#000000" font-size="12" text-anchor="middle" dominant-baseline="central"><tspan x="0" y="-7.5" font-size="12">F1 15A</tspan><tspan x="0" y="7.5" font-size="10">ATO-15A</tspan></text>
+</g>
+<g id="comp:SW1" class="sg-component" data-stencil="spst_switch" transform="translate(260,110)">
+<g class="sg-symbol">
+<line class="sg-prim sg-stroke-ink" x1="-20" y1="0" x2="-10" y2="0" stroke="#000000" fill="none" stroke-width="1.75" vector-effect="non-scaling-stroke"/>
+<circle class="sg-prim sg-stroke-ink sg-fill-paper" cx="-10" cy="0" r="2.5" stroke="#000000" fill="#FFFFFF" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
+<line class="sg-prim sg-stroke-ink" x1="-8" y1="-1" x2="10" y2="-10" stroke="#000000" fill="none" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<circle class="sg-prim sg-stroke-ink sg-fill-paper" cx="10" cy="0" r="2.5" stroke="#000000" fill="#FFFFFF" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
+<line class="sg-prim sg-stroke-ink" x1="12.5" y1="0" x2="20" y2="0" stroke="#000000" fill="none" stroke-width="1.75" vector-effect="non-scaling-stroke"/>
+</g>
+<text class="sg-text sg-comp-label sg-fill-ink" transform="translate(0,-49.5)" fill="#000000" font-size="12" text-anchor="middle" dominant-baseline="central">IGN SW</text>
+</g>
+<g id="comp:K1" class="sg-component" data-stencil="spst_relay" transform="translate(380,120)">
+<g class="sg-symbol">
+<rect class="sg-prim sg-stroke-ink sg-fill-paper" x="-24" y="-24" width="48" height="48" stroke="#000000" fill="#FFFFFF" stroke-width="1.75" vector-effect="non-scaling-stroke"/>
+<rect class="sg-prim sg-stroke-ink" x="-18" y="-10" width="12" height="20" stroke="#000000" fill="none" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
+<line class="sg-prim sg-stroke-ink" x1="-18" y1="-10" x2="-6" y2="10" stroke="#000000" fill="none" stroke-width="1.25" vector-effect="non-scaling-stroke"/>
+<line class="sg-prim sg-stroke-ink" x1="-30" y1="-10" x2="-18" y2="-10" stroke="#000000" fill="none" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
+<line class="sg-prim sg-stroke-ink" x1="-30" y1="10" x2="-18" y2="10" stroke="#000000" fill="none" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
+<line class="sg-prim sg-stroke-ink" x1="-6" y1="0" x2="8" y2="0" stroke="#000000" fill="none" stroke-width="1.25" stroke-dasharray="3,2" vector-effect="non-scaling-stroke"/>
+<circle class="sg-prim sg-stroke-ink sg-fill-paper" cx="12" cy="-10" r="2.25" stroke="#000000" fill="#FFFFFF" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
+<circle class="sg-prim sg-stroke-ink sg-fill-paper" cx="12" cy="10" r="2.25" stroke="#000000" fill="#FFFFFF" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
+<line class="sg-prim sg-stroke-ink" x1="12" y1="-7.75" x2="6" y2="8" stroke="#000000" fill="none" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<line class="sg-prim sg-stroke-ink" x1="14.25" y1="-10" x2="30" y2="-10" stroke="#000000" fill="none" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
+<line class="sg-prim sg-stroke-ink" x1="14.25" y1="10" x2="30" y2="10" stroke="#000000" fill="none" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
+</g>
+<text class="sg-text sg-comp-label sg-fill-ink" transform="translate(-10,53)" fill="#000000" font-size="12" text-anchor="middle" dominant-baseline="central"><tspan x="0" y="-7.5" font-size="12">K1 MAIN</tspan><tspan x="0" y="7.5" font-size="10">ISO-280-12V</tspan></text>
+</g>
+<g id="comp:GND_BOX" class="sg-component" data-stencil="gnd_chassis" transform="translate(60,180)">
+<g class="sg-symbol">
+<line class="sg-prim sg-stroke-ink" x1="0" y1="-10" x2="0" y2="2" stroke="#000000" fill="none" stroke-width="1.75" vector-effect="non-scaling-stroke"/>
+<line class="sg-prim sg-stroke-ink" x1="-8" y1="2" x2="8" y2="2" stroke="#000000" fill="none" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<line class="sg-prim sg-stroke-ink" x1="-7" y1="2" x2="-10" y2="9" stroke="#000000" fill="none" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
+<line class="sg-prim sg-stroke-ink" x1="0" y1="2" x2="-3" y2="9" stroke="#000000" fill="none" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
+<line class="sg-prim sg-stroke-ink" x1="7" y1="2" x2="4" y2="9" stroke="#000000" fill="none" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
+</g>
+<text class="sg-text sg-comp-label sg-fill-ink" transform="translate(0,25.5)" fill="#000000" font-size="12" text-anchor="middle" dominant-baseline="central">GND</text>
+</g>
+<g id="comp:J1" class="sg-component" data-stencil="plug_connector" transform="translate(80,340)">
+<g class="sg-symbol">
+<rect class="sg-prim sg-stroke-ink sg-fill-paper" x="-16" y="-60" width="30" height="120" stroke="#000000" fill="#FFFFFF" stroke-width="1.75" vector-effect="non-scaling-stroke"/>
+<line class="sg-prim sg-stroke-ink" x1="14" y1="-50" x2="20" y2="-50" stroke="#000000" fill="none" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<line class="sg-prim sg-stroke-ink" x1="14" y1="-30" x2="20" y2="-30" stroke="#000000" fill="none" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<line class="sg-prim sg-stroke-ink" x1="14" y1="-10" x2="20" y2="-10" stroke="#000000" fill="none" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<line class="sg-prim sg-stroke-ink" x1="14" y1="10" x2="20" y2="10" stroke="#000000" fill="none" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<line class="sg-prim sg-stroke-ink" x1="14" y1="30" x2="20" y2="30" stroke="#000000" fill="none" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<line class="sg-prim sg-stroke-ink" x1="14" y1="50" x2="20" y2="50" stroke="#000000" fill="none" stroke-width="2" vector-effect="non-scaling-stroke"/>
+</g>
+<text class="sg-text sg-comp-label sg-fill-ink" transform="translate(0,-75.5)" fill="#000000" font-size="12" text-anchor="middle" dominant-baseline="central">J1 DT06-6S</text>
+</g>
+<g id="comp:TAP1" class="sg-component" data-stencil="can_tee_tap" transform="translate(220,330)">
+<g class="sg-symbol">
+<rect class="sg-prim sg-stroke-ink sg-fill-paper" x="-14" y="-8" width="28" height="16" stroke="#000000" fill="#FFFFFF" stroke-width="1.75" vector-effect="non-scaling-stroke"/>
+<line class="sg-prim sg-stroke-ink" x1="-20" y1="0" x2="20" y2="0" stroke="#000000" fill="none" stroke-width="1.75" vector-effect="non-scaling-stroke"/>
+<line class="sg-prim sg-stroke-ink" x1="0" y1="0" x2="0" y2="20" stroke="#000000" fill="none" stroke-width="1.75" vector-effect="non-scaling-stroke"/>
+<circle class="sg-prim sg-stroke-ink sg-fill-ink" cx="0" cy="0" r="3" stroke="#000000" fill="#000000" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
+</g>
+<text class="sg-text sg-comp-label sg-fill-ink" transform="translate(10,35.5)" fill="#000000" font-size="12" text-anchor="middle" dominant-baseline="central">CAN_TAP_A</text>
+</g>
+<g id="comp:TAP2" class="sg-component" data-stencil="can_tee_tap" transform="translate(220,410)">
+<g class="sg-symbol">
+<rect class="sg-prim sg-stroke-ink sg-fill-paper" x="-14" y="-8" width="28" height="16" stroke="#000000" fill="#FFFFFF" stroke-width="1.75" vector-effect="non-scaling-stroke"/>
+<line class="sg-prim sg-stroke-ink" x1="-20" y1="0" x2="20" y2="0" stroke="#000000" fill="none" stroke-width="1.75" vector-effect="non-scaling-stroke"/>
+<line class="sg-prim sg-stroke-ink" x1="0" y1="0" x2="0" y2="20" stroke="#000000" fill="none" stroke-width="1.75" vector-effect="non-scaling-stroke"/>
+<circle class="sg-prim sg-stroke-ink sg-fill-ink" cx="0" cy="0" r="3" stroke="#000000" fill="#000000" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
+</g>
+<text class="sg-text sg-comp-label sg-fill-ink" transform="translate(0,35.5)" fill="#000000" font-size="12" text-anchor="middle" dominant-baseline="central">CAN_TAP_B</text>
+</g>
+<g id="comp:TERM_A" class="sg-component" data-stencil="term_resistor_120" transform="translate(420,370)">
+<g class="sg-symbol">
+<line class="sg-prim sg-stroke-ink" x1="0" y1="-20" x2="0" y2="-12" stroke="#000000" fill="none" stroke-width="1.75" vector-effect="non-scaling-stroke"/>
+<polyline class="sg-prim sg-stroke-ink" points="0,-12 6,-9 -6,-4.5 6,0 -6,4.5 6,9 0,12" stroke="#000000" fill="none" stroke-width="1.75" vector-effect="non-scaling-stroke"/>
+<line class="sg-prim sg-stroke-ink" x1="0" y1="12" x2="0" y2="20" stroke="#000000" fill="none" stroke-width="1.75" vector-effect="non-scaling-stroke"/>
+</g>
+<text class="sg-text sg-comp-label sg-fill-ink" transform="translate(-78.4,0)" fill="#000000" font-size="12" text-anchor="middle" dominant-baseline="central">R_TERM 120 Ohm</text>
+</g>
+<g id="comp:GROM1" class="sg-component" data-stencil="grommet" transform="translate(500,290)">
+<g class="sg-symbol">
+<ellipse class="sg-prim sg-stroke-ink sg-fill-paper" cx="0" cy="0" rx="8" ry="14" stroke="#000000" fill="#FFFFFF" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<ellipse class="sg-prim sg-stroke-ink" cx="0" cy="0" rx="4" ry="8" stroke="#000000" fill="none" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
+</g>
+<text class="sg-text sg-comp-label sg-fill-ink" transform="translate(0,-35.5)" fill="#000000" font-size="12" text-anchor="middle" dominant-baseline="central">BLKHD_GROM</text>
+</g>
+<g id="comp:LAMP1" class="sg-component" data-stencil="indicator_lamp" transform="translate(760,270)">
+<g class="sg-symbol">
+<line class="sg-prim sg-stroke-ink" x1="-20" y1="0" x2="-12" y2="0" stroke="#000000" fill="none" stroke-width="1.75" vector-effect="non-scaling-stroke"/>
+<circle class="sg-prim sg-stroke-ink sg-fill-paper" cx="0" cy="0" r="12" stroke="#000000" fill="#FFFFFF" stroke-width="1.75" vector-effect="non-scaling-stroke"/>
+<line class="sg-prim sg-stroke-ink" x1="-8.5" y1="-8.5" x2="8.5" y2="8.5" stroke="#000000" fill="none" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
+<line class="sg-prim sg-stroke-ink" x1="8.5" y1="-8.5" x2="-8.5" y2="8.5" stroke="#000000" fill="none" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
+<line class="sg-prim sg-stroke-ink" x1="12" y1="0" x2="20" y2="0" stroke="#000000" fill="none" stroke-width="1.75" vector-effect="non-scaling-stroke"/>
+</g>
+<text class="sg-text sg-comp-label sg-fill-ink" transform="translate(0,-35.5)" fill="#000000" font-size="12" text-anchor="middle" dominant-baseline="central">WORK_LAMP</text>
+</g>
+<g id="comp:TERM_B" class="sg-component" data-stencil="term_resistor_120" transform="translate(680,430)">
+<g class="sg-symbol">
+<line class="sg-prim sg-stroke-ink" x1="0" y1="-20" x2="0" y2="-12" stroke="#000000" fill="none" stroke-width="1.75" vector-effect="non-scaling-stroke"/>
+<polyline class="sg-prim sg-stroke-ink" points="0,-12 6,-9 -6,-4.5 6,0 -6,4.5 6,9 0,12" stroke="#000000" fill="none" stroke-width="1.75" vector-effect="non-scaling-stroke"/>
+<line class="sg-prim sg-stroke-ink" x1="0" y1="12" x2="0" y2="20" stroke="#000000" fill="none" stroke-width="1.75" vector-effect="non-scaling-stroke"/>
+</g>
+<text class="sg-text sg-comp-label sg-fill-ink" transform="translate(78.4,10)" fill="#000000" font-size="12" text-anchor="middle" dominant-baseline="central">R_TERM 120 Ohm</text>
+</g>
+<g id="comp:ECU1" class="sg-component" data-stencil="ecu_box" transform="translate(880,430)">
+<g class="sg-symbol" transform="scale(-1,1)">
+<rect class="sg-prim sg-stroke-ink sg-fill-paper" x="-36" y="-20" width="72" height="40" stroke="#000000" fill="#FFFFFF" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<rect class="sg-prim sg-stroke-ink" x="-32" y="-16" width="64" height="32" stroke="#000000" fill="none" stroke-width="1.2" vector-effect="non-scaling-stroke"/>
+<line class="sg-prim sg-stroke-ink" x1="-40" y1="-10" x2="-36" y2="-10" stroke="#000000" fill="none" stroke-width="1.75" vector-effect="non-scaling-stroke"/>
+<line class="sg-prim sg-stroke-ink" x1="-40" y1="10" x2="-36" y2="10" stroke="#000000" fill="none" stroke-width="1.75" vector-effect="non-scaling-stroke"/>
+<line class="sg-prim sg-stroke-ink" x1="36" y1="-10" x2="40" y2="-10" stroke="#000000" fill="none" stroke-width="1.75" vector-effect="non-scaling-stroke"/>
+<line class="sg-prim sg-stroke-ink" x1="36" y1="10" x2="40" y2="10" stroke="#000000" fill="none" stroke-width="1.75" vector-effect="non-scaling-stroke"/>
+</g>
+<text class="sg-text sg-comp-label sg-fill-ink" transform="translate(-10,-35.5)" fill="#000000" font-size="12" text-anchor="middle" dominant-baseline="central">IMPLEMENT ECU</text>
+</g>
+<g id="comp:GND_FLD" class="sg-component" data-stencil="gnd_chassis" transform="translate(1020,440)">
+<g class="sg-symbol">
+<line class="sg-prim sg-stroke-ink" x1="0" y1="-10" x2="0" y2="2" stroke="#000000" fill="none" stroke-width="1.75" vector-effect="non-scaling-stroke"/>
+<line class="sg-prim sg-stroke-ink" x1="-8" y1="2" x2="8" y2="2" stroke="#000000" fill="none" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<line class="sg-prim sg-stroke-ink" x1="-7" y1="2" x2="-10" y2="9" stroke="#000000" fill="none" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
+<line class="sg-prim sg-stroke-ink" x1="0" y1="2" x2="-3" y2="9" stroke="#000000" fill="none" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
+<line class="sg-prim sg-stroke-ink" x1="7" y1="2" x2="4" y2="9" stroke="#000000" fill="none" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
+</g>
+<text class="sg-text sg-comp-label sg-fill-ink" transform="translate(0,25.5)" fill="#000000" font-size="12" text-anchor="middle" dominant-baseline="central">GND</text>
+</g>
+</g>
+<g id="layer-net-labels">
+<g class="sg-net-pill" data-net-id="VBAT_RAW">
+<rect class="sg-label-bg sg-fill-label-bg sg-stroke-ink" x="70" y="29.75" width="50" height="20.5" rx="3" fill="#FFFFFF" stroke="#000000" stroke-width="1"/>
+<text class="sg-text sg-net-label sg-fill-ink" x="95" y="40" fill="#000000" font-size="10" text-anchor="middle" dominant-baseline="central">12V RAW</text>
+</g>
+<g class="sg-net-badge" data-net-id="VBAT_FUSED">
+<rect class="sg-label-bg sg-fill-label-bg sg-stroke-ink" x="312" y="69.75" width="26" height="20.5" rx="3" fill="#FFFFFF" stroke="#000000" stroke-width="1"/>
+<text class="sg-text sg-net-label sg-fill-ink" x="325" y="80" fill="#000000" font-size="10" text-anchor="middle" dominant-baseline="central">[1]</text>
+</g>
+<g class="sg-net-badge" data-net-id="IGN_COIL">
+<rect class="sg-label-bg sg-fill-label-bg sg-stroke-ink" x="309.5" y="99.75" width="26" height="20.5" rx="3" fill="#FFFFFF" stroke="#000000" stroke-width="1"/>
+<text class="sg-text sg-net-label sg-fill-ink" x="322.5" y="110" fill="#000000" font-size="10" text-anchor="middle" dominant-baseline="central">[2]</text>
+</g>
+<g class="sg-net-pill" data-net-id="WORK_FEED">
+<rect class="sg-label-bg sg-fill-label-bg sg-stroke-ink" x="247" y="279.75" width="56" height="20.5" rx="3" fill="#FFFFFF" stroke="#000000" stroke-width="1"/>
+<text class="sg-text sg-net-label sg-fill-ink" x="275" y="290" fill="#000000" font-size="10" text-anchor="middle" dominant-baseline="central">WORK 12V</text>
+</g>
+<g class="sg-net-pill" data-net-id="CAN_H">
+<rect class="sg-label-bg sg-fill-label-bg sg-stroke-ink" x="308" y="319.75" width="38" height="20.5" rx="3" fill="#FFFFFF" stroke="#000000" stroke-width="1"/>
+<text class="sg-text sg-net-label sg-fill-ink" x="327" y="330" fill="#000000" font-size="10" text-anchor="middle" dominant-baseline="central">CAN_H</text>
+</g>
+<g class="sg-net-pill" data-net-id="CAN_L">
+<rect class="sg-label-bg sg-fill-label-bg sg-stroke-ink" x="380.5" y="399.75" width="38" height="20.5" rx="3" fill="#FFFFFF" stroke="#000000" stroke-width="1"/>
+<text class="sg-text sg-net-label sg-fill-ink" x="399.5" y="410" fill="#000000" font-size="10" text-anchor="middle" dominant-baseline="central">CAN_L</text>
+</g>
+<g class="sg-net-pill" data-net-id="GND_CHASSIS">
+<rect class="sg-label-bg sg-fill-label-bg sg-stroke-ink" x="162" y="129.75" width="26" height="20.5" rx="3" fill="#FFFFFF" stroke="#000000" stroke-width="1"/>
+<text class="sg-text sg-net-label sg-fill-ink" x="175" y="140" fill="#000000" font-size="10" text-anchor="middle" dominant-baseline="central">GND</text>
+</g>
+</g>
+<g id="layer-chrome">
+<g id="layer-line-schedule" class="sg-line-schedule">
+<rect class="sg-schedule-frame sg-fill-paper sg-stroke-ink" x="-20" y="660" width="160" height="50" fill="#FFFFFF" stroke="#000000" stroke-width="1.25"/>
+<text class="sg-text sg-schedule-title sg-fill-ink" x="-12" y="672" fill="#000000" font-size="10" font-weight="bold" text-anchor="start" dominant-baseline="central">WIRE / LINE SCHEDULE</text>
+<text class="sg-text sg-schedule-row sg-fill-ink" x="-12" y="684.5" fill="#000000" font-size="10" text-anchor="start" dominant-baseline="central">[1] VBAT_FUSED: 12V FUSED</text>
+<text class="sg-text sg-schedule-row sg-fill-ink" x="-12" y="697" fill="#000000" font-size="10" text-anchor="start" dominant-baseline="central">[2] IGN_COIL: IGN COIL</text>
+</g>
+<g id="layer-title-block" class="sg-title-block sg-title-block-iso" data-style="iso_frame">
+<rect class="sg-title-block-frame sg-fill-paper sg-stroke-ink" x="790" y="530" width="280" height="90" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+<text class="sg-text sg-title-line sg-fill-ink" x="800" y="544" fill="#000000" font-size="10" font-weight="bold" text-anchor="start" dominant-baseline="central">12V Relay &amp; J1939 CAN Bulkhead Box</text>
+<text class="sg-text sg-title-line sg-fill-ink" x="800" y="556.5" fill="#000000" font-size="10" text-anchor="start" dominant-baseline="central">SG-EX-001 | A</text>
+<text class="sg-text sg-title-line sg-fill-ink" x="800" y="569" fill="#000000" font-size="10" text-anchor="start" dominant-baseline="central">grid (40px)</text>
+</g>
+</g>
+</svg>

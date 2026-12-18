@@ -1,5 +1,5 @@
-# TOKENME_VERSION: 2.4
-# STATE_ROOT: 8e459f1e
+# TOKENME_VERSION: 3.0
+# STATE_ROOT: 48296671
 # ADR_COUNT: 8
 
 # === [PURPOSE] ===
@@ -8,10 +8,9 @@ BOUNDARY: Package root (pyproject.toml, schemgrid.py, LICENSE, NOTICE), ADRs (AD
 RUNTIME: Python >= 3.11 (Standard Library Only) [#sig:1a11d8]
 
 # === [TOPOLOGY] ===
-# [SIG_DRIFT: Structural signature shifted (04b17b -> 8cf54a). Verify edge accuracy, then run `--ack` or delete [#sig:old] to re-lock.]
 pyproject.toml::project -> src/schemgrid/__init__.py::* : PEP 621 zero-dependency package root and CLI entry [#sig:3add8d]
-AGENTS.md::* -> .gitignore::* : Epistemic governance and repo ignore exclusions [#sig:6259ff]
-README.md::* -> AGENTS.md::* : Human architecture overview and dual-track governance entrypoint [#sig:04b17b]
+AGENTS.md::* -> .gitignore::* : Epistemic governance and repo ignore exclusions [#sig:e15c5d]
+README.md::* -> AGENTS.md::* : Human architecture overview and dual-track governance entrypoint [#sig:d363e2]
 src/schemgrid/schema.py::save_spec_atomic -> src/schemgrid/errors.py::SchemgridError : Atomic UTF-8 No-BOM I/O and validation diagnostics [#sig:fa4e75]
 src/schemgrid/expand.py::expand_templates -> src/schemgrid/errors.py::Diagnostic : Pre-layout template expansion and export alias errors [#sig:1f7959]
 src/schemgrid/layout.py::resolve_layout -> src/schemgrid/expand.py::expand_templates : Lazy template expansion before two-stage DAG layout [#sig:8c4181]
@@ -34,8 +33,8 @@ tests/test_svg_cli_and_bom.py::* -> src/schemgrid/cli.py::main : Stdlib unittest
 # === [SHARDS] ===
 | Scope | Shard Mount Path | Trigger Reason | Files | Est. Tokens | Child `STATE_ROOT` |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| `src/` | `./src/TOKENME.src.txt` | `SYMBOL_COUNT(219)` | 24 | ~3345t | `31dd3ce8` |
-| `tests/` | `./tests/TOKENME.tests.txt` | `SYMBOL_COUNT(98)` | 5 | ~1072t | `df25434e` |
+| `src/` | `./src/TOKENME.src.txt` | `SYMBOL_COUNT(219)` | 24 | ~3325t | `797005bc` |
+| `tests/` | `./tests/TOKENME.tests.txt` | `SYMBOL_COUNT(98)` | 5 | ~983t | `bbfa522a` |
 
 # === [ADRS] ===
 # path | hash_8hex | status | lineage | touchpoints
@@ -52,16 +51,16 @@ docs/decisions/ADR-008_2026-12-17_Private-SVG-Stencils-Monochrome-Assembly-Silho
 | Path & Span | Archetype & Budget | Hash (`content:struct`) | Deterministic AST / Structural Signature | Declarative Role & Invariants |
 | :--- | :--- | :--- | :--- | :--- |
 | `.gitignore` `[L1-L8]` | `GOVERNANCE` (<=78 B) | `134a5b4f:134a5b` | `ignore_rules=8` | Excludes .agents/, Python caches, build/dist, venv, and private-stencils/ |
-| `AGENTS.md` `[L1-L12]` | `GOVERNANCE` (<=78 B) | `c92601f1:63c4c3` | `secs=AGENTS.md — Agentic Governan, Epistemic State & Declarativ, Architectural & Continuity I` | TOKENME v2.2 epistemic routing, triage, and sig-drift governance rules |
+| `AGENTS.md` `[L1-L12]` | `GOVERNANCE` (<=78 B) | `7ec31a6d:218270` | `secs=AGENTS.md — Agentic Governan, Epistemic State & Declarativ, Architectural & Continuity I` | TOKENME v2.2 epistemic routing, triage, and sig-drift governance rules |
 | `LICENSE` `[L1-L209]` | `GOVERNANCE` (<=152 B) | `d7c33433:573180` | `license=[Apache License]` | Apache-2.0 license with Generated Diagram Output Clarification appendix |
 | `NOTICE` `[L1-L34]` | `GOVERNANCE` (<=78 B) | `cd61f09e:46d5b3` | `license=[schemgrid]` | Copyright notice, output clarification, and upstream stencil attributions |
-| `README.md` `[L1-L306]` | `SPEC_DOC` (<=179 B) | `2df7c9c3:2dcd0f` | `secs=schemgrid, Why schemgrid Exists: The Mi, Two First-Class Diagram Mode, Multi-Domain Logic Schematic, Monochrome Physical Shop Ass...` | [SIG_DRIFT: 094b5f->2dcd0f] Human architecture, Mermaid dual-surface topology, 5-subcommand CLI, portal aprons, hide_label, private SVG guide, ADR-001..008 |
+| `README.md` `[L1-L306]` | `SPEC_DOC` (<=179 B) | `2df7c9c3:2dcd0f` | `secs=schemgrid, Why schemgrid Exists: The Mi, Two First-Class Diagram Mode, Multi-Domain Logic Schematic, Monochrome Physical Shop Ass...` | Human architecture, Mermaid dual-surface topology, 5-subcommand CLI, portal aprons, hide_label, private SVG guide, ADR-001..008 |
 | `agents/SKILL.md` `[L1-L47]` | `SPEC_DOC` (<=88 B) | `09d7ada8:834304` | `secs=schemgrid Operational Skill, 1. Closed-Loop CLI Workflow, 2. Zones, Relational Layout , 3. Orientation, Thread Matin, 4. Opt-In Hose Fillets, Priv` | Portable <=120-line agent CLI workflow, THREAD_GAP, mating, and custom SVG skill |
-| `docs/assets/flame_cult_2sec_plumbing.svg` `[OPAQUE_L3]` | `OPAQUE_ASSET` (<=88 B) | `3e75d7a4:0ac65d` | `VECTOR_SVG (vector) ; meta=1/2" ; LP Supply ; Filter Wye, 1/2" ; S` | [SIG_DRIFT: 0bf0ee->0ac65d] Compiled monochrome print SVG for 2-section LP flame cultivator plumbing sheet |
-| `docs/assets/relay_can_box.svg` `[OPAQUE_L3]` | `OPAQUE_ASSET` (<=88 B) | `04dee9ca:710ebb` | `VECTOR_SVG (vector) ; meta=Relay &amp; Power Enclosure ; Field CAN &amp; Load Harness ; 12V BAT ; F1 15A ATO-15A` | Compiled adaptive auto SVG for 12V relay, Deutsch DT06-6S, and J1939 CAN box |
+| `docs/assets/flame_cult_2sec_plumbing.svg` `[INLINE_ASSET]` | `OPAQUE_ASSET` (<=88 B) | `3e75d7a4:0ac65d` | `VECTOR_SVG (vector) ; meta=1/2" ; LP Supply ; Filter Wye, 1/2" ; S` | Compiled monochrome print SVG for 2-section LP flame cultivator plumbing sheet |
+| `docs/assets/relay_can_box.svg` `[INLINE_ASSET]` | `OPAQUE_ASSET` (<=88 B) | `7e830f88:710ebb` | `VECTOR_SVG (vector) ; meta=Relay &amp; Power Enclosure ; Field CAN &amp; Load Harness ; 12V BAT ; F1 15A ATO-15A` | Compiled adaptive auto SVG for 12V relay, Deutsch DT06-6S, and J1939 CAN box |
 | `examples/flame_cult_2sec_plumbing.schematic.json` `[L1-L107]` | `DATA_SCHEMA` (<=123 B) | `ab20b9a3:7eacfb` | `json_keys=[schema_version, title, symbol_legend, title_block, zones, components...]` | Monochrome 2-section LP flame cultivator sheet with THREAD_GAP stacks, near-tip -35 labels, hide_label, and fillets |
 | `examples/hydraulic_circuit.schematic.json` `[L1-L46]` | `DATA_SCHEMA` (<=70 B) | `62bc27ca:e72304` | `json_keys=[schema_version, title, symbol_legend, title_block, zones, components...]` | ISO 1219 pump, relief, 4/3 spool valve, and cylinder reference |
 | `examples/relay_can_box.schematic.json` `[L1-L51]` | `DATA_SCHEMA` (<=70 B) | `bd1b9222:9241e6` | `json_keys=[schema_version, title, title_block, zones, components, nets]` | 12V relay, Deutsch DT06-6S, bulkhead grommet, and J1939 CAN box |
-| `pyproject.toml` `[L1-L24]` | `BUILD_CONFIG` (<=53 B) | `3379e0e7:7599d0` | `keys=[build-system, project, tool.setuptools]` | Zero-dep PEP 621 setuptools config; schemgrid CLI entry; stdlib only |
+| `pyproject.toml` `[L1-L24]` | `BUILD_CONFIG` (<=53 B) | `3379e0e7:7599d0` | `keys=[build-system, project, tool.setuptools]` | PEP 621 setuptools config; schemgrid CLI; stdlib only |
 | `schemgrid.py` `[L1-L22]` | `ORCHESTRATOR` (<=123 B) | `b94fcf14:eaefe1` | `module_script (no top-level class/def)` | Zero-install root CLI shim evicting repo root from sys.path and promoting ./src to index 0 |
 | `tools/grid-editor.html` `[L1-L3351]` | `DOMAIN_CODE` (<=385 B) | `ff88aceb:e83af7` | `syms=[expandTemplates, resolveLayout, buildMidpointGuideD, render, dumpsCanonicalSpec]` | Air-gapped single-file HTML/SVG layout canvas with 3 embedded presets, R/H/V/U hotkeys, hide_label, and custom SVG preview |

@@ -326,9 +326,15 @@ class TestPortalsZonesAndVirtualRails(unittest.TestCase):
             [routing_h.nets[f"N{i}"].portal_slots["GROM"] for i in range(1, 5)],
             [0, 1, 2, 3],
         )
-        self.assertEqual(len(routing_h.crossing_bridges), 4)
-        for bridge in routing_h.crossing_bridges:
-            self.assertEqual(bridge.vertical_net_id, "X_VERT")
+        x_vert_bridges = [
+            b for b in routing_h.crossing_bridges if b.vertical_net_id == "X_VERT"
+        ]
+        self.assertEqual(len(x_vert_bridges), 4)
+        self.assertEqual(
+            {b.horizontal_net_id for b in x_vert_bridges},
+            {"N1", "N2", "N3", "N4"},
+        )
+        for bridge in x_vert_bridges:
             self.assertEqual(bridge.subgrid[0], 20)
         for owners in _expand_unit_edges(routing_h).values():
             self.assertEqual(len(set(owners)), 1)

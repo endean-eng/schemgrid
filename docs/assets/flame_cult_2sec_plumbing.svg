@@ -1,0 +1,572 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="schemgrid-root" data-color-mode="print" viewBox="80 -57 980.8 1397" width="980.8" height="1397">
+<!-- schemgrid-spec-sha256: 70a78180e269939990a834036e368c0099cfc31588296cbc12a9072ed46942a6 -->
+<style>.schemgrid-root{--sg-bg:#FFFFFF;--sg-paper:#FFFFFF;--sg-surface:#FFFFFF;--sg-ink:#000000;--sg-ink-muted:#0F172A;--sg-accent:#0F172A;--sg-zone-border:#475569;--sg-label-bg:#FFFFFF;}
+.sg-bg{fill:var(--sg-bg);}
+.sg-stroke-ink{stroke:var(--sg-ink);}
+.sg-stroke-ink-muted{stroke:var(--sg-ink-muted);}
+.sg-stroke-accent{stroke:var(--sg-accent);}
+.sg-stroke-paper{stroke:var(--sg-paper);}
+.sg-stroke-zone-border{stroke:var(--sg-zone-border);}
+.sg-fill-ink{fill:var(--sg-ink);}
+.sg-fill-ink-muted{fill:var(--sg-ink-muted);}
+.sg-fill-accent{fill:var(--sg-accent);}
+.sg-fill-paper{fill:var(--sg-paper);}
+.sg-fill-surface{fill:var(--sg-surface);}
+.sg-fill-label-bg{fill:var(--sg-label-bg);}
+.sg-fill-bg{fill:var(--sg-bg);}
+.sg-text{font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;}</style>
+<rect class="sg-bg" x="80" y="-57" width="980.8" height="1397" fill="#FFFFFF"/>
+<g id="layer-zones">
+</g>
+<g id="layer-nets">
+<g id="net:LP_SUPPLY_IN" class="sg-net" data-style="PIPE_SUPPLY_PRI">
+<path class="sg-net-path sg-stroke-ink" d="M 560 50 L 560 60 M 560 110 L 560 100 M 560 60 L 560 100" fill="none" stroke="#000000" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon class="sg-flow-arrow sg-fill-ink" points="560,84 557,76.5 563,76.5" fill="#000000" stroke="none"/>
+</g>
+<g id="net:HOSE_SUPPLY_MAIN" class="sg-net" data-style="HOSE_ASSY_SOLID">
+<path class="sg-net-path sg-stroke-ink" d="M 560 360 L 560 380 M 560 480 L 560 460 M 560 380 L 560 460" fill="none" stroke="#000000" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g id="net:HOSE_JUMPER_L" class="sg-net" data-style="HOSE_FLEX_LP">
+<path class="sg-net-path sg-net-outer sg-stroke-ink" d="M 250 720 L 230 720 M 160 850 L 160 830 M 230 720 L 172 720 A 12 12 0 0 0 160 732 L 160 830" fill="none" stroke="#000000" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="sg-net-core sg-stroke-paper" d="M 250 720 L 230 720 M 160 850 L 160 830 M 230 720 L 172 720 A 12 12 0 0 0 160 732 L 160 830" fill="none" stroke="#FFFFFF" stroke-width="1.88" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon class="sg-flow-arrow sg-fill-ink" points="160,751.5 157,744 163,744" fill="#000000" stroke="none"/>
+</g>
+<g id="net:HOSE_JUMPER_R" class="sg-net" data-style="HOSE_FLEX_LP">
+<path class="sg-net-path sg-net-outer sg-stroke-ink" d="M 870 720 L 890 720 M 960 850 L 960 830 M 890 720 L 948 720 A 12 12 0 0 1 960 732 L 960 830" fill="none" stroke="#000000" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="sg-net-core sg-stroke-paper" d="M 870 720 L 890 720 M 960 850 L 960 830 M 890 720 L 948 720 A 12 12 0 0 1 960 732 L 960 830" fill="none" stroke="#FFFFFF" stroke-width="1.88" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon class="sg-flow-arrow sg-fill-ink" points="960,751.5 957,744 963,744" fill="#000000" stroke="none"/>
+</g>
+<g id="net:HOSE_MANIFOLD_2" class="sg-net" data-style="HOSE_ASSY_SOLID">
+<path class="sg-net-path sg-stroke-ink" d="M 360 1140 L 350 1140 M 160 1030 L 160 1050 M 350 1140 L 172 1140 A 12 12 0 0 1 160 1128 L 160 1050" fill="none" stroke="#000000" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g id="net:HOSE_MANIFOLD_3" class="sg-net" data-style="HOSE_ASSY_SOLID">
+<path class="sg-net-path sg-stroke-ink" d="M 760 1140 L 770 1140 M 960 1030 L 960 1050 M 770 1140 L 948 1140 A 12 12 0 0 0 960 1128 L 960 1050" fill="none" stroke="#000000" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+</g>
+<g id="layer-components">
+<g id="comp:CRS_MAIN" class="sg-component" data-stencil="cross_fitting" transform="translate(560,720)">
+<g class="sg-symbol">
+<path class="sg-prim sg-stroke-ink sg-fill-paper" d="M -8 -18 L 8 -18 L 8 -8 L 18 -8 L 18 8 L 8 8 L 8 18 L -8 18 L -8 8 L -18 8 L -18 -8 L -8 -8 Z" stroke="#000000" fill="#FFFFFF" stroke-width="1.75" vector-effect="non-scaling-stroke"/>
+<line class="sg-prim sg-stroke-ink" x1="0" y1="-20" x2="0" y2="-18" stroke="#000000" fill="none" stroke-width="1.75" vector-effect="non-scaling-stroke"/>
+<line class="sg-prim sg-stroke-ink" x1="0" y1="18" x2="0" y2="20" stroke="#000000" fill="none" stroke-width="1.75" vector-effect="non-scaling-stroke"/>
+<line class="sg-prim sg-stroke-ink" x1="-20" y1="0" x2="-18" y2="0" stroke="#000000" fill="none" stroke-width="1.75" vector-effect="non-scaling-stroke"/>
+<line class="sg-prim sg-stroke-ink" x1="18" y1="0" x2="20" y2="0" stroke="#000000" fill="none" stroke-width="1.75" vector-effect="non-scaling-stroke"/>
+</g>
+<text class="sg-text sg-upright-glyph sg-fill-ink" x="0" y="0" fill="#000000" font-size="11" text-anchor="middle" dominant-baseline="central">1/2"</text>
+</g>
+<g id="comp:TANK_IN" class="sg-component" data-stencil="offpage_in" transform="translate(560,30)">
+<g class="sg-symbol" transform="rotate(90)">
+<polygon class="sg-prim sg-stroke-ink sg-fill-paper" points="-18,-8 8,-8 20,0 8,8 -18,8" stroke="#000000" fill="#FFFFFF" stroke-width="1.75" vector-effect="non-scaling-stroke"/>
+</g>
+<text class="sg-text sg-comp-label sg-fill-ink" transform="translate(0,-35.5)" fill="#000000" font-size="12" text-anchor="middle" dominant-baseline="central">LP Supply</text>
+</g>
+<g id="comp:FILT1" class="sg-component" data-stencil="filter_wye" transform="translate(560,130)">
+<g class="sg-symbol" transform="rotate(90)">
+<rect class="sg-prim sg-stroke-ink sg-fill-paper" x="-16" y="-6" width="32" height="12" stroke="#000000" fill="#FFFFFF" stroke-width="1.75" vector-effect="non-scaling-stroke"/>
+<polygon class="sg-prim sg-stroke-ink sg-fill-paper" points="-4,6 6,6 14,18 4,18" stroke="#000000" fill="#FFFFFF" stroke-width="1.75" vector-effect="non-scaling-stroke"/>
+<line class="sg-prim sg-stroke-ink" x1="0" y1="6" x2="9" y2="18" stroke="#000000" fill="none" stroke-width="1.5" stroke-dasharray="3,2" vector-effect="non-scaling-stroke"/>
+<line class="sg-prim sg-stroke-ink" x1="-20" y1="0" x2="-16" y2="0" stroke="#000000" fill="none" stroke-width="1.75" vector-effect="non-scaling-stroke"/>
+<line class="sg-prim sg-stroke-ink" x1="16" y1="0" x2="20" y2="0" stroke="#000000" fill="none" stroke-width="1.75" vector-effect="non-scaling-stroke"/>
+<line class="sg-prim sg-stroke-ink" x1="10" y1="18" x2="10" y2="20" stroke="#000000" fill="none" stroke-width="1.75" vector-effect="non-scaling-stroke"/>
+</g>
+<text class="sg-text sg-comp-label sg-fill-ink" transform="translate(85.6,0)" fill="#000000" font-size="12" text-anchor="middle" dominant-baseline="central">Filter Wye, 1/2"</text>
+</g>
+<g id="comp:NIP_SUP1" class="sg-component" data-stencil="hex_nipple_npt" transform="translate(560,200)">
+<g class="sg-symbol" transform="rotate(90)">
+<rect class="sg-prim sg-stroke-ink sg-fill-paper" x="-18" y="-6" width="12" height="12" stroke="#000000" fill="#FFFFFF" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
+<rect class="sg-prim sg-stroke-ink sg-fill-paper" x="6" y="-6" width="12" height="12" stroke="#000000" fill="#FFFFFF" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
+<rect class="sg-prim sg-stroke-ink sg-fill-paper" x="-6" y="-11" width="12" height="22" stroke="#000000" fill="#FFFFFF" stroke-width="1.75" vector-effect="non-scaling-stroke"/>
+<line class="sg-prim sg-stroke-ink" x1="-6" y1="-5" x2="6" y2="-5" stroke="#000000" fill="none" stroke-width="1.25" vector-effect="non-scaling-stroke"/>
+<line class="sg-prim sg-stroke-ink" x1="-6" y1="5" x2="6" y2="5" stroke="#000000" fill="none" stroke-width="1.25" vector-effect="non-scaling-stroke"/>
+<line class="sg-prim sg-stroke-ink" x1="-20" y1="0" x2="-18" y2="0" stroke="#000000" fill="none" stroke-width="1.75" vector-effect="non-scaling-stroke"/>
+<line class="sg-prim sg-stroke-ink" x1="18" y1="0" x2="20" y2="0" stroke="#000000" fill="none" stroke-width="1.75" vector-effect="non-scaling-stroke"/>
+</g>
+</g>
+<g id="comp:SOL_M" class="sg-component" data-stencil="solenoid_assy" transform="translate(560,270)">
+<g class="sg-symbol" transform="rotate(90)">
+<rect class="sg-prim sg-stroke-ink sg-fill-paper" x="-14" y="-8" width="28" height="20" stroke="#000000" fill="#FFFFFF" stroke-width="1.75" vector-effect="non-scaling-stroke"/>
+<rect class="sg-prim sg-stroke-ink sg-fill-paper" x="-10" y="-18" width="20" height="10" stroke="#000000" fill="#FFFFFF" stroke-width="1.75" vector-effect="non-scaling-stroke"/>
+<line class="sg-prim sg-stroke-ink" x1="-20" y1="0" x2="-14" y2="0" stroke="#000000" fill="none" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<line class="sg-prim sg-stroke-ink" x1="14" y1="0" x2="20" y2="0" stroke="#000000" fill="none" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<line class="sg-prim sg-stroke-ink" x1="0" y1="-20" x2="0" y2="-18" stroke="#000000" fill="none" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
+</g>
+<text class="sg-text sg-upright-glyph sg-fill-ink" x="-2" y="0" fill="#000000" font-size="11" text-anchor="middle" dominant-baseline="central">S</text>
+<text class="sg-text sg-comp-label sg-fill-ink" transform="translate(49.6,0)" fill="#000000" font-size="12" text-anchor="middle" dominant-baseline="central">SH4U49</text>
+</g>
+<g id="comp:FLR_SUP1" class="sg-component" data-stencil="hex_nipple_npt_sae45" transform="translate(560,340)">
+<g class="sg-symbol" transform="rotate(90)">
+<rect class="sg-prim sg-stroke-ink sg-fill-paper" x="-18" y="-6" width="12" height="12" stroke="#000000" fill="#FFFFFF" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
+<rect class="sg-prim sg-stroke-ink sg-fill-paper" x="-6" y="-11" width="11" height="22" stroke="#000000" fill="#FFFFFF" stroke-width="1.75" vector-effect="non-scaling-stroke"/>
+<line class="sg-prim sg-stroke-ink" x1="-6" y1="-5" x2="5" y2="-5" stroke="#000000" fill="none" stroke-width="1.25" vector-effect="non-scaling-stroke"/>
+<line class="sg-prim sg-stroke-ink" x1="-6" y1="5" x2="5" y2="5" stroke="#000000" fill="none" stroke-width="1.25" vector-effect="non-scaling-stroke"/>
+<path class="sg-prim sg-stroke-ink sg-fill-paper" d="M 5 -7.5 L 9 -7.5 L 13.5 0 L 9 7.5 L 5 7.5 Z" stroke="#000000" fill="#FFFFFF" stroke-width="1.75" vector-effect="non-scaling-stroke"/>
+<path class="sg-prim sg-stroke-ink" d="M 12 -7.5 L 16.5 0 L 12 7.5" stroke="#000000" fill="none" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
+<path class="sg-prim sg-stroke-ink" d="M 15.5 -6 L 20 0 L 15.5 6" stroke="#000000" fill="none" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
+<line class="sg-prim sg-stroke-ink" x1="-20" y1="0" x2="-18" y2="0" stroke="#000000" fill="none" stroke-width="1.75" vector-effect="non-scaling-stroke"/>
+</g>
+<text class="sg-text sg-comp-label sg-fill-ink" transform="translate(42.4,0)" fill="#000000" font-size="12" text-anchor="middle" dominant-baseline="central">1/2"</text>
+</g>
+<g id="comp:FLR_REG_IN" class="sg-component" data-stencil="hex_nipple_npt_sae45" transform="translate(560,500)">
+<g class="sg-symbol" transform="rotate(270)">
+<rect class="sg-prim sg-stroke-ink sg-fill-paper" x="-18" y="-6" width="12" height="12" stroke="#000000" fill="#FFFFFF" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
+<rect class="sg-prim sg-stroke-ink sg-fill-paper" x="-6" y="-11" width="11" height="22" stroke="#000000" fill="#FFFFFF" stroke-width="1.75" vector-effect="non-scaling-stroke"/>
+<line class="sg-prim sg-stroke-ink" x1="-6" y1="-5" x2="5" y2="-5" stroke="#000000" fill="none" stroke-width="1.25" vector-effect="non-scaling-stroke"/>
+<line class="sg-prim sg-stroke-ink" x1="-6" y1="5" x2="5" y2="5" stroke="#000000" fill="none" stroke-width="1.25" vector-effect="non-scaling-stroke"/>
+<path class="sg-prim sg-stroke-ink sg-fill-paper" d="M 5 -7.5 L 9 -7.5 L 13.5 0 L 9 7.5 L 5 7.5 Z" stroke="#000000" fill="#FFFFFF" stroke-width="1.75" vector-effect="non-scaling-stroke"/>
+<path class="sg-prim sg-stroke-ink" d="M 12 -7.5 L 16.5 0 L 12 7.5" stroke="#000000" fill="none" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
+<path class="sg-prim sg-stroke-ink" d="M 15.5 -6 L 20 0 L 15.5 6" stroke="#000000" fill="none" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
+<line class="sg-prim sg-stroke-ink" x1="-20" y1="0" x2="-18" y2="0" stroke="#000000" fill="none" stroke-width="1.75" vector-effect="non-scaling-stroke"/>
+</g>
+<text class="sg-text sg-comp-label sg-fill-ink" transform="translate(42.4,0)" fill="#000000" font-size="12" text-anchor="middle" dominant-baseline="central">1/2"</text>
+</g>
+<g id="comp:REG1" class="sg-component" data-stencil="regulator_assy" transform="translate(560,570)">
+<g class="sg-symbol" transform="rotate(90)">
+<rect class="sg-prim sg-stroke-ink sg-fill-paper" x="-14" y="-14" width="28" height="28" stroke="#000000" fill="#FFFFFF" stroke-width="1.75" vector-effect="non-scaling-stroke"/>
+<circle class="sg-prim sg-stroke-ink" cx="0" cy="0" r="10.5" stroke="#000000" fill="none" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
+<line class="sg-prim sg-stroke-ink" x1="-20" y1="0" x2="-14" y2="0" stroke="#000000" fill="none" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<line class="sg-prim sg-stroke-ink" x1="14" y1="0" x2="20" y2="0" stroke="#000000" fill="none" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<line class="sg-prim sg-stroke-ink" x1="0" y1="-20" x2="0" y2="-14" stroke="#000000" fill="none" stroke-width="1.75" vector-effect="non-scaling-stroke"/>
+</g>
+<text class="sg-text sg-upright-glyph sg-fill-ink" x="0" y="0" fill="#000000" font-size="11" text-anchor="middle" dominant-baseline="central">R</text>
+<text class="sg-text sg-comp-label sg-fill-ink" transform="translate(-49.6,0)" fill="#000000" font-size="12" text-anchor="middle" dominant-baseline="central">1584VL</text>
+</g>
+<g id="comp:GAUGE1" class="sg-component" data-stencil="stemmed_gauge" transform="translate(630,570)">
+<g class="sg-symbol" transform="rotate(90)">
+<circle class="sg-prim sg-stroke-ink sg-fill-paper" cx="0" cy="-3" r="13" stroke="#000000" fill="#FFFFFF" stroke-width="1.75" vector-effect="non-scaling-stroke"/>
+<circle class="sg-prim sg-stroke-ink" cx="0" cy="-3" r="10" stroke="#000000" fill="none" stroke-width="1.25" vector-effect="non-scaling-stroke"/>
+<rect class="sg-prim sg-stroke-ink sg-fill-paper" x="-4" y="10" width="8" height="5" stroke="#000000" fill="#FFFFFF" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
+<line class="sg-prim sg-stroke-ink" x1="0" y1="15" x2="0" y2="20" stroke="#000000" fill="none" stroke-width="2" vector-effect="non-scaling-stroke"/>
+</g>
+<text class="sg-text sg-upright-glyph sg-fill-ink" x="3" y="0" fill="#000000" font-size="11" text-anchor="middle" dominant-baseline="central">G</text>
+<text class="sg-text sg-comp-label sg-fill-ink" transform="translate(0,-35.5)" fill="#000000" font-size="12" text-anchor="middle" dominant-baseline="central">1/4" x 60psi</text>
+</g>
+<g id="comp:NIP_REG_CRS" class="sg-component" data-stencil="hex_nipple_npt" transform="translate(560,640)">
+<g class="sg-symbol" transform="rotate(90)">
+<rect class="sg-prim sg-stroke-ink sg-fill-paper" x="-18" y="-6" width="12" height="12" stroke="#000000" fill="#FFFFFF" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
+<rect class="sg-prim sg-stroke-ink sg-fill-paper" x="6" y="-6" width="12" height="12" stroke="#000000" fill="#FFFFFF" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
+<rect class="sg-prim sg-stroke-ink sg-fill-paper" x="-6" y="-11" width="12" height="22" stroke="#000000" fill="#FFFFFF" stroke-width="1.75" vector-effect="non-scaling-stroke"/>
+<line class="sg-prim sg-stroke-ink" x1="-6" y1="-5" x2="6" y2="-5" stroke="#000000" fill="none" stroke-width="1.25" vector-effect="non-scaling-stroke"/>
+<line class="sg-prim sg-stroke-ink" x1="-6" y1="5" x2="6" y2="5" stroke="#000000" fill="none" stroke-width="1.25" vector-effect="non-scaling-stroke"/>
+<line class="sg-prim sg-stroke-ink" x1="-20" y1="0" x2="-18" y2="0" stroke="#000000" fill="none" stroke-width="1.75" vector-effect="non-scaling-stroke"/>
+<line class="sg-prim sg-stroke-ink" x1="18" y1="0" x2="20" y2="0" stroke="#000000" fill="none" stroke-width="1.75" vector-effect="non-scaling-stroke"/>
+</g>
+</g>
+<g id="comp:FLR_ARM_L" class="sg-component" data-stencil="hex_nipple_npt_sae45" transform="translate(270,720)">
+<g class="sg-symbol" transform="scale(-1,1)">
+<rect class="sg-prim sg-stroke-ink sg-fill-paper" x="-18" y="-6" width="12" height="12" stroke="#000000" fill="#FFFFFF" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
+<rect class="sg-prim sg-stroke-ink sg-fill-paper" x="-6" y="-11" width="11" height="22" stroke="#000000" fill="#FFFFFF" stroke-width="1.75" vector-effect="non-scaling-stroke"/>
+<line class="sg-prim sg-stroke-ink" x1="-6" y1="-5" x2="5" y2="-5" stroke="#000000" fill="none" stroke-width="1.25" vector-effect="non-scaling-stroke"/>
+<line class="sg-prim sg-stroke-ink" x1="-6" y1="5" x2="5" y2="5" stroke="#000000" fill="none" stroke-width="1.25" vector-effect="non-scaling-stroke"/>
+<path class="sg-prim sg-stroke-ink sg-fill-paper" d="M 5 -7.5 L 9 -7.5 L 13.5 0 L 9 7.5 L 5 7.5 Z" stroke="#000000" fill="#FFFFFF" stroke-width="1.75" vector-effect="non-scaling-stroke"/>
+<path class="sg-prim sg-stroke-ink" d="M 12 -7.5 L 16.5 0 L 12 7.5" stroke="#000000" fill="none" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
+<path class="sg-prim sg-stroke-ink" d="M 15.5 -6 L 20 0 L 15.5 6" stroke="#000000" fill="none" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
+<line class="sg-prim sg-stroke-ink" x1="-20" y1="0" x2="-18" y2="0" stroke="#000000" fill="none" stroke-width="1.75" vector-effect="non-scaling-stroke"/>
+</g>
+<text class="sg-text sg-comp-label sg-fill-ink" transform="translate(8.48,-43.97) rotate(-35)" fill="#000000" font-size="12" text-anchor="middle" dominant-baseline="central">3/8"</text>
+</g>
+<g id="comp:GLB_L" class="sg-component" data-stencil="globe_valve" transform="translate(340,720)">
+<g class="sg-symbol">
+<polygon class="sg-prim sg-stroke-ink sg-fill-paper" points="-16,-10 -16,10 0,0" stroke="#000000" fill="#FFFFFF" stroke-width="1.75" vector-effect="non-scaling-stroke"/>
+<polygon class="sg-prim sg-stroke-ink sg-fill-paper" points="16,-10 16,10 0,0" stroke="#000000" fill="#FFFFFF" stroke-width="1.75" vector-effect="non-scaling-stroke"/>
+<circle class="sg-prim sg-stroke-ink sg-fill-ink" cx="0" cy="0" r="4" stroke="#000000" fill="#000000" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
+<line class="sg-prim sg-stroke-ink" x1="0" y1="-4" x2="0" y2="-15" stroke="#000000" fill="none" stroke-width="1.75" vector-effect="non-scaling-stroke"/>
+<line class="sg-prim sg-stroke-ink" x1="-9" y1="-15" x2="9" y2="-15" stroke="#000000" fill="none" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<line class="sg-prim sg-stroke-ink" x1="-20" y1="0" x2="-16" y2="0" stroke="#000000" fill="none" stroke-width="1.75" vector-effect="non-scaling-stroke"/>
+<line class="sg-prim sg-stroke-ink" x1="16" y1="0" x2="20" y2="0" stroke="#000000" fill="none" stroke-width="1.75" vector-effect="non-scaling-stroke"/>
+</g>
+<text class="sg-text sg-comp-label sg-fill-ink" transform="translate(29.12,-58.43) rotate(-35)" fill="#000000" font-size="12" text-anchor="middle" dominant-baseline="central">Globe Valve</text>
+</g>
+<g id="comp:NIP_ARM_L" class="sg-component" data-stencil="hex_nipple_npt" transform="translate(410,720)">
+<g class="sg-symbol">
+<rect class="sg-prim sg-stroke-ink sg-fill-paper" x="-18" y="-6" width="12" height="12" stroke="#000000" fill="#FFFFFF" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
+<rect class="sg-prim sg-stroke-ink sg-fill-paper" x="6" y="-6" width="12" height="12" stroke="#000000" fill="#FFFFFF" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
+<rect class="sg-prim sg-stroke-ink sg-fill-paper" x="-6" y="-11" width="12" height="22" stroke="#000000" fill="#FFFFFF" stroke-width="1.75" vector-effect="non-scaling-stroke"/>
+<line class="sg-prim sg-stroke-ink" x1="-6" y1="-5" x2="6" y2="-5" stroke="#000000" fill="none" stroke-width="1.25" vector-effect="non-scaling-stroke"/>
+<line class="sg-prim sg-stroke-ink" x1="-6" y1="5" x2="6" y2="5" stroke="#000000" fill="none" stroke-width="1.25" vector-effect="non-scaling-stroke"/>
+<line class="sg-prim sg-stroke-ink" x1="-20" y1="0" x2="-18" y2="0" stroke="#000000" fill="none" stroke-width="1.75" vector-effect="non-scaling-stroke"/>
+<line class="sg-prim sg-stroke-ink" x1="18" y1="0" x2="20" y2="0" stroke="#000000" fill="none" stroke-width="1.75" vector-effect="non-scaling-stroke"/>
+</g>
+</g>
+<g id="comp:BUSH_ARM_L" class="sg-component" data-stencil="reducing_bushing_npt" transform="translate(480,720)">
+<g class="sg-symbol" transform="scale(-1,1)">
+<path class="sg-prim sg-stroke-ink sg-fill-paper" d="M -18 -10 L 6 -10 L 6 -13 L 16 -13 L 16 -5 L 4 -5 L 4 5 L 16 5 L 16 13 L 6 13 L 6 10 L -18 10 Z" stroke="#000000" fill="#FFFFFF" stroke-width="1.75" vector-effect="non-scaling-stroke"/>
+<line class="sg-prim sg-stroke-ink" x1="6" y1="-10" x2="6" y2="10" stroke="#000000" fill="none" stroke-width="1.25" vector-effect="non-scaling-stroke"/>
+<line class="sg-prim sg-stroke-ink" x1="-20" y1="0" x2="-18" y2="0" stroke="#000000" fill="none" stroke-width="1.75" vector-effect="non-scaling-stroke"/>
+<line class="sg-prim sg-stroke-ink" x1="16" y1="0" x2="20" y2="0" stroke="#000000" fill="none" stroke-width="1.75" vector-effect="non-scaling-stroke"/>
+</g>
+<text class="sg-text sg-comp-label sg-fill-ink" transform="translate(23.22,-54.3) rotate(-35)" fill="#000000" font-size="12" text-anchor="middle" dominant-baseline="central">1/2"x3/8"</text>
+</g>
+<g id="comp:BUSH_ARM_R" class="sg-component" data-stencil="reducing_bushing_npt" transform="translate(640,720)">
+<g class="sg-symbol">
+<path class="sg-prim sg-stroke-ink sg-fill-paper" d="M -18 -10 L 6 -10 L 6 -13 L 16 -13 L 16 -5 L 4 -5 L 4 5 L 16 5 L 16 13 L 6 13 L 6 10 L -18 10 Z" stroke="#000000" fill="#FFFFFF" stroke-width="1.75" vector-effect="non-scaling-stroke"/>
+<line class="sg-prim sg-stroke-ink" x1="6" y1="-10" x2="6" y2="10" stroke="#000000" fill="none" stroke-width="1.25" vector-effect="non-scaling-stroke"/>
+<line class="sg-prim sg-stroke-ink" x1="-20" y1="0" x2="-18" y2="0" stroke="#000000" fill="none" stroke-width="1.75" vector-effect="non-scaling-stroke"/>
+<line class="sg-prim sg-stroke-ink" x1="16" y1="0" x2="20" y2="0" stroke="#000000" fill="none" stroke-width="1.75" vector-effect="non-scaling-stroke"/>
+</g>
+<text class="sg-text sg-comp-label sg-fill-ink" transform="translate(23.22,-54.3) rotate(-35)" fill="#000000" font-size="12" text-anchor="middle" dominant-baseline="central">1/2"x3/8"</text>
+</g>
+<g id="comp:NIP_ARM_R" class="sg-component" data-stencil="hex_nipple_npt" transform="translate(710,720)">
+<g class="sg-symbol">
+<rect class="sg-prim sg-stroke-ink sg-fill-paper" x="-18" y="-6" width="12" height="12" stroke="#000000" fill="#FFFFFF" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
+<rect class="sg-prim sg-stroke-ink sg-fill-paper" x="6" y="-6" width="12" height="12" stroke="#000000" fill="#FFFFFF" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
+<rect class="sg-prim sg-stroke-ink sg-fill-paper" x="-6" y="-11" width="12" height="22" stroke="#000000" fill="#FFFFFF" stroke-width="1.75" vector-effect="non-scaling-stroke"/>
+<line class="sg-prim sg-stroke-ink" x1="-6" y1="-5" x2="6" y2="-5" stroke="#000000" fill="none" stroke-width="1.25" vector-effect="non-scaling-stroke"/>
+<line class="sg-prim sg-stroke-ink" x1="-6" y1="5" x2="6" y2="5" stroke="#000000" fill="none" stroke-width="1.25" vector-effect="non-scaling-stroke"/>
+<line class="sg-prim sg-stroke-ink" x1="-20" y1="0" x2="-18" y2="0" stroke="#000000" fill="none" stroke-width="1.75" vector-effect="non-scaling-stroke"/>
+<line class="sg-prim sg-stroke-ink" x1="18" y1="0" x2="20" y2="0" stroke="#000000" fill="none" stroke-width="1.75" vector-effect="non-scaling-stroke"/>
+</g>
+</g>
+<g id="comp:GLB_R" class="sg-component" data-stencil="globe_valve" transform="translate(780,720)">
+<g class="sg-symbol">
+<polygon class="sg-prim sg-stroke-ink sg-fill-paper" points="-16,-10 -16,10 0,0" stroke="#000000" fill="#FFFFFF" stroke-width="1.75" vector-effect="non-scaling-stroke"/>
+<polygon class="sg-prim sg-stroke-ink sg-fill-paper" points="16,-10 16,10 0,0" stroke="#000000" fill="#FFFFFF" stroke-width="1.75" vector-effect="non-scaling-stroke"/>
+<circle class="sg-prim sg-stroke-ink sg-fill-ink" cx="0" cy="0" r="4" stroke="#000000" fill="#000000" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
+<line class="sg-prim sg-stroke-ink" x1="0" y1="-4" x2="0" y2="-15" stroke="#000000" fill="none" stroke-width="1.75" vector-effect="non-scaling-stroke"/>
+<line class="sg-prim sg-stroke-ink" x1="-9" y1="-15" x2="9" y2="-15" stroke="#000000" fill="none" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<line class="sg-prim sg-stroke-ink" x1="-20" y1="0" x2="-16" y2="0" stroke="#000000" fill="none" stroke-width="1.75" vector-effect="non-scaling-stroke"/>
+<line class="sg-prim sg-stroke-ink" x1="16" y1="0" x2="20" y2="0" stroke="#000000" fill="none" stroke-width="1.75" vector-effect="non-scaling-stroke"/>
+</g>
+<text class="sg-text sg-comp-label sg-fill-ink" transform="translate(29.12,-58.43) rotate(-35)" fill="#000000" font-size="12" text-anchor="middle" dominant-baseline="central">Globe Valve</text>
+</g>
+<g id="comp:FLR_ARM_R" class="sg-component" data-stencil="hex_nipple_npt_sae45" transform="translate(850,720)">
+<g class="sg-symbol">
+<rect class="sg-prim sg-stroke-ink sg-fill-paper" x="-18" y="-6" width="12" height="12" stroke="#000000" fill="#FFFFFF" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
+<rect class="sg-prim sg-stroke-ink sg-fill-paper" x="-6" y="-11" width="11" height="22" stroke="#000000" fill="#FFFFFF" stroke-width="1.75" vector-effect="non-scaling-stroke"/>
+<line class="sg-prim sg-stroke-ink" x1="-6" y1="-5" x2="5" y2="-5" stroke="#000000" fill="none" stroke-width="1.25" vector-effect="non-scaling-stroke"/>
+<line class="sg-prim sg-stroke-ink" x1="-6" y1="5" x2="5" y2="5" stroke="#000000" fill="none" stroke-width="1.25" vector-effect="non-scaling-stroke"/>
+<path class="sg-prim sg-stroke-ink sg-fill-paper" d="M 5 -7.5 L 9 -7.5 L 13.5 0 L 9 7.5 L 5 7.5 Z" stroke="#000000" fill="#FFFFFF" stroke-width="1.75" vector-effect="non-scaling-stroke"/>
+<path class="sg-prim sg-stroke-ink" d="M 12 -7.5 L 16.5 0 L 12 7.5" stroke="#000000" fill="none" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
+<path class="sg-prim sg-stroke-ink" d="M 15.5 -6 L 20 0 L 15.5 6" stroke="#000000" fill="none" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
+<line class="sg-prim sg-stroke-ink" x1="-20" y1="0" x2="-18" y2="0" stroke="#000000" fill="none" stroke-width="1.75" vector-effect="non-scaling-stroke"/>
+</g>
+<text class="sg-text sg-comp-label sg-fill-ink" transform="translate(8.48,-43.97) rotate(-35)" fill="#000000" font-size="12" text-anchor="middle" dominant-baseline="central">3/8"</text>
+</g>
+<g id="comp:NIP_TRUNK" class="sg-component" data-stencil="hex_nipple_npt" transform="translate(560,860)">
+<g class="sg-symbol" transform="rotate(90)">
+<rect class="sg-prim sg-stroke-ink sg-fill-paper" x="-18" y="-6" width="12" height="12" stroke="#000000" fill="#FFFFFF" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
+<rect class="sg-prim sg-stroke-ink sg-fill-paper" x="6" y="-6" width="12" height="12" stroke="#000000" fill="#FFFFFF" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
+<rect class="sg-prim sg-stroke-ink sg-fill-paper" x="-6" y="-11" width="12" height="22" stroke="#000000" fill="#FFFFFF" stroke-width="1.75" vector-effect="non-scaling-stroke"/>
+<line class="sg-prim sg-stroke-ink" x1="-6" y1="-5" x2="6" y2="-5" stroke="#000000" fill="none" stroke-width="1.25" vector-effect="non-scaling-stroke"/>
+<line class="sg-prim sg-stroke-ink" x1="-6" y1="5" x2="6" y2="5" stroke="#000000" fill="none" stroke-width="1.25" vector-effect="non-scaling-stroke"/>
+<line class="sg-prim sg-stroke-ink" x1="-20" y1="0" x2="-18" y2="0" stroke="#000000" fill="none" stroke-width="1.75" vector-effect="non-scaling-stroke"/>
+<line class="sg-prim sg-stroke-ink" x1="18" y1="0" x2="20" y2="0" stroke="#000000" fill="none" stroke-width="1.75" vector-effect="non-scaling-stroke"/>
+</g>
+</g>
+<g id="comp:TEE_CTR" class="sg-component" data-stencil="tee_fitting" transform="translate(560,940)">
+<g class="sg-symbol" transform="scale(1,-1)">
+<path class="sg-prim sg-stroke-ink sg-fill-paper" d="M -18 -8 L 18 -8 L 18 8 L 8 8 L 8 18 L -8 18 L -8 8 L -18 8 Z" stroke="#000000" fill="#FFFFFF" stroke-width="1.75" vector-effect="non-scaling-stroke"/>
+<line class="sg-prim sg-stroke-ink" x1="-20" y1="0" x2="-18" y2="0" stroke="#000000" fill="none" stroke-width="1.75" vector-effect="non-scaling-stroke"/>
+<line class="sg-prim sg-stroke-ink" x1="18" y1="0" x2="20" y2="0" stroke="#000000" fill="none" stroke-width="1.75" vector-effect="non-scaling-stroke"/>
+<line class="sg-prim sg-stroke-ink" x1="0" y1="18" x2="0" y2="20" stroke="#000000" fill="none" stroke-width="1.75" vector-effect="non-scaling-stroke"/>
+</g>
+<text class="sg-text sg-upright-glyph sg-fill-ink" x="0" y="0" fill="#000000" font-size="11" text-anchor="middle" dominant-baseline="central">1/2"</text>
+</g>
+<g id="comp:TEE_L" class="sg-component" data-stencil="tee_fitting" transform="translate(160,940)">
+<g class="sg-symbol" transform="rotate(270)">
+<path class="sg-prim sg-stroke-ink sg-fill-paper" d="M -18 -8 L 18 -8 L 18 8 L 8 8 L 8 18 L -8 18 L -8 8 L -18 8 Z" stroke="#000000" fill="#FFFFFF" stroke-width="1.75" vector-effect="non-scaling-stroke"/>
+<line class="sg-prim sg-stroke-ink" x1="-20" y1="0" x2="-18" y2="0" stroke="#000000" fill="none" stroke-width="1.75" vector-effect="non-scaling-stroke"/>
+<line class="sg-prim sg-stroke-ink" x1="18" y1="0" x2="20" y2="0" stroke="#000000" fill="none" stroke-width="1.75" vector-effect="non-scaling-stroke"/>
+<line class="sg-prim sg-stroke-ink" x1="0" y1="18" x2="0" y2="20" stroke="#000000" fill="none" stroke-width="1.75" vector-effect="non-scaling-stroke"/>
+</g>
+<text class="sg-text sg-upright-glyph sg-fill-ink" x="0" y="0" fill="#000000" font-size="11" text-anchor="middle" dominant-baseline="central">3/8"</text>
+</g>
+<g id="comp:NIP_SEC_L1" class="sg-component" data-stencil="hex_nipple_npt" transform="translate(240,940)">
+<g class="sg-symbol">
+<rect class="sg-prim sg-stroke-ink sg-fill-paper" x="-18" y="-6" width="12" height="12" stroke="#000000" fill="#FFFFFF" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
+<rect class="sg-prim sg-stroke-ink sg-fill-paper" x="6" y="-6" width="12" height="12" stroke="#000000" fill="#FFFFFF" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
+<rect class="sg-prim sg-stroke-ink sg-fill-paper" x="-6" y="-11" width="12" height="22" stroke="#000000" fill="#FFFFFF" stroke-width="1.75" vector-effect="non-scaling-stroke"/>
+<line class="sg-prim sg-stroke-ink" x1="-6" y1="-5" x2="6" y2="-5" stroke="#000000" fill="none" stroke-width="1.25" vector-effect="non-scaling-stroke"/>
+<line class="sg-prim sg-stroke-ink" x1="-6" y1="5" x2="6" y2="5" stroke="#000000" fill="none" stroke-width="1.25" vector-effect="non-scaling-stroke"/>
+<line class="sg-prim sg-stroke-ink" x1="-20" y1="0" x2="-18" y2="0" stroke="#000000" fill="none" stroke-width="1.75" vector-effect="non-scaling-stroke"/>
+<line class="sg-prim sg-stroke-ink" x1="18" y1="0" x2="20" y2="0" stroke="#000000" fill="none" stroke-width="1.75" vector-effect="non-scaling-stroke"/>
+</g>
+</g>
+<g id="comp:SOL_L" class="sg-component" data-stencil="solenoid_assy" transform="translate(320,940)">
+<g class="sg-symbol">
+<rect class="sg-prim sg-stroke-ink sg-fill-paper" x="-14" y="-8" width="28" height="20" stroke="#000000" fill="#FFFFFF" stroke-width="1.75" vector-effect="non-scaling-stroke"/>
+<rect class="sg-prim sg-stroke-ink sg-fill-paper" x="-10" y="-18" width="20" height="10" stroke="#000000" fill="#FFFFFF" stroke-width="1.75" vector-effect="non-scaling-stroke"/>
+<line class="sg-prim sg-stroke-ink" x1="-20" y1="0" x2="-14" y2="0" stroke="#000000" fill="none" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<line class="sg-prim sg-stroke-ink" x1="14" y1="0" x2="20" y2="0" stroke="#000000" fill="none" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<line class="sg-prim sg-stroke-ink" x1="0" y1="-20" x2="0" y2="-18" stroke="#000000" fill="none" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
+</g>
+<text class="sg-text sg-upright-glyph sg-fill-ink" x="0" y="2" fill="#000000" font-size="11" text-anchor="middle" dominant-baseline="central">S</text>
+<text class="sg-text sg-comp-label sg-fill-ink" transform="translate(11.43,-46.04) rotate(-35)" fill="#000000" font-size="12" text-anchor="middle" dominant-baseline="central">H3U49</text>
+</g>
+<g id="comp:NIP_SEC_L2" class="sg-component" data-stencil="hex_nipple_npt" transform="translate(400,940)">
+<g class="sg-symbol">
+<rect class="sg-prim sg-stroke-ink sg-fill-paper" x="-18" y="-6" width="12" height="12" stroke="#000000" fill="#FFFFFF" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
+<rect class="sg-prim sg-stroke-ink sg-fill-paper" x="6" y="-6" width="12" height="12" stroke="#000000" fill="#FFFFFF" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
+<rect class="sg-prim sg-stroke-ink sg-fill-paper" x="-6" y="-11" width="12" height="22" stroke="#000000" fill="#FFFFFF" stroke-width="1.75" vector-effect="non-scaling-stroke"/>
+<line class="sg-prim sg-stroke-ink" x1="-6" y1="-5" x2="6" y2="-5" stroke="#000000" fill="none" stroke-width="1.25" vector-effect="non-scaling-stroke"/>
+<line class="sg-prim sg-stroke-ink" x1="-6" y1="5" x2="6" y2="5" stroke="#000000" fill="none" stroke-width="1.25" vector-effect="non-scaling-stroke"/>
+<line class="sg-prim sg-stroke-ink" x1="-20" y1="0" x2="-18" y2="0" stroke="#000000" fill="none" stroke-width="1.75" vector-effect="non-scaling-stroke"/>
+<line class="sg-prim sg-stroke-ink" x1="18" y1="0" x2="20" y2="0" stroke="#000000" fill="none" stroke-width="1.75" vector-effect="non-scaling-stroke"/>
+</g>
+</g>
+<g id="comp:BUSH_SEC_L" class="sg-component" data-stencil="reducing_bushing_npt" transform="translate(480,940)">
+<g class="sg-symbol" transform="scale(-1,1)">
+<path class="sg-prim sg-stroke-ink sg-fill-paper" d="M -18 -10 L 6 -10 L 6 -13 L 16 -13 L 16 -5 L 4 -5 L 4 5 L 16 5 L 16 13 L 6 13 L 6 10 L -18 10 Z" stroke="#000000" fill="#FFFFFF" stroke-width="1.75" vector-effect="non-scaling-stroke"/>
+<line class="sg-prim sg-stroke-ink" x1="6" y1="-10" x2="6" y2="10" stroke="#000000" fill="none" stroke-width="1.25" vector-effect="non-scaling-stroke"/>
+<line class="sg-prim sg-stroke-ink" x1="-20" y1="0" x2="-18" y2="0" stroke="#000000" fill="none" stroke-width="1.75" vector-effect="non-scaling-stroke"/>
+<line class="sg-prim sg-stroke-ink" x1="16" y1="0" x2="20" y2="0" stroke="#000000" fill="none" stroke-width="1.75" vector-effect="non-scaling-stroke"/>
+</g>
+<text class="sg-text sg-comp-label sg-fill-ink" transform="translate(23.22,-54.3) rotate(-35)" fill="#000000" font-size="12" text-anchor="middle" dominant-baseline="central">1/2"x3/8"</text>
+</g>
+<g id="comp:BUSH_SEC_R" class="sg-component" data-stencil="reducing_bushing_npt" transform="translate(640,940)">
+<g class="sg-symbol">
+<path class="sg-prim sg-stroke-ink sg-fill-paper" d="M -18 -10 L 6 -10 L 6 -13 L 16 -13 L 16 -5 L 4 -5 L 4 5 L 16 5 L 16 13 L 6 13 L 6 10 L -18 10 Z" stroke="#000000" fill="#FFFFFF" stroke-width="1.75" vector-effect="non-scaling-stroke"/>
+<line class="sg-prim sg-stroke-ink" x1="6" y1="-10" x2="6" y2="10" stroke="#000000" fill="none" stroke-width="1.25" vector-effect="non-scaling-stroke"/>
+<line class="sg-prim sg-stroke-ink" x1="-20" y1="0" x2="-18" y2="0" stroke="#000000" fill="none" stroke-width="1.75" vector-effect="non-scaling-stroke"/>
+<line class="sg-prim sg-stroke-ink" x1="16" y1="0" x2="20" y2="0" stroke="#000000" fill="none" stroke-width="1.75" vector-effect="non-scaling-stroke"/>
+</g>
+<text class="sg-text sg-comp-label sg-fill-ink" transform="translate(23.22,-54.3) rotate(-35)" fill="#000000" font-size="12" text-anchor="middle" dominant-baseline="central">1/2"x3/8"</text>
+</g>
+<g id="comp:NIP_SEC_R2" class="sg-component" data-stencil="hex_nipple_npt" transform="translate(720,940)">
+<g class="sg-symbol">
+<rect class="sg-prim sg-stroke-ink sg-fill-paper" x="-18" y="-6" width="12" height="12" stroke="#000000" fill="#FFFFFF" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
+<rect class="sg-prim sg-stroke-ink sg-fill-paper" x="6" y="-6" width="12" height="12" stroke="#000000" fill="#FFFFFF" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
+<rect class="sg-prim sg-stroke-ink sg-fill-paper" x="-6" y="-11" width="12" height="22" stroke="#000000" fill="#FFFFFF" stroke-width="1.75" vector-effect="non-scaling-stroke"/>
+<line class="sg-prim sg-stroke-ink" x1="-6" y1="-5" x2="6" y2="-5" stroke="#000000" fill="none" stroke-width="1.25" vector-effect="non-scaling-stroke"/>
+<line class="sg-prim sg-stroke-ink" x1="-6" y1="5" x2="6" y2="5" stroke="#000000" fill="none" stroke-width="1.25" vector-effect="non-scaling-stroke"/>
+<line class="sg-prim sg-stroke-ink" x1="-20" y1="0" x2="-18" y2="0" stroke="#000000" fill="none" stroke-width="1.75" vector-effect="non-scaling-stroke"/>
+<line class="sg-prim sg-stroke-ink" x1="18" y1="0" x2="20" y2="0" stroke="#000000" fill="none" stroke-width="1.75" vector-effect="non-scaling-stroke"/>
+</g>
+</g>
+<g id="comp:SOL_R" class="sg-component" data-stencil="solenoid_assy" transform="translate(800,940)">
+<g class="sg-symbol">
+<rect class="sg-prim sg-stroke-ink sg-fill-paper" x="-14" y="-8" width="28" height="20" stroke="#000000" fill="#FFFFFF" stroke-width="1.75" vector-effect="non-scaling-stroke"/>
+<rect class="sg-prim sg-stroke-ink sg-fill-paper" x="-10" y="-18" width="20" height="10" stroke="#000000" fill="#FFFFFF" stroke-width="1.75" vector-effect="non-scaling-stroke"/>
+<line class="sg-prim sg-stroke-ink" x1="-20" y1="0" x2="-14" y2="0" stroke="#000000" fill="none" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<line class="sg-prim sg-stroke-ink" x1="14" y1="0" x2="20" y2="0" stroke="#000000" fill="none" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<line class="sg-prim sg-stroke-ink" x1="0" y1="-20" x2="0" y2="-18" stroke="#000000" fill="none" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
+</g>
+<text class="sg-text sg-upright-glyph sg-fill-ink" x="0" y="2" fill="#000000" font-size="11" text-anchor="middle" dominant-baseline="central">S</text>
+<text class="sg-text sg-comp-label sg-fill-ink" transform="translate(11.43,-46.04) rotate(-35)" fill="#000000" font-size="12" text-anchor="middle" dominant-baseline="central">H3U49</text>
+</g>
+<g id="comp:NIP_SEC_R1" class="sg-component" data-stencil="hex_nipple_npt" transform="translate(880,940)">
+<g class="sg-symbol">
+<rect class="sg-prim sg-stroke-ink sg-fill-paper" x="-18" y="-6" width="12" height="12" stroke="#000000" fill="#FFFFFF" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
+<rect class="sg-prim sg-stroke-ink sg-fill-paper" x="6" y="-6" width="12" height="12" stroke="#000000" fill="#FFFFFF" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
+<rect class="sg-prim sg-stroke-ink sg-fill-paper" x="-6" y="-11" width="12" height="22" stroke="#000000" fill="#FFFFFF" stroke-width="1.75" vector-effect="non-scaling-stroke"/>
+<line class="sg-prim sg-stroke-ink" x1="-6" y1="-5" x2="6" y2="-5" stroke="#000000" fill="none" stroke-width="1.25" vector-effect="non-scaling-stroke"/>
+<line class="sg-prim sg-stroke-ink" x1="-6" y1="5" x2="6" y2="5" stroke="#000000" fill="none" stroke-width="1.25" vector-effect="non-scaling-stroke"/>
+<line class="sg-prim sg-stroke-ink" x1="-20" y1="0" x2="-18" y2="0" stroke="#000000" fill="none" stroke-width="1.75" vector-effect="non-scaling-stroke"/>
+<line class="sg-prim sg-stroke-ink" x1="18" y1="0" x2="20" y2="0" stroke="#000000" fill="none" stroke-width="1.75" vector-effect="non-scaling-stroke"/>
+</g>
+</g>
+<g id="comp:TEE_R" class="sg-component" data-stencil="tee_fitting" transform="translate(960,940)">
+<g class="sg-symbol" transform="rotate(90)">
+<path class="sg-prim sg-stroke-ink sg-fill-paper" d="M -18 -8 L 18 -8 L 18 8 L 8 8 L 8 18 L -8 18 L -8 8 L -18 8 Z" stroke="#000000" fill="#FFFFFF" stroke-width="1.75" vector-effect="non-scaling-stroke"/>
+<line class="sg-prim sg-stroke-ink" x1="-20" y1="0" x2="-18" y2="0" stroke="#000000" fill="none" stroke-width="1.75" vector-effect="non-scaling-stroke"/>
+<line class="sg-prim sg-stroke-ink" x1="18" y1="0" x2="20" y2="0" stroke="#000000" fill="none" stroke-width="1.75" vector-effect="non-scaling-stroke"/>
+<line class="sg-prim sg-stroke-ink" x1="0" y1="18" x2="0" y2="20" stroke="#000000" fill="none" stroke-width="1.75" vector-effect="non-scaling-stroke"/>
+</g>
+<text class="sg-text sg-upright-glyph sg-fill-ink" x="0" y="0" fill="#000000" font-size="11" text-anchor="middle" dominant-baseline="central">3/8"</text>
+</g>
+<g id="comp:FLR_JMP_L" class="sg-component" data-stencil="hex_nipple_npt_sae45" transform="translate(160,870)">
+<g class="sg-symbol" transform="rotate(270)">
+<rect class="sg-prim sg-stroke-ink sg-fill-paper" x="-18" y="-6" width="12" height="12" stroke="#000000" fill="#FFFFFF" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
+<rect class="sg-prim sg-stroke-ink sg-fill-paper" x="-6" y="-11" width="11" height="22" stroke="#000000" fill="#FFFFFF" stroke-width="1.75" vector-effect="non-scaling-stroke"/>
+<line class="sg-prim sg-stroke-ink" x1="-6" y1="-5" x2="5" y2="-5" stroke="#000000" fill="none" stroke-width="1.25" vector-effect="non-scaling-stroke"/>
+<line class="sg-prim sg-stroke-ink" x1="-6" y1="5" x2="5" y2="5" stroke="#000000" fill="none" stroke-width="1.25" vector-effect="non-scaling-stroke"/>
+<path class="sg-prim sg-stroke-ink sg-fill-paper" d="M 5 -7.5 L 9 -7.5 L 13.5 0 L 9 7.5 L 5 7.5 Z" stroke="#000000" fill="#FFFFFF" stroke-width="1.75" vector-effect="non-scaling-stroke"/>
+<path class="sg-prim sg-stroke-ink" d="M 12 -7.5 L 16.5 0 L 12 7.5" stroke="#000000" fill="none" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
+<path class="sg-prim sg-stroke-ink" d="M 15.5 -6 L 20 0 L 15.5 6" stroke="#000000" fill="none" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
+<line class="sg-prim sg-stroke-ink" x1="-20" y1="0" x2="-18" y2="0" stroke="#000000" fill="none" stroke-width="1.75" vector-effect="non-scaling-stroke"/>
+</g>
+<text class="sg-text sg-comp-label sg-fill-ink" transform="translate(42.4,0)" fill="#000000" font-size="12" text-anchor="middle" dominant-baseline="central">3/8"</text>
+</g>
+<g id="comp:FLR_JMP_R" class="sg-component" data-stencil="hex_nipple_npt_sae45" transform="translate(960,870)">
+<g class="sg-symbol" transform="rotate(270)">
+<rect class="sg-prim sg-stroke-ink sg-fill-paper" x="-18" y="-6" width="12" height="12" stroke="#000000" fill="#FFFFFF" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
+<rect class="sg-prim sg-stroke-ink sg-fill-paper" x="-6" y="-11" width="11" height="22" stroke="#000000" fill="#FFFFFF" stroke-width="1.75" vector-effect="non-scaling-stroke"/>
+<line class="sg-prim sg-stroke-ink" x1="-6" y1="-5" x2="5" y2="-5" stroke="#000000" fill="none" stroke-width="1.25" vector-effect="non-scaling-stroke"/>
+<line class="sg-prim sg-stroke-ink" x1="-6" y1="5" x2="5" y2="5" stroke="#000000" fill="none" stroke-width="1.25" vector-effect="non-scaling-stroke"/>
+<path class="sg-prim sg-stroke-ink sg-fill-paper" d="M 5 -7.5 L 9 -7.5 L 13.5 0 L 9 7.5 L 5 7.5 Z" stroke="#000000" fill="#FFFFFF" stroke-width="1.75" vector-effect="non-scaling-stroke"/>
+<path class="sg-prim sg-stroke-ink" d="M 12 -7.5 L 16.5 0 L 12 7.5" stroke="#000000" fill="none" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
+<path class="sg-prim sg-stroke-ink" d="M 15.5 -6 L 20 0 L 15.5 6" stroke="#000000" fill="none" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
+<line class="sg-prim sg-stroke-ink" x1="-20" y1="0" x2="-18" y2="0" stroke="#000000" fill="none" stroke-width="1.75" vector-effect="non-scaling-stroke"/>
+</g>
+<text class="sg-text sg-comp-label sg-fill-ink" transform="translate(42.4,0)" fill="#000000" font-size="12" text-anchor="middle" dominant-baseline="central">3/8"</text>
+</g>
+<g id="comp:FLR_OUT_L" class="sg-component" data-stencil="hex_nipple_npt_sae45" transform="translate(160,1010)">
+<g class="sg-symbol" transform="rotate(90)">
+<rect class="sg-prim sg-stroke-ink sg-fill-paper" x="-18" y="-6" width="12" height="12" stroke="#000000" fill="#FFFFFF" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
+<rect class="sg-prim sg-stroke-ink sg-fill-paper" x="-6" y="-11" width="11" height="22" stroke="#000000" fill="#FFFFFF" stroke-width="1.75" vector-effect="non-scaling-stroke"/>
+<line class="sg-prim sg-stroke-ink" x1="-6" y1="-5" x2="5" y2="-5" stroke="#000000" fill="none" stroke-width="1.25" vector-effect="non-scaling-stroke"/>
+<line class="sg-prim sg-stroke-ink" x1="-6" y1="5" x2="5" y2="5" stroke="#000000" fill="none" stroke-width="1.25" vector-effect="non-scaling-stroke"/>
+<path class="sg-prim sg-stroke-ink sg-fill-paper" d="M 5 -7.5 L 9 -7.5 L 13.5 0 L 9 7.5 L 5 7.5 Z" stroke="#000000" fill="#FFFFFF" stroke-width="1.75" vector-effect="non-scaling-stroke"/>
+<path class="sg-prim sg-stroke-ink" d="M 12 -7.5 L 16.5 0 L 12 7.5" stroke="#000000" fill="none" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
+<path class="sg-prim sg-stroke-ink" d="M 15.5 -6 L 20 0 L 15.5 6" stroke="#000000" fill="none" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
+<line class="sg-prim sg-stroke-ink" x1="-20" y1="0" x2="-18" y2="0" stroke="#000000" fill="none" stroke-width="1.75" vector-effect="non-scaling-stroke"/>
+</g>
+<text class="sg-text sg-comp-label sg-fill-ink" transform="translate(42.4,0)" fill="#000000" font-size="12" text-anchor="middle" dominant-baseline="central">3/8"</text>
+</g>
+<g id="comp:FLR_OUT_R" class="sg-component" data-stencil="hex_nipple_npt_sae45" transform="translate(960,1010)">
+<g class="sg-symbol" transform="rotate(90)">
+<rect class="sg-prim sg-stroke-ink sg-fill-paper" x="-18" y="-6" width="12" height="12" stroke="#000000" fill="#FFFFFF" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
+<rect class="sg-prim sg-stroke-ink sg-fill-paper" x="-6" y="-11" width="11" height="22" stroke="#000000" fill="#FFFFFF" stroke-width="1.75" vector-effect="non-scaling-stroke"/>
+<line class="sg-prim sg-stroke-ink" x1="-6" y1="-5" x2="5" y2="-5" stroke="#000000" fill="none" stroke-width="1.25" vector-effect="non-scaling-stroke"/>
+<line class="sg-prim sg-stroke-ink" x1="-6" y1="5" x2="5" y2="5" stroke="#000000" fill="none" stroke-width="1.25" vector-effect="non-scaling-stroke"/>
+<path class="sg-prim sg-stroke-ink sg-fill-paper" d="M 5 -7.5 L 9 -7.5 L 13.5 0 L 9 7.5 L 5 7.5 Z" stroke="#000000" fill="#FFFFFF" stroke-width="1.75" vector-effect="non-scaling-stroke"/>
+<path class="sg-prim sg-stroke-ink" d="M 12 -7.5 L 16.5 0 L 12 7.5" stroke="#000000" fill="none" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
+<path class="sg-prim sg-stroke-ink" d="M 15.5 -6 L 20 0 L 15.5 6" stroke="#000000" fill="none" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
+<line class="sg-prim sg-stroke-ink" x1="-20" y1="0" x2="-18" y2="0" stroke="#000000" fill="none" stroke-width="1.75" vector-effect="non-scaling-stroke"/>
+</g>
+<text class="sg-text sg-comp-label sg-fill-ink" transform="translate(42.4,0)" fill="#000000" font-size="12" text-anchor="middle" dominant-baseline="central">3/8"</text>
+</g>
+<g id="comp:OUT_M2" class="sg-component" data-stencil="offpage_out" transform="translate(380,1140)">
+<g class="sg-symbol">
+<polygon class="sg-prim sg-stroke-ink sg-fill-paper" points="18,-8 -8,-8 -20,0 -8,8 18,8" stroke="#000000" fill="#FFFFFF" stroke-width="1.75" vector-effect="non-scaling-stroke"/>
+</g>
+<text class="sg-text sg-comp-label sg-fill-ink" transform="translate(0,-25.5)" fill="#000000" font-size="12" text-anchor="middle" dominant-baseline="central">To Manifold #2</text>
+</g>
+<g id="comp:OUT_M3" class="sg-component" data-stencil="offpage_out" transform="translate(740,1140)">
+<g class="sg-symbol" transform="scale(-1,1)">
+<polygon class="sg-prim sg-stroke-ink sg-fill-paper" points="18,-8 -8,-8 -20,0 -8,8 18,8" stroke="#000000" fill="#FFFFFF" stroke-width="1.75" vector-effect="non-scaling-stroke"/>
+</g>
+<text class="sg-text sg-comp-label sg-fill-ink" transform="translate(0,-25.5)" fill="#000000" font-size="12" text-anchor="middle" dominant-baseline="central">To Manifold #3</text>
+</g>
+</g>
+<g id="layer-net-labels">
+<g class="sg-net-pill" data-net-id="HOSE_SUPPLY_MAIN">
+<rect class="sg-label-bg sg-fill-label-bg sg-stroke-ink" x="532" y="409.75" width="56" height="20.5" rx="3" fill="#FFFFFF" stroke="#000000" stroke-width="1"/>
+<text class="sg-text sg-net-label sg-fill-ink" x="560" y="420" fill="#000000" font-size="10" text-anchor="middle" dominant-baseline="central">1/2"x54"</text>
+</g>
+<g class="sg-net-pill" data-net-id="HOSE_JUMPER_L">
+<rect class="sg-label-bg sg-fill-label-bg sg-stroke-ink" x="132" y="764.75" width="56" height="20.5" rx="3" fill="#FFFFFF" stroke="#000000" stroke-width="1"/>
+<text class="sg-text sg-net-label sg-fill-ink" x="160" y="775" fill="#000000" font-size="10" text-anchor="middle" dominant-baseline="central">1/4"x18"</text>
+</g>
+<g class="sg-net-pill" data-net-id="HOSE_JUMPER_R">
+<rect class="sg-label-bg sg-fill-label-bg sg-stroke-ink" x="932" y="764.75" width="56" height="20.5" rx="3" fill="#FFFFFF" stroke="#000000" stroke-width="1"/>
+<text class="sg-text sg-net-label sg-fill-ink" x="960" y="775" fill="#000000" font-size="10" text-anchor="middle" dominant-baseline="central">1/4"x18"</text>
+</g>
+<g class="sg-net-pill" data-net-id="HOSE_MANIFOLD_2">
+<rect class="sg-label-bg sg-fill-label-bg sg-stroke-ink" x="209" y="1129.75" width="92" height="20.5" rx="3" fill="#FFFFFF" stroke="#000000" stroke-width="1"/>
+<text class="sg-text sg-net-label sg-fill-ink" x="255" y="1140" fill="#000000" font-size="10" text-anchor="middle" dominant-baseline="central">3/8" Hose 108"</text>
+</g>
+<g class="sg-net-pill" data-net-id="HOSE_MANIFOLD_3">
+<rect class="sg-label-bg sg-fill-label-bg sg-stroke-ink" x="819" y="1129.75" width="92" height="20.5" rx="3" fill="#FFFFFF" stroke="#000000" stroke-width="1"/>
+<text class="sg-text sg-net-label sg-fill-ink" x="865" y="1140" fill="#000000" font-size="10" text-anchor="middle" dominant-baseline="central">3/8" Hose 108"</text>
+</g>
+</g>
+<g id="layer-chrome">
+<g id="layer-symbol-legend" class="sg-symbol-legend">
+<rect class="sg-legend-frame sg-fill-paper sg-stroke-ink" x="120" y="-10" width="340" height="320" fill="#FFFFFF" stroke="#000000" stroke-width="1.25"/>
+<text class="sg-text sg-legend-title sg-fill-ink" x="130" y="6" fill="#000000" font-size="12" font-weight="bold" text-anchor="start" dominant-baseline="central">SYMBOL KEY</text>
+<g class="sg-legend-item" data-stencil-id="cross_fitting" transform="translate(142,36)">
+<g class="sg-legend-icon" transform="scale(0.55,0.55)">
+<path class="sg-prim sg-stroke-ink sg-fill-paper" d="M -8 -18 L 8 -18 L 8 -8 L 18 -8 L 18 8 L 8 8 L 8 18 L -8 18 L -8 8 L -18 8 L -18 -8 L -8 -8 Z" stroke="#000000" fill="#FFFFFF" stroke-width="1.75" vector-effect="non-scaling-stroke"/>
+<line class="sg-prim sg-stroke-ink" x1="0" y1="-20" x2="0" y2="-18" stroke="#000000" fill="none" stroke-width="1.75" vector-effect="non-scaling-stroke"/>
+<line class="sg-prim sg-stroke-ink" x1="0" y1="18" x2="0" y2="20" stroke="#000000" fill="none" stroke-width="1.75" vector-effect="non-scaling-stroke"/>
+<line class="sg-prim sg-stroke-ink" x1="-20" y1="0" x2="-18" y2="0" stroke="#000000" fill="none" stroke-width="1.75" vector-effect="non-scaling-stroke"/>
+<line class="sg-prim sg-stroke-ink" x1="18" y1="0" x2="20" y2="0" stroke="#000000" fill="none" stroke-width="1.75" vector-effect="non-scaling-stroke"/>
+</g>
+</g>
+<text class="sg-text sg-legend-label sg-fill-ink" x="164" y="36" fill="#000000" font-size="10" text-anchor="start" dominant-baseline="central">4-Way Pipe Cross</text>
+<g class="sg-legend-item" data-stencil-id="globe_valve" transform="translate(142,64)">
+<g class="sg-legend-icon" transform="scale(0.55,0.55)">
+<polygon class="sg-prim sg-stroke-ink sg-fill-paper" points="-16,-10 -16,10 0,0" stroke="#000000" fill="#FFFFFF" stroke-width="1.75" vector-effect="non-scaling-stroke"/>
+<polygon class="sg-prim sg-stroke-ink sg-fill-paper" points="16,-10 16,10 0,0" stroke="#000000" fill="#FFFFFF" stroke-width="1.75" vector-effect="non-scaling-stroke"/>
+<circle class="sg-prim sg-stroke-ink sg-fill-ink" cx="0" cy="0" r="4" stroke="#000000" fill="#000000" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
+<line class="sg-prim sg-stroke-ink" x1="0" y1="-4" x2="0" y2="-15" stroke="#000000" fill="none" stroke-width="1.75" vector-effect="non-scaling-stroke"/>
+<line class="sg-prim sg-stroke-ink" x1="-9" y1="-15" x2="9" y2="-15" stroke="#000000" fill="none" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<line class="sg-prim sg-stroke-ink" x1="-20" y1="0" x2="-16" y2="0" stroke="#000000" fill="none" stroke-width="1.75" vector-effect="non-scaling-stroke"/>
+<line class="sg-prim sg-stroke-ink" x1="16" y1="0" x2="20" y2="0" stroke="#000000" fill="none" stroke-width="1.75" vector-effect="non-scaling-stroke"/>
+</g>
+</g>
+<text class="sg-text sg-legend-label sg-fill-ink" x="164" y="64" fill="#000000" font-size="10" text-anchor="start" dominant-baseline="central">Globe Valve</text>
+<g class="sg-legend-item" data-stencil-id="hex_nipple_npt_sae45" transform="translate(142,92)">
+<g class="sg-legend-icon" transform="scale(0.55,0.55)">
+<rect class="sg-prim sg-stroke-ink sg-fill-paper" x="-18" y="-6" width="12" height="12" stroke="#000000" fill="#FFFFFF" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
+<rect class="sg-prim sg-stroke-ink sg-fill-paper" x="-6" y="-11" width="11" height="22" stroke="#000000" fill="#FFFFFF" stroke-width="1.75" vector-effect="non-scaling-stroke"/>
+<line class="sg-prim sg-stroke-ink" x1="-6" y1="-5" x2="5" y2="-5" stroke="#000000" fill="none" stroke-width="1.25" vector-effect="non-scaling-stroke"/>
+<line class="sg-prim sg-stroke-ink" x1="-6" y1="5" x2="5" y2="5" stroke="#000000" fill="none" stroke-width="1.25" vector-effect="non-scaling-stroke"/>
+<path class="sg-prim sg-stroke-ink sg-fill-paper" d="M 5 -7.5 L 9 -7.5 L 13.5 0 L 9 7.5 L 5 7.5 Z" stroke="#000000" fill="#FFFFFF" stroke-width="1.75" vector-effect="non-scaling-stroke"/>
+<path class="sg-prim sg-stroke-ink" d="M 12 -7.5 L 16.5 0 L 12 7.5" stroke="#000000" fill="none" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
+<path class="sg-prim sg-stroke-ink" d="M 15.5 -6 L 20 0 L 15.5 6" stroke="#000000" fill="none" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
+<line class="sg-prim sg-stroke-ink" x1="-20" y1="0" x2="-18" y2="0" stroke="#000000" fill="none" stroke-width="1.75" vector-effect="non-scaling-stroke"/>
+</g>
+</g>
+<text class="sg-text sg-legend-label sg-fill-ink" x="164" y="92" fill="#000000" font-size="10" text-anchor="start" dominant-baseline="central">Hex Nipple (NPT Male x SAE 45 Flare)</text>
+<g class="sg-legend-item" data-stencil-id="hex_nipple_npt" transform="translate(142,120)">
+<g class="sg-legend-icon" transform="scale(0.55,0.55)">
+<rect class="sg-prim sg-stroke-ink sg-fill-paper" x="-18" y="-6" width="12" height="12" stroke="#000000" fill="#FFFFFF" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
+<rect class="sg-prim sg-stroke-ink sg-fill-paper" x="6" y="-6" width="12" height="12" stroke="#000000" fill="#FFFFFF" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
+<rect class="sg-prim sg-stroke-ink sg-fill-paper" x="-6" y="-11" width="12" height="22" stroke="#000000" fill="#FFFFFF" stroke-width="1.75" vector-effect="non-scaling-stroke"/>
+<line class="sg-prim sg-stroke-ink" x1="-6" y1="-5" x2="6" y2="-5" stroke="#000000" fill="none" stroke-width="1.25" vector-effect="non-scaling-stroke"/>
+<line class="sg-prim sg-stroke-ink" x1="-6" y1="5" x2="6" y2="5" stroke="#000000" fill="none" stroke-width="1.25" vector-effect="non-scaling-stroke"/>
+<line class="sg-prim sg-stroke-ink" x1="-20" y1="0" x2="-18" y2="0" stroke="#000000" fill="none" stroke-width="1.75" vector-effect="non-scaling-stroke"/>
+<line class="sg-prim sg-stroke-ink" x1="18" y1="0" x2="20" y2="0" stroke="#000000" fill="none" stroke-width="1.75" vector-effect="non-scaling-stroke"/>
+</g>
+</g>
+<text class="sg-text sg-legend-label sg-fill-ink" x="164" y="120" fill="#000000" font-size="10" text-anchor="start" dominant-baseline="central">Hex Nipple (NPT x NPT)</text>
+<g class="sg-legend-item" data-stencil-id="tee_fitting" transform="translate(142,148)">
+<g class="sg-legend-icon" transform="scale(0.55,0.55)">
+<path class="sg-prim sg-stroke-ink sg-fill-paper" d="M -18 -8 L 18 -8 L 18 8 L 8 8 L 8 18 L -8 18 L -8 8 L -18 8 Z" stroke="#000000" fill="#FFFFFF" stroke-width="1.75" vector-effect="non-scaling-stroke"/>
+<line class="sg-prim sg-stroke-ink" x1="-20" y1="0" x2="-18" y2="0" stroke="#000000" fill="none" stroke-width="1.75" vector-effect="non-scaling-stroke"/>
+<line class="sg-prim sg-stroke-ink" x1="18" y1="0" x2="20" y2="0" stroke="#000000" fill="none" stroke-width="1.75" vector-effect="non-scaling-stroke"/>
+<line class="sg-prim sg-stroke-ink" x1="0" y1="18" x2="0" y2="20" stroke="#000000" fill="none" stroke-width="1.75" vector-effect="non-scaling-stroke"/>
+</g>
+</g>
+<text class="sg-text sg-legend-label sg-fill-ink" x="164" y="148" fill="#000000" font-size="10" text-anchor="start" dominant-baseline="central">Pipe Tee Fitting</text>
+<g class="sg-legend-item" data-stencil-id="reducing_bushing_npt" transform="translate(142,176)">
+<g class="sg-legend-icon" transform="scale(0.55,0.55)">
+<path class="sg-prim sg-stroke-ink sg-fill-paper" d="M -18 -10 L 6 -10 L 6 -13 L 16 -13 L 16 -5 L 4 -5 L 4 5 L 16 5 L 16 13 L 6 13 L 6 10 L -18 10 Z" stroke="#000000" fill="#FFFFFF" stroke-width="1.75" vector-effect="non-scaling-stroke"/>
+<line class="sg-prim sg-stroke-ink" x1="6" y1="-10" x2="6" y2="10" stroke="#000000" fill="none" stroke-width="1.25" vector-effect="non-scaling-stroke"/>
+<line class="sg-prim sg-stroke-ink" x1="-20" y1="0" x2="-18" y2="0" stroke="#000000" fill="none" stroke-width="1.75" vector-effect="non-scaling-stroke"/>
+<line class="sg-prim sg-stroke-ink" x1="16" y1="0" x2="20" y2="0" stroke="#000000" fill="none" stroke-width="1.75" vector-effect="non-scaling-stroke"/>
+</g>
+</g>
+<text class="sg-text sg-legend-label sg-fill-ink" x="164" y="176" fill="#000000" font-size="10" text-anchor="start" dominant-baseline="central">Reducing Hex Bushing (NPT)</text>
+<g class="sg-legend-item" data-stencil-id="regulator_assy" transform="translate(142,204)">
+<g class="sg-legend-icon" transform="scale(0.55,0.55)">
+<rect class="sg-prim sg-stroke-ink sg-fill-paper" x="-14" y="-14" width="28" height="28" stroke="#000000" fill="#FFFFFF" stroke-width="1.75" vector-effect="non-scaling-stroke"/>
+<circle class="sg-prim sg-stroke-ink" cx="0" cy="0" r="10.5" stroke="#000000" fill="none" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
+<line class="sg-prim sg-stroke-ink" x1="-20" y1="0" x2="-14" y2="0" stroke="#000000" fill="none" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<line class="sg-prim sg-stroke-ink" x1="14" y1="0" x2="20" y2="0" stroke="#000000" fill="none" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<line class="sg-prim sg-stroke-ink" x1="0" y1="-20" x2="0" y2="-14" stroke="#000000" fill="none" stroke-width="1.75" vector-effect="non-scaling-stroke"/>
+</g>
+<text class="sg-text sg-upright-glyph sg-fill-ink" x="0" y="0" fill="#000000" font-size="6.05" text-anchor="middle" dominant-baseline="central">R</text>
+</g>
+<text class="sg-text sg-legend-label sg-fill-ink" x="164" y="204" fill="#000000" font-size="10" text-anchor="start" dominant-baseline="central">Regulator Assembly Silhouette</text>
+<g class="sg-legend-item" data-stencil-id="solenoid_assy" transform="translate(142,232)">
+<g class="sg-legend-icon" transform="scale(0.55,0.55)">
+<rect class="sg-prim sg-stroke-ink sg-fill-paper" x="-14" y="-8" width="28" height="20" stroke="#000000" fill="#FFFFFF" stroke-width="1.75" vector-effect="non-scaling-stroke"/>
+<rect class="sg-prim sg-stroke-ink sg-fill-paper" x="-10" y="-18" width="20" height="10" stroke="#000000" fill="#FFFFFF" stroke-width="1.75" vector-effect="non-scaling-stroke"/>
+<line class="sg-prim sg-stroke-ink" x1="-20" y1="0" x2="-14" y2="0" stroke="#000000" fill="none" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<line class="sg-prim sg-stroke-ink" x1="14" y1="0" x2="20" y2="0" stroke="#000000" fill="none" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<line class="sg-prim sg-stroke-ink" x1="0" y1="-20" x2="0" y2="-18" stroke="#000000" fill="none" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
+</g>
+<text class="sg-text sg-upright-glyph sg-fill-ink" x="0" y="1.1" fill="#000000" font-size="6.05" text-anchor="middle" dominant-baseline="central">S</text>
+</g>
+<text class="sg-text sg-legend-label sg-fill-ink" x="164" y="232" fill="#000000" font-size="10" text-anchor="start" dominant-baseline="central">Solenoid Valve Assembly Silhouette</text>
+<g class="sg-legend-item" data-stencil-id="stemmed_gauge" transform="translate(142,260)">
+<g class="sg-legend-icon" transform="scale(0.55,0.55)">
+<circle class="sg-prim sg-stroke-ink sg-fill-paper" cx="0" cy="-3" r="13" stroke="#000000" fill="#FFFFFF" stroke-width="1.75" vector-effect="non-scaling-stroke"/>
+<circle class="sg-prim sg-stroke-ink" cx="0" cy="-3" r="10" stroke="#000000" fill="none" stroke-width="1.25" vector-effect="non-scaling-stroke"/>
+<rect class="sg-prim sg-stroke-ink sg-fill-paper" x="-4" y="10" width="8" height="5" stroke="#000000" fill="#FFFFFF" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
+<line class="sg-prim sg-stroke-ink" x1="0" y1="15" x2="0" y2="20" stroke="#000000" fill="none" stroke-width="2" vector-effect="non-scaling-stroke"/>
+</g>
+<text class="sg-text sg-upright-glyph sg-fill-ink" x="0" y="-1.65" fill="#000000" font-size="6.05" text-anchor="middle" dominant-baseline="central">G</text>
+</g>
+<text class="sg-text sg-legend-label sg-fill-ink" x="164" y="260" fill="#000000" font-size="10" text-anchor="start" dominant-baseline="central">Stemmed Pressure Gauge</text>
+<g class="sg-legend-item" data-stencil-id="filter_wye" transform="translate(142,288)">
+<g class="sg-legend-icon" transform="scale(0.55,0.55)">
+<rect class="sg-prim sg-stroke-ink sg-fill-paper" x="-16" y="-6" width="32" height="12" stroke="#000000" fill="#FFFFFF" stroke-width="1.75" vector-effect="non-scaling-stroke"/>
+<polygon class="sg-prim sg-stroke-ink sg-fill-paper" points="-4,6 6,6 14,18 4,18" stroke="#000000" fill="#FFFFFF" stroke-width="1.75" vector-effect="non-scaling-stroke"/>
+<line class="sg-prim sg-stroke-ink" x1="0" y1="6" x2="9" y2="18" stroke="#000000" fill="none" stroke-width="1.5" stroke-dasharray="3,2" vector-effect="non-scaling-stroke"/>
+<line class="sg-prim sg-stroke-ink" x1="-20" y1="0" x2="-16" y2="0" stroke="#000000" fill="none" stroke-width="1.75" vector-effect="non-scaling-stroke"/>
+<line class="sg-prim sg-stroke-ink" x1="16" y1="0" x2="20" y2="0" stroke="#000000" fill="none" stroke-width="1.75" vector-effect="non-scaling-stroke"/>
+<line class="sg-prim sg-stroke-ink" x1="10" y1="18" x2="10" y2="20" stroke="#000000" fill="none" stroke-width="1.75" vector-effect="non-scaling-stroke"/>
+</g>
+</g>
+<text class="sg-text sg-legend-label sg-fill-ink" x="164" y="288" fill="#000000" font-size="10" text-anchor="start" dominant-baseline="central">Wye Strainer Filter</text>
+</g>
+<g id="layer-title-block" class="sg-title-block sg-title-block-minimal" data-style="minimal">
+<text class="sg-text sg-title-line sg-fill-ink" x="992" y="1222" fill="#000000" font-size="10" text-anchor="end" dominant-baseline="central">12 Row Flame Cult</text>
+<text class="sg-text sg-title-line sg-fill-ink" x="992" y="1234.5" fill="#000000" font-size="10" text-anchor="end" dominant-baseline="central">Plumbing Diagram</text>
+<text class="sg-text sg-title-line sg-fill-ink" x="992" y="1247" fill="#000000" font-size="10" text-anchor="end" dominant-baseline="central">Two Section Control</text>
+</g>
+</g>
+</svg>
